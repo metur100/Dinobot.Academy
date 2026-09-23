@@ -3,6 +3,7 @@ import GameShell from "../components/GameShell";
 import StarRating from "../components/StarRating";
 import { useLang } from "../data/LangContext";
 import { sounds } from "../audio/sound";
+import { useViewport } from "../utils/viewport";
 
 type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
 
@@ -23,20 +24,13 @@ const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)];
 const BalloonGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const { lang, t } = useLang();
 
-  const [vw, setVw] = useState(() => window.innerWidth);
-  const [vh, setVh] = useState(() => window.innerHeight);
-  useEffect(() => {
-    const onResize = () => {
-      setVw(window.innerWidth);
-      setVh(window.innerHeight);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+  const { w: vw, h: vh } = useViewport();
 
-  const stageW = Math.min(720, vw - 36);
-  const stageH = Math.max(420, Math.min(640, vh - 150));
-  const balloonSize = stageW < 420 ? 84 : 104;
+  // fills the screen on phones (portrait + landscape) and tablets
+  const stageW = Math.min(1000, vw - 28);
+  const stageH = Math.max(260, Math.min(900, vh - 150));
+  const balloonSize = Math.round(Math.max(72, Math.min(130, Math.min(stageW, stageH) * 0.2)));
+  const grassH = stageH < 420 ? 76 : 96;
 
   const [roundIdx, setRoundIdx] = useState(0);
   const [balloons, setBalloons] = useState<Balloon[]>([]);
@@ -148,7 +142,7 @@ const BalloonGame: React.FC<Props> = ({ onComplete, onBack }) => {
     setPhase("play");
   };
 
-  const slotW = Math.min(64, (stageW - 20) / goal);
+  const slotW = Math.min(80, (stageW - 20) / goal);
 
   return (
     <GameShell current={roundIdx + 1} total={GOALS.length} score={0} onBack={onBack}>
@@ -318,7 +312,7 @@ const BalloonGame: React.FC<Props> = ({ onComplete, onBack }) => {
             left: 0,
             right: 0,
             bottom: 0,
-            height: 96,
+            height: grassH,
             background: "linear-gradient(180deg, #4ade80, #16a34a)",
             borderTop: "4px solid #22c55e",
             display: "flex",
@@ -333,7 +327,7 @@ const BalloonGame: React.FC<Props> = ({ onComplete, onBack }) => {
             <div key={i} style={{ width: slotW, textAlign: "center" }}>
               <div
                 className={phase !== "play" ? "dance" : parade[i] ? "pop" : undefined}
-                style={{ fontSize: slotW * 0.7, lineHeight: 1.1, opacity: parade[i] ? 1 : 0.2, animationDelay: `${i * 0.06}s` }}
+                style={{ fontSize: Math.min(slotW * 0.7, grassH * 0.5), lineHeight: 1.1, opacity: parade[i] ? 1 : 0.2, animationDelay: `${i * 0.06}s` }}
               >
                 {parade[i] ?? "⚪"}
               </div>
@@ -381,7 +375,7 @@ const BalloonGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 fontSize: "7rem",
                 color: "#ffe66d",
                 WebkitTextStroke: "4px #0f172a",
-                marginBottom: 90,
+                marginBottom: grassH,
               }}
             >
               {goal}!
@@ -402,10 +396,10 @@ const BalloonGame: React.FC<Props> = ({ onComplete, onBack }) => {
               gap: 16,
               background: "rgba(255,255,255,0.55)",
               zIndex: 6,
-              paddingBottom: 90,
+              paddingBottom: grassH,
             }}
           >
-            <div style={{ fontSize: "4rem" }}>🎉</div>
+            <div style={{ fontSize: stageH < 420 ? "2.6rem" : "4rem" }}>🎉</div>
             <h2 style={{ color: "#0f172a", fontSize: "2.1rem" }}>{t.balloons.great}</h2>
             <div style={{ transform: "scale(1.6)", margin: "4px 0 10px" }}>
               <StarRating stars={3} />

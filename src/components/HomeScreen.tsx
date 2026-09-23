@@ -43,7 +43,7 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
           : { label: t.upgrades.cadet, color: "#a855f7" };
 
   return (
-    <div style={{ minHeight: "100vh", background: "var(--bg)", padding: "20px", overflowY: "auto" }}>
+    <div style={{ minHeight: "100%", background: "var(--bg)", padding: "16px clamp(14px, 3vw, 32px) 28px" }}>
       {/* Language switcher */}
       <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginBottom: 16 }}>
         {(["de", "bs"] as const).map((l) => (
@@ -134,9 +134,9 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill,minmax(250px,1fr))",
-          gap: 14,
-          maxWidth: 900,
+          gridTemplateColumns: "repeat(auto-fill,minmax(min(100%, 280px),1fr))",
+          gap: "clamp(12px, 2vw, 20px)",
+          maxWidth: 1180,
           margin: "0 auto",
         }}
       >

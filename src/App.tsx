@@ -66,6 +66,11 @@ const Inner: React.FC = () => {
     [missionId]
   );
 
+  // opening a game from further down the home list must not start scrolled down
+  useEffect(() => {
+    document.getElementById("root")?.scrollTo(0, 0);
+  }, [view]);
+
   const handleBack = useCallback(() => {
     setCelebration(false);
     setView("home");

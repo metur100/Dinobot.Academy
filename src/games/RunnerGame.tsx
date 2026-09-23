@@ -4,6 +4,7 @@ import StarRating from "../components/StarRating";
 import { publicUrl } from "../assets/url";
 import { useLang } from "../data/LangContext";
 import { sounds } from "../audio/sound";
+import { useViewport } from "../utils/viewport";
 
 type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
 
@@ -25,23 +26,32 @@ const NITRO_MS = 1600;
 const SPAWN_OBS_MS = 1100;
 const SPAWN_NITRO_MS = 2800;
 
-const STAR_THRESHOLDS = [600, 1400, 2400];
+// 3rd star = finish line 🏁 => the run is WON there (not endless)
+const STAR_THRESHOLDS = [800, 2000, 3600];
+const FINISH = STAR_THRESHOLDS[2];
 const starsFromScore = (d: number) => (d >= STAR_THRESHOLDS[2] ? 3 : d >= STAR_THRESHOLDS[1] ? 2 : d >= STAR_THRESHOLDS[0] ? 1 : 0);
 
+// vw / vh = usable size (safe areas already removed)
 function layoutFor(vw: number, vh: number) {
   const isMobile = vw < 860;
-  // .screen has 16-20px side padding => keep the stage inside it
-  const stageW = isMobile ? Math.min(560, vw - 36) : Math.min(980, vw - 48);
-  const stageH = isMobile ? clamp(vh - 260, 400, 580) : 540;
-  const roadPad = isMobile ? 14 : 24;
+  // phone in landscape: steering buttons go left/right of the road
+  const side = vw > vh && vh < 620;
+  const btnW = side ? clamp(vw * 0.15, 84, 150) : 0;
+  const sidePad = 28; // .screen horizontal padding + border
+  const stageW = side
+    ? Math.min(560, vw - sidePad - 2 * (btnW + 12))
+    : Math.min(isMobile ? 600 : 760, vw - sidePad - 8);
+  // header ~70px, buttons ~110px (stacked layout)
+  const stageH = side ? clamp(vh - 115, 220, 560) : clamp(vh - 260, 320, 640);
+  const roadPad = stageW < 400 ? 12 : 22;
   const roadW = stageW - roadPad * 2;
   const laneW = roadW / LANES;
-  const carW = Math.min(isMobile ? 94 : 84, laneW * 0.8);
+  const carW = Math.min(isMobile ? 94 : 100, laneW * 0.8, stageH * 0.18);
   const carH = carW * 1.4;
-  const obW = Math.min(isMobile ? 84 : 72, laneW * 0.75);
-  const pickW = Math.min(isMobile ? 70 : 60, laneW * 0.65);
-  const carY = stageH - carH - 40;
-  return { isMobile, stageW, stageH, roadPad, roadW, laneW, carW, carH, obW, pickW, carY };
+  const obW = Math.min(isMobile ? 84 : 90, laneW * 0.75, stageH * 0.16);
+  const pickW = Math.min(isMobile ? 70 : 76, laneW * 0.65, stageH * 0.14);
+  const carY = stageH - carH - Math.max(14, stageH * 0.05);
+  return { isMobile, side, btnW, stageW, stageH, roadPad, roadW, laneW, carW, carH, obW, pickW, carY };
 }
 type Layout = ReturnType<typeof layoutFor>;
 
@@ -50,13 +60,7 @@ const laneCenter = (L: Layout, lane: number) => L.roadPad + lane * L.laneW + L.l
 const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const { lang, t } = useLang();
 
-  const [viewport, setViewport] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
-  useEffect(() => {
-    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
+  const viewport = useViewport();
   const L = layoutFor(viewport.w, viewport.h);
   const layoutRef = useRef(L);
   layoutRef.current = L;
@@ -66,6 +70,9 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const phaseRef = useRef<Phase>("pick");
   phaseRef.current = phase;
   const [lastStars, setLastStars] = useState(0);
+  const [won, setWon] = useState(false);
+  // "Nochmal" appears only after the stars are saved + celebrated (restarting fast used to lose them)
+  const [canRestart, setCanRestart] = useState(false);
 
   // All per-frame game state lives in a ref => one render per frame, no effect re-subscribing
   const g = useRef({
@@ -80,13 +87,32 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
     lastObs: 0,
     lastNitro: 0,
     nextId: 1,
+    starPopMs: 0,
   });
   const [, setFrame] = useState(0);
 
   const onCompleteRef = useRef(onComplete);
   onCompleteRef.current = onComplete;
+
+  // Stars earned but not yet handed to the app (saved at game end, or when leaving mid-run)
+  const pendingStars = useRef(0);
   const completeTimer = useRef<number | null>(null);
-  useEffect(() => () => void (completeTimer.current && window.clearTimeout(completeTimer.current)), []);
+  const flushStars = () => {
+    if (completeTimer.current) window.clearTimeout(completeTimer.current);
+    completeTimer.current = null;
+    const earned = pendingStars.current;
+    pendingStars.current = 0;
+    if (earned > 0) onCompleteRef.current(earned, "Distance: " + Math.round(g.current.distance));
+  };
+  useEffect(
+    () => () => {
+      // leaving the game (Back) => never lose stars already driven
+      if (phaseRef.current === "running") pendingStars.current = starsFromScore(g.current.distance);
+      flushStars();
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
 
   const optimusImg = publicUrl("images/optimus-top.png");
   const bumbleImg = publicUrl("images/bumblebee-top.png");
@@ -115,13 +141,18 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
       lastObs: now - SPAWN_OBS_MS + 600,
       lastNitro: now - SPAWN_NITRO_MS + 1500,
       nextId: 1,
+      starPopMs: 0,
     };
+    setWon(false);
+    setCanRestart(false);
     setChoice(c);
     setPhase("running");
   };
 
   const restart = () => {
-    if (choice) startGame(choice);
+    if (!choice) return;
+    if (phaseRef.current === "over" && !canRestart) return;
+    startGame(choice);
   };
 
   // Keyboard: registered once, reads refs
@@ -152,17 +183,23 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
     let raf = 0;
     let last = performance.now();
 
-    const finish = () => {
+    const finish = (win: boolean) => {
       const s = g.current;
-      const earned = starsFromScore(s.distance);
+      const earned = win ? 3 : starsFromScore(s.distance);
       setLastStars(earned);
+      setWon(win);
       setPhase("over");
-      if (earned > 0) {
-        completeTimer.current = window.setTimeout(
-          () => onCompleteRef.current(earned, `Distance: ${Math.round(s.distance)}`),
-          900
-        );
+      phaseRef.current = "over";
+      if (win) {
+        sounds.play("fanfare");
+        sounds.speak(lang === "de" ? "Ziel! Super gefahren!" : "Cilj! Super vožnja!", lang);
       }
+      pendingStars.current = earned;
+      // short pause so the kid sees the crash / finish, then save + celebrate
+      completeTimer.current = window.setTimeout(() => {
+        flushStars();
+        setCanRestart(true);
+      }, 1000);
     };
 
     const step = (now: number) => {
@@ -179,8 +216,9 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
       const base = 3.6 + clamp(Math.floor(s.distance / 600) * 0.2, 0, 2.6);
       const speed = (s.nitroMs > 0 ? base * 1.6 : base) * f;
 
-      // Spawning (max 2 obstacles on screen => a free lane always exists)
-      if (now - s.lastObs > SPAWN_OBS_MS) {
+      // Spawning (max 2 obstacles on screen => a free lane always exists); clear road before the finish
+      const nearFinish = FINISH - s.distance < Lc.stageH + 150;
+      if (!nearFinish && now - s.lastObs > SPAWN_OBS_MS) {
         s.lastObs = now;
         const alive = s.obstacles.filter((o) => o.y < Lc.stageH);
         if (alive.length < 2) {
@@ -192,7 +230,7 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
           s.obstacles.push({ id: s.nextId++, lane, y: -Lc.obW - 18 });
         }
       }
-      if (now - s.lastNitro > SPAWN_NITRO_MS) {
+      if (!nearFinish && now - s.lastNitro > SPAWN_NITRO_MS) {
         s.lastNitro = now;
         if (s.pickups.length === 0 && Math.random() < 0.8) {
           const recent = s.obstacles.filter((o) => o.y < 120).map((o) => o.lane);
@@ -239,14 +277,25 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
       const prevStars = starsFromScore(s.distance);
       s.distance += speed;
-      if (starsFromScore(s.distance) > prevStars) sounds.play("fanfare");
+      if (starsFromScore(s.distance) > prevStars && s.distance < FINISH) {
+        sounds.play("fanfare");
+        s.starPopMs = 1300;
+      }
       s.nitroMs = Math.max(0, s.nitroMs - dt);
       s.invulnMs = Math.max(0, s.invulnMs - dt);
+      s.starPopMs = Math.max(0, s.starPopMs - dt);
+
+      if (s.distance >= FINISH) {
+        s.distance = FINISH;
+        setFrame((n) => (n + 1) % 1_000_000);
+        finish(true);
+        return;
+      }
 
       setFrame((n) => (n + 1) % 1_000_000);
 
       if (s.lives <= 0) {
-        finish();
+        finish(false);
         return;
       }
       raf = requestAnimationFrame(step);
@@ -254,6 +303,7 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase]);
 
   const s = g.current;
@@ -261,6 +311,9 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const liveStars = starsFromScore(s.distance);
   const carLeft = laneCenter(L, s.laneX) - L.carW / 2;
   const blink = s.invulnMs > 0 && Math.floor(s.invulnMs / 120) % 2 === 0;
+  const progress = clamp(s.distance / FINISH, 0, 1);
+  // finish line scrolls in and reaches the car exactly at FINISH
+  const finishY = L.carY - (FINISH - s.distance);
 
   // Tap left / right half of the road to steer (easier for toddlers than small buttons)
   const onStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -293,8 +346,10 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
   );
 
   const bigBtn = (color: string): React.CSSProperties => ({
-    flex: 1,
-    minHeight: 96,
+    flex: L.side ? undefined : 1,
+    width: L.side ? L.btnW : undefined,
+    height: L.side ? L.stageH : undefined,
+    minHeight: L.side ? undefined : clamp(viewport.h * 0.12, 80, 120),
     borderRadius: 24,
     fontWeight: 900,
     fontSize: "2.4rem",
@@ -307,7 +362,7 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
   });
 
   return (
-    <GameShell current={scoreNow} total={STAR_THRESHOLDS[2]} score={0} onBack={onBack}>
+    <GameShell current={scoreNow} total={FINISH} score={0} onBack={onBack}>
       <div style={{ width: "100%", maxWidth: 1100, margin: "0 auto" }}>
         {phase === "pick" && (
           <div
@@ -331,7 +386,20 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
         )}
 
         {phase !== "pick" && (
-          <>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: L.side ? "row" : "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: L.side ? 12 : 0,
+            }}
+          >
+            {L.side && (
+              <button onPointerDown={() => move(-1)} style={bigBtn("#ffe66d")} aria-label="left">
+                ⬅️
+              </button>
+            )}
             <div
               onPointerDown={onStagePointerDown}
               style={{
@@ -343,7 +411,8 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
                 position: "relative",
                 overflow: "hidden",
-                margin: "0 auto",
+                margin: L.side ? 0 : "0 auto",
+                flexShrink: 0,
                 touchAction: "manipulation",
                 userSelect: "none",
               }}
@@ -377,6 +446,25 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
                   }}
                 />
               ))}
+
+              {/* finish line 🏁 */}
+              {finishY > -40 && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: L.roadPad,
+                    top: 0,
+                    width: L.roadW,
+                    height: 30,
+                    transform: `translate3d(0, ${finishY}px, 0)`,
+                    background: "repeating-conic-gradient(#f8fafc 0 25%, #0f172a 0 50%) 0 0 / 30px 30px",
+                    boxShadow: "0 6px 14px rgba(0,0,0,0.35)",
+                  }}
+                >
+                  <span style={{ position: "absolute", left: -6, top: -34, fontSize: "2rem" }}>🏁</span>
+                  <span style={{ position: "absolute", right: -6, top: -34, fontSize: "2rem" }}>🏁</span>
+                </div>
+              )}
 
               {s.obstacles.map((o) => (
                 <div
@@ -471,14 +559,16 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 )}
               </div>
 
-              {/* HUD: lives + stars */}
+              {/* HUD: lives + stars + road progress to the finish */}
               <div
                 style={{
                   position: "absolute",
-                  top: 10,
-                  left: 12,
-                  right: 12,
+                  top: 8,
+                  left: 10,
+                  right: 10,
                   display: "flex",
+                  flexWrap: "wrap",
+                  rowGap: 8,
                   justifyContent: "space-between",
                   alignItems: "center",
                   pointerEvents: "none",
@@ -494,7 +584,61 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 <div style={{ background: "rgba(0,0,0,0.35)", borderRadius: 99, padding: "4px 10px" }}>
                   <StarRating stars={liveStars} />
                 </div>
+                <div
+                  style={{
+                    position: "relative",
+                    flexBasis: "100%",
+                    height: 14,
+                    borderRadius: 99,
+                    background: "rgba(0,0,0,0.4)",
+                    border: "2px solid rgba(255,255,255,0.25)",
+                  }}
+                >
+                  <div
+                    style={{
+                      width: `${progress * 100}%`,
+                      height: "100%",
+                      borderRadius: 99,
+                      background: "linear-gradient(90deg, #ffe66d, #22c55e)",
+                    }}
+                  />
+                  {STAR_THRESHOLDS.slice(0, 2).map((th, i) => (
+                    <span
+                      key={th}
+                      style={{
+                        position: "absolute",
+                        left: `${(th / FINISH) * 100}%`,
+                        top: "50%",
+                        transform: "translate(-50%, -50%)",
+                        fontSize: "1.05rem",
+                        filter: liveStars > i ? "none" : "grayscale(1) opacity(0.6)",
+                      }}
+                    >
+                      ⭐
+                    </span>
+                  ))}
+                  <span style={{ position: "absolute", right: -6, top: "50%", transform: "translateY(-50%)", fontSize: "1.2rem" }}>🏁</span>
+                </div>
               </div>
+
+              {/* big star pops up when a star is earned */}
+              {s.starPopMs > 0 && (
+                <div
+                  className="pop"
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    right: 0,
+                    top: "22%",
+                    textAlign: "center",
+                    fontSize: "5.5rem",
+                    pointerEvents: "none",
+                    filter: "drop-shadow(0 0 18px rgba(255,230,109,0.9))",
+                  }}
+                >
+                  ⭐
+                </div>
+              )}
 
               {phase === "over" && (
                 <div
@@ -506,44 +650,46 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
                     flexDirection: "column",
                     alignItems: "center",
                     justifyContent: "center",
-                    gap: 16,
+                    gap: L.stageH < 360 ? 8 : 16,
                     background: "rgba(2,6,23,0.72)",
                   }}
                 >
-                  <div style={{ fontSize: "4rem" }}>{lastStars > 0 ? "🏆" : "💥"}</div>
-                  <h2 style={{ color: "#ffe66d", fontSize: "2.2rem" }}>{lastStars > 0 ? t.runner.great : t.runner.gameOver}</h2>
-                  <div style={{ transform: "scale(1.6)" }}>
+                  <div style={{ fontSize: L.stageH < 360 ? "2.6rem" : "4rem" }}>{won ? "🏁" : lastStars > 0 ? "🏆" : "💥"}</div>
+                  <h2 style={{ color: "#ffe66d", fontSize: L.stageH < 360 ? "1.6rem" : "2.2rem", textAlign: "center" }}>
+                    {won ? t.runner.finish : lastStars > 0 ? t.runner.great : t.runner.gameOver}
+                  </h2>
+                  <div style={{ transform: "scale(1.6)", margin: "4px 0" }}>
                     <StarRating stars={lastStars} />
                   </div>
-                  <button className="btn btn-yellow" style={{ fontSize: "1.6rem", padding: "18px 42px" }} onClick={restart}>
-                    🔄 {t.runner.again}
-                  </button>
-                  <button className="btn btn-muted" onClick={() => setPhase("pick")}>
-                    🚗 {lang === "de" ? "Auto wechseln" : "Promijeni auto"}
-                  </button>
+                  {canRestart && (
+                    <>
+                      <button className="btn btn-yellow pop" style={{ fontSize: "1.5rem", padding: "14px 38px" }} onClick={restart}>
+                        🔄 {t.runner.again}
+                      </button>
+                      <button className="btn btn-muted" onClick={() => setPhase("pick")}>
+                        🚗 {lang === "de" ? "Auto wechseln" : "Promijeni auto"}
+                      </button>
+                    </>
+                  )}
                 </div>
               )}
             </div>
 
-            <div
-              style={{
-                marginTop: 14,
-                display: "flex",
-                gap: 12,
-                width: L.stageW,
-                marginLeft: "auto",
-                marginRight: "auto",
-                paddingBottom: 8,
-              }}
-            >
-              <button onPointerDown={() => move(-1)} style={bigBtn("#ffe66d")} aria-label="left">
-                ⬅️
-              </button>
+            {L.side ? (
               <button onPointerDown={() => move(1)} style={bigBtn("#38bdf8")} aria-label="right">
                 ➡️
               </button>
-            </div>
-          </>
+            ) : (
+              <div style={{ marginTop: 12, display: "flex", gap: 12, width: L.stageW, paddingBottom: 4 }}>
+                <button onPointerDown={() => move(-1)} style={bigBtn("#ffe66d")} aria-label="left">
+                  ⬅️
+                </button>
+                <button onPointerDown={() => move(1)} style={bigBtn("#38bdf8")} aria-label="right">
+                  ➡️
+                </button>
+              </div>
+            )}
+          </div>
         )}
       </div>
     </GameShell>

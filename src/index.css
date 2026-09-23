@@ -12,6 +12,18 @@
   --radius: 20px;
   --shadow: 0 8px 32px rgba(0,0,0,0.5);
   --touch: 56px;
+
+  /* Safe areas (notch, status bar, gesture bar) as reported by the browser */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+html {
+  background: var(--bg);           /* notch / status bar area stays dark */
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;      /* no double-tap zoom when kids tap fast */
 }
 
 /* =========================
@@ -32,7 +44,13 @@ body {
   height: 100%;
   overflow: hidden;          /* key */
   overflow-x: hidden;
+  overscroll-behavior: none; /* no accidental pull-to-refresh */
+  -webkit-user-select: none; /* no text selection on long-press */
+  user-select: none;
+  -webkit-touch-callout: none;
 }
+
+img { -webkit-user-drag: none; -webkit-touch-callout: none; }
 
 /* #root is the ONLY scroll container */
 #root {
@@ -41,7 +59,22 @@ body {
   overflow-x: hidden;
 
   -webkit-overflow-scrolling: touch;      /* iOS momentum scroll */
-  padding-bottom: env(safe-area-inset-bottom); /* iPhone home indicator space */
+  overscroll-behavior: contain;
+
+  /* keep the app clear of the notch and gesture bar where the browser reports them */
+  padding-top: var(--safe-top);
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+}
+
+/* Status bar fallback: installed as home-screen app (translucent status bar),
+   some browsers report 0 for the top inset => keep a minimum gap */
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  #root {
+    padding-top: max(var(--safe-top), 24px);
+    padding-bottom: max(var(--safe-bottom), 12px);
+  }
 }
 
 /* =========================
@@ -70,6 +103,17 @@ button:active { transform: scale(0.97); filter: brightness(1.08); }
   justify-content: flex-start;      /* normal flow */
   padding: 20px;
   gap: 18px;
+}
+
+/* Game screens: compact header so the play area gets the space */
+.gameScreen { gap: 14px; padding-top: 14px; }
+
+/* Short screens (phone in landscape): squeeze paddings */
+@media (max-height: 520px) {
+  .screen { padding: 8px 12px; gap: 8px; }
+  .gameScreen { padding-top: 6px; gap: 6px; }
+  .screen::after { height: 8px; }
+  .btn { min-height: 44px; padding: 8px 18px; }
 }
 
 /* Guaranteed bottom breathing room so last buttons are reachable */

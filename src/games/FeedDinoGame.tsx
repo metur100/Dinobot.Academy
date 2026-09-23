@@ -4,6 +4,7 @@ import StarRating from "../components/StarRating";
 import { useLang } from "../data/LangContext";
 import { sounds } from "../audio/sound";
 import { shuffle } from "../utils/shuffle";
+import { useViewport } from "../utils/viewport";
 
 type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
 
@@ -46,6 +47,10 @@ type Fly = { emoji: string; fx: number; fy: number; tx: number; ty: number };
 
 const FeedDinoGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const { lang, t } = useLang();
+  const vp = useViewport();
+  // phone in landscape => dino left, food right (everything visible without scrolling)
+  const wide = vp.isLandscape && vp.h < 620;
+  const big = vp.isTablet && !wide;
 
   const [roundIdx, setRoundIdx] = useState(0);
   const [round, setRound] = useState<Round>(() => buildRound(0));
@@ -176,17 +181,26 @@ const FeedDinoGame: React.FC<Props> = ({ onComplete, onBack }) => {
   };
 
   const dinoScale = 1 + Math.min(eaten.length, TOTAL_ROUNDS) * 0.025;
-  const choiceSize = round.choices.length <= 2 ? 130 : round.choices.length === 3 ? 110 : 92;
+  const baseChoice = round.choices.length <= 2 ? 130 : round.choices.length === 3 ? 110 : 92;
+  const choiceSize = wide
+    ? Math.min(baseChoice, (vp.h - 110) / (round.choices.length > 2 ? 2 : 1) - 14)
+    : big
+      ? baseChoice * 1.35
+      : Math.min(baseChoice, (vp.w - 60 - 14 * (round.choices.length - 1)) / round.choices.length);
+  const dinoFont = wide ? Math.min(9.5, (vp.h - 170) / 26) : big ? 13 : 9.5;
 
   return (
     <GameShell current={Math.min(roundIdx + (finished ? 1 : 0), TOTAL_ROUNDS)} total={TOTAL_ROUNDS} score={0} onBack={onBack}>
       <div
         style={{
           width: "100%",
-          maxWidth: 640,
+          maxWidth: wide ? 1000 : big ? 860 : 640,
           margin: "0 auto",
           borderRadius: 28,
-          padding: "18px 14px 22px",
+          padding: wide ? "10px 14px" : "18px 14px 22px",
+          display: wide ? "flex" : "block",
+          alignItems: "center",
+          gap: 16,
           background: "linear-gradient(180deg, #7dd3fc 0%, #bae6fd 55%, #86efac 55%, #4ade80 100%)",
           boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
           position: "relative",
@@ -219,13 +233,23 @@ const FeedDinoGame: React.FC<Props> = ({ onComplete, onBack }) => {
           🔊
         </button>
 
+        <div style={{ flex: wide ? "1 1 55%" : undefined, minWidth: 0 }}>
         {/* Dino + thought bubble */}
-        <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", gap: 6, minHeight: 250, marginTop: 20 }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "flex-end",
+            gap: 6,
+            minHeight: wide ? undefined : big ? 330 : 250,
+            marginTop: wide ? 6 : 20,
+          }}
+        >
           <div ref={dinoRef} style={{ position: "relative", transform: `scale(${dinoScale})`, transition: "transform 0.4s" }}>
             <div
               key={dinoAnim + eaten.length}
               className={finished ? "dance" : dinoAnim}
-              style={{ fontSize: "9.5rem", lineHeight: 1, filter: "drop-shadow(0 10px 10px rgba(0,0,0,0.25))" }}
+              style={{ fontSize: `${dinoFont}rem`, lineHeight: 1, filter: "drop-shadow(0 10px 10px rgba(0,0,0,0.25))" }}
             >
               🦖
             </div>
@@ -303,9 +327,21 @@ const FeedDinoGame: React.FC<Props> = ({ onComplete, onBack }) => {
           ))}
         </div>
 
+        </div>
+
         {/* Food choices */}
         {!finished && (
-          <div style={{ display: "flex", justifyContent: "center", gap: 14, flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: wide ? "grid" : "flex",
+              gridTemplateColumns: round.choices.length > 2 ? "1fr 1fr" : "1fr",
+              justifyItems: "center",
+              justifyContent: "center",
+              gap: 14,
+              flexWrap: "wrap",
+              flex: wide ? "1 1 45%" : undefined,
+            }}
+          >
             {round.choices.map((f, idx) => {
               const dragged = drag?.idx === idx && drag.moved;
               return (
@@ -338,7 +374,10 @@ const FeedDinoGame: React.FC<Props> = ({ onComplete, onBack }) => {
         )}
 
         {finished && (
-          <div className="pop" style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
+          <div
+            className="pop"
+            style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, flex: wide ? "1 1 45%" : undefined }}
+          >
             <h2 style={{ color: "#14532d", fontSize: "2rem" }}>{t.feedDino.great}</h2>
             <div style={{ transform: "scale(1.6)", margin: "6px 0 10px" }}>
               <StarRating stars={stars} />

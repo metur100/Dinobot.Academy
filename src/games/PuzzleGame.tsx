@@ -5,6 +5,7 @@ import DinoBot from "../components/DinoBot";
 import WinScreen from "../components/WinScreen";
 import { publicUrl } from "../assets/url";
 import { sounds } from "../audio/sound";
+import { useViewport } from "../utils/viewport";
 
 interface Props {
   onComplete: (s: number) => void;
@@ -93,6 +94,7 @@ const imgCover: React.CSSProperties = {
 
 const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const { lang, t } = useLang();
+  const vp = useViewport();
 
   const [levelIndex, setLevelIndex] = useState(0);
   const level = LEVELS[levelIndex];
@@ -222,8 +224,10 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   }
 
   // UI sizes
-  const TILE = state.size === 3 ? 92 : state.size === 4 ? 78 : 64;
-  const bankTile = 70;
+  // Board must fit the screen: width minus page padding, board padding (14*2) + border (4*2) + gaps
+  const boardAvail = Math.min(vp.isTablet ? 640 : 520, vp.w - 32) - 36 - 8 * (state.size - 1);
+  const TILE = Math.floor(Math.min(boardAvail / state.size, state.size === 3 ? 140 : state.size === 4 ? 115 : 96));
+  const bankTile = vp.isTablet ? 88 : vp.w < 380 ? 58 : 70;
 
   return (
     <div className="screen" style={{ gap: 16, justifyContent: "flex-start", paddingTop: 20 }}>

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import GameShell from "../components/GameShell";
 import { PHOTO_POOL } from "../assets/images";
+import { useViewport } from "../utils/viewport";
 
 type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
 
@@ -40,17 +41,7 @@ type DragFrom =
   | { kind: "board"; piece: number; slotIndex: number };
 
 const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
-  const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 1024));
-  const [vh, setVh] = useState(() => (typeof window !== "undefined" ? window.innerHeight : 768));
-
-  useEffect(() => {
-    const onResize = () => {
-      setVw(window.innerWidth);
-      setVh(window.innerHeight);
-    };
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+  const { w: vw, h: vh } = useViewport();
 
   const levels = useMemo(() => buildLevels(), []);
   const [levelIndex, setLevelIndex] = useState(0);
@@ -77,7 +68,7 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
   // ---- sizing
   const pad = 16;
-  const maxW = clamp(vw - pad * 2, 320, 980);
+  const maxW = clamp(vw - pad * 2, 280, 980);
   const maxH = clamp(vh - pad * 2 - 90, 420, 1100);
 
   // IMPORTANT: smaller gaps so image is recognizable
