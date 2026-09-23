@@ -40,6 +40,10 @@ export const TRANSLATIONS = {
       balloons: { title: "Ballon-Party!", desc: "Lass die Ballons platzen und zähle mit!" },
       coloring: { title: "Malbuch!", desc: "Male Bilder bunt an – dann werden sie lebendig!" },
       roboCode: { title: "Robo-Code!", desc: "Programmiere den Roboter mit Pfeilen!" },
+      animals: { title: "Tierstimmen!", desc: "Wie macht die Kuh? Hör zu und rate!" },
+      shapeSorter: { title: "Formen-Box!", desc: "Steck jede Form in das richtige Loch!" },
+      letterTrain: { title: "Buchstaben-Zug!", desc: "Mit welchem Buchstaben fängt das Wort an?" },
+      mathRocket: { title: "Rechen-Rakete!", desc: "Rechne und flieg mit der Rakete zu den Planeten!" },
     },
 
     letters: {
@@ -92,6 +96,10 @@ export const TRANSLATIONS = {
       help: "Tippe auf einen Pfeil im Programm, um ihn zu löschen",
     },
     sound: { on: "Ton an", off: "Ton aus" },
+    animals: { great: "Super zugehört!", again: "Nochmal spielen" },
+    shapeSorter: { great: "Die Box ist voll!", again: "Nochmal spielen" },
+    letterTrain: { great: "Alle Züge sind abgefahren!", again: "Nochmal spielen" },
+    mathRocket: { great: "Super-Astronaut!", again: "Nochmal fliegen" },
     age: "ab",
     puzzle: {
       title: "Puzzle-Abenteuer!",
@@ -141,6 +149,10 @@ export const TRANSLATIONS = {
       balloons: { title: "Balon žurka!", desc: "Pucaj balone i broji s nama!" },
       coloring: { title: "Bojanka!", desc: "Oboji slike – onda ožive!" },
       roboCode: { title: "Robo-kod!", desc: "Programiraj robota strelicama!" },
+      animals: { title: "Glasovi životinja!", desc: "Kako kaže krava? Slušaj i pogodi!" },
+      shapeSorter: { title: "Kutija oblika!", desc: "Stavi svaki oblik u pravu rupu!" },
+      letterTrain: { title: "Voz slova!", desc: "Kojim slovom počinje riječ?" },
+      mathRocket: { title: "Račun-raketa!", desc: "Računaj i leti raketom do planeta!" },
     },
 
     letters: { title: "Slova!", hint: "Tapni tačna slova da završiš riječ!", wordWas: "Riječ je bila:", result: "riječi tačno!" },
@@ -188,6 +200,10 @@ export const TRANSLATIONS = {
       help: "Tapni strelicu u programu da je obrišeš",
     },
     sound: { on: "Zvuk uključen", off: "Zvuk isključen" },
+    animals: { great: "Super slušanje!", again: "Igraj opet" },
+    shapeSorter: { great: "Kutija je puna!", again: "Igraj opet" },
+    letterTrain: { great: "Svi vozovi su otišli!", again: "Igraj opet" },
+    mathRocket: { great: "Super astronaut!", again: "Leti opet" },
     age: "od",
     puzzle: {
       title: "Puzzle!",

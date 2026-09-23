@@ -10,6 +10,10 @@ import FeedDinoGame from "./games/FeedDinoGame";
 import BalloonGame from "./games/BalloonGame";
 import ColoringGame from "./games/ColoringGame";
 import RoboCodeGame from "./games/RoboCodeGame";
+import AnimalSoundsGame from "./games/AnimalSoundsGame";
+import ShapeSorterGame from "./games/ShapeSorterGame";
+import LetterTrainGame from "./games/LetterTrainGame";
+import MathRocketGame from "./games/MathRocketGame";
 import { sounds } from "./audio/sound";
 import StarRating from "./components/StarRating";
 import { Confetti } from "./components/Effects";
@@ -155,6 +159,10 @@ const Inner: React.FC = () => {
       {view === "balloons" && <BalloonGame {...gp} />}
       {view === "coloring" && <ColoringGame {...gp} />}
       {view === "roboCode" && <RoboCodeGame {...gp} />}
+      {view === "animals" && <AnimalSoundsGame {...gp} />}
+      {view === "shapeSorter" && <ShapeSorterGame {...gp} />}
+      {view === "letterTrain" && <LetterTrainGame {...gp} />}
+      {view === "mathRocket" && <MathRocketGame {...gp} />}
     </>
   );
 };

@@ -17,11 +17,15 @@ Live version: GitHub Pages under `/Dinobot.Academy/`.
 | 🎈 **Ballon-Party** / Balon žurka | 2+ | Pop floating balloons. Each pop plays a note, frees an animal and says the number. Rounds: counting, "only red balloons", "find the dinos", giant balloons (tap 5×), golden bonus balloons. 5 different skies. | 15 rounds (~100 balloons) |
 | 🦖 **Dino füttern** / Nahrani dina | 2+ | A hungry dino shows (and says) what it wants. Tap the food or drag it into its mouth. Levels: same food → same color → "give me 3 apples" (counting). 3 dinos (breakfast, lunch, dinner), 28 foods. | 36 rounds |
 | 🎨 **Malbuch** / Bojanka | 2+ | Pick a paint pot and tap parts of a picture to color them. Includes a 🌈 rainbow brush and an eraser. Finished pictures come alive (the fish swims, the rocket flies, the truck drives). | 12 pictures |
+| 🐮 **Tierstimmen** / Glasovi životinja | 2+ | Tap animals on a farm and in the jungle: each makes its own sound and the name is spoken ("Die Kuh macht Muh!"). Then a quiz: "Wer macht Wau-Wau?". A wrong answer plays that animal's sound, so the child still learns. 16 animals. | 3 stages (~40 taps) |
+| 🔷 **Formen-Box** / Kutija oblika | 2+ | Shape-sorter toy: drag each shape into the matching hole (or tap the shape, then the hole). Shape and color are spoken ("Der rote Kreis!"). The box pops open when full. | 6 levels × 6 shapes |
 | 🧠 **Gedächtnis-Matrix** / Matrica pamćenja | 3+ | Memory game with 3D card flips. 4 → 6 → 12 → 16 cards. | 4 rounds |
 | 🏃 **Optimus Runner** | 3+ | Drive Optimus or Bumblebee through city 🏙️, desert 🏜️ and night 🌙 to the finish line 🏁. Tap left/right, collect 💎 gems, ⚡ nitro and ❤️ hearts, honk with 📯. 5 hearts. | ~3–4 minutes |
 | 🧩 **Puzzle-Abenteuer** / Puzzle avantura | 4+ | Remember where the pictures go, then place them (3×3, 4×4, 5×5). | 3 boards |
 | 🧩 **Foto-Puzzle** | 4+ | Drag real photo pieces into place. A correct piece glows green. | 9 photos |
 | 🤖 **Robo-Code** / Robo-kod | 5+ | Build a program from arrow cards, press ▶️ and watch the robot follow it step by step to its battery 🔋, collecting ⭐ on the way. 💡 shows a hint. Teaches planning and first programming. | 20 levels |
+| 🚂 **Buchstaben-Zug** / Voz slova | 5+ | "Apfel: which letter does it start with?" The right letter adds a wagon; full trains whistle and chug away. Later trains show the written word with the first letter missing. Own word lists for German and Bosnian. | 4 trains × 5 wagons |
+| 🚀 **Rechen-Rakete** / Račun-raketa | 5+ | Plus and minus up to 10 with pictures (aliens 👾 eat cookies for minus). Right answers fill the fuel tank, then 3-2-1 launch to the next planet. A wrong answer starts a counting helper instead of a penalty. | 4 planets × 6 problems |
 
 ### Stars
 Each game gives up to **3 stars**. Long games save stars **as soon as they are earned** (for example after each runner zone, each dino meal, or 4 pictures in the coloring book), so a child can stop at any time without losing progress.
@@ -70,6 +74,7 @@ src/
     BalloonGame.tsx  FeedDinoGame.tsx  ColoringGame.tsx  MemoryGame.tsx
     RunnerGame.tsx   PuzzleGame.tsx    PhotoPuzzleGame.tsx
     RoboCodeGame.tsx roboLevels.ts     (levels + BFS solver used for hints)
+    AnimalSoundsGame.tsx ShapeSorterGame.tsx LetterTrainGame.tsx MathRocketGame.tsx
   utils/
     viewport.ts            usable screen size without notch / gesture bar
     shuffle.ts

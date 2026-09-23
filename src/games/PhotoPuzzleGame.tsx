@@ -59,7 +59,10 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const [moves, setMoves] = useState(0);
   const [confetti, setConfetti] = useState(0);
 
-  const isComplete = slots.length === total && slots.every((v, i) => v === i);
+  // which level the board currently shows. The board is reset in an effect AFTER levelIndex changes,
+  // so without this the finished old board would count as "complete" again for the new level.
+  const [boardLevel, setBoardLevel] = useState(0);
+  const isComplete = boardLevel === levelIndex && slots.length === total && slots.every((v, i) => v === i);
 
   useEffect(() => {
     if (!isComplete) return;
@@ -181,6 +184,7 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
     setTray(shuffle(range(t)));
     setSlots(Array(t).fill(null));
     setMoves(0);
+    setBoardLevel(idx);
     stopDragging();
   };
 

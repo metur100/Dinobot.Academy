@@ -28,7 +28,17 @@ export type SfxName =
   | "bump"
   | "powerup"
   | "beepboop"
-  | "blip";
+  | "blip"
+  | "chug"
+  | "whistle"
+  | "countdown"
+  | "liftoff"
+  | "plop"
+  | "fuel";
+
+export type AnimalName =
+  | "cow" | "dog" | "cat" | "sheep" | "pig" | "duck" | "horse" | "rooster"
+  | "frog" | "lion" | "elephant" | "monkey" | "owl" | "bee" | "snake" | "mouse";
 
 const MUTE_KEY = "dinobot-muted";
 
@@ -225,6 +235,95 @@ const SFX: Record<SfxName, () => void> = {
     for (let i = 0; i < 5; i++) tone({ freq: 400 + Math.random() * 700, dur: 70, type: "square", gain: 0.03, delay: i * 85 });
   },
   blip: () => tone({ freq: 880, dur: 60, type: "square", gain: 0.03 }),
+  chug: () => {
+    // "tschu-tschu": 4 steam puffs
+    for (let i = 0; i < 4; i++) noise({ dur: 110, gain: 0.3 - i * 0.04, filter: "lowpass", freq: 700, to: 300, delay: i * 190 });
+  },
+  whistle: () => {
+    [0, 520].forEach((d) => {
+      tone({ freq: 880, dur: 420, type: "triangle", gain: 0.05, delay: d, attack: 40, vibrato: 6 });
+      tone({ freq: 1108, dur: 420, type: "triangle", gain: 0.04, delay: d, attack: 40, vibrato: 6 });
+    });
+  },
+  countdown: () => tone({ freq: 660, dur: 160, type: "square", gain: 0.04 }),
+  liftoff: () => {
+    noise({ dur: 2200, gain: 0.35, filter: "lowpass", freq: 180, to: 2400 });
+    tone({ freq: 55, to: 220, dur: 2200, type: "sawtooth", gain: 0.05 });
+  },
+  plop: () => {
+    tone({ freq: 320, to: 110, dur: 160, gain: 0.14 });
+    noise({ dur: 60, gain: 0.15, filter: "lowpass", freq: 500 });
+  },
+  fuel: () => {
+    for (let i = 0; i < 5; i++) tone({ freq: 380 + i * 120 + Math.random() * 60, to: 700 + i * 150, dur: 90, gain: 0.05, delay: i * 55 });
+  },
+};
+
+// ---------------- animal voices (cartoon-style synth) ----------------
+const ANIMALS: Record<AnimalName, () => void> = {
+  cow: () => {
+    tone({ freq: 150, to: 118, dur: 1000, type: "sawtooth", gain: 0.045, attack: 160, vibrato: 3 });
+    tone({ freq: 300, to: 236, dur: 1000, type: "triangle", gain: 0.03, attack: 160 });
+  },
+  dog: () =>
+    [0, 300].forEach((d) => {
+      noise({ dur: 120, gain: 0.3, filter: "bandpass", freq: 900, q: 1.5, delay: d });
+      tone({ freq: 340, to: 170, dur: 150, type: "square", gain: 0.05, delay: d });
+    }),
+  cat: () => {
+    tone({ freq: 520, to: 920, dur: 260, type: "triangle", gain: 0.06, attack: 30 });
+    tone({ freq: 920, to: 460, dur: 480, type: "triangle", gain: 0.06, delay: 250, vibrato: 12 });
+  },
+  sheep: () => {
+    tone({ freq: 330, to: 300, dur: 800, type: "sawtooth", gain: 0.045, attack: 40, vibrato: 30 });
+    tone({ freq: 660, to: 600, dur: 800, type: "triangle", gain: 0.02, attack: 40, vibrato: 30 });
+  },
+  pig: () =>
+    [0, 170, 340].forEach((d) => {
+      tone({ freq: 230, to: 150, dur: 120, type: "square", gain: 0.045, delay: d });
+      noise({ dur: 120, gain: 0.15, filter: "bandpass", freq: 650, q: 4, delay: d });
+    }),
+  duck: () =>
+    [0, 260].forEach((d) => {
+      tone({ freq: 500, to: 380, dur: 150, type: "sawtooth", gain: 0.05, delay: d });
+      noise({ dur: 150, gain: 0.18, filter: "bandpass", freq: 1300, q: 5, delay: d });
+    }),
+  horse: () => tone({ freq: 760, to: 380, dur: 900, type: "sawtooth", gain: 0.04, attack: 30, vibrato: 70 }),
+  rooster: () => {
+    const steps: [number, number, number][] = [
+      [500, 720, 150],
+      [700, 640, 150],
+      [650, 950, 220],
+      [950, 560, 480],
+    ];
+    let d = 0;
+    steps.forEach(([f, to, dur]) => {
+      tone({ freq: f, to, dur, type: "sawtooth", gain: 0.04, delay: d, vibrato: 10 });
+      d += dur;
+    });
+  },
+  frog: () =>
+    [0, 350].forEach((d) => {
+      tone({ freq: 170, dur: 60, type: "square", gain: 0.06, delay: d });
+      tone({ freq: 210, dur: 110, type: "square", gain: 0.06, delay: d + 80 });
+    }),
+  lion: () => {
+    noise({ dur: 1200, gain: 0.35, filter: "lowpass", freq: 900, to: 250 });
+    tone({ freq: 95, to: 60, dur: 1200, type: "sawtooth", gain: 0.08, attack: 120, vibrato: 9 });
+  },
+  elephant: () => {
+    tone({ freq: 420, to: 640, dur: 360, type: "sawtooth", gain: 0.05, vibrato: 30 });
+    tone({ freq: 640, to: 480, dur: 650, type: "sawtooth", gain: 0.05, delay: 340, vibrato: 40 });
+  },
+  monkey: () =>
+    [0, 180, 380, 560].forEach((d, i) => tone({ freq: i < 2 ? 420 : 720, to: i < 2 ? 620 : 980, dur: 150, gain: 0.06, delay: d })),
+  owl: () => [0, 480].forEach((d) => tone({ freq: 390, to: 350, dur: 360, gain: 0.08, delay: d, attack: 70 })),
+  bee: () => {
+    tone({ freq: 210, dur: 1000, type: "sawtooth", gain: 0.025, attack: 80, vibrato: 18 });
+    tone({ freq: 216, dur: 1000, type: "sawtooth", gain: 0.02, attack: 80 });
+  },
+  snake: () => noise({ dur: 1000, gain: 0.16, filter: "highpass", freq: 4200 }),
+  mouse: () => [0, 130, 260].forEach((d) => tone({ freq: 2400, to: 2900, dur: 80, gain: 0.04, delay: d })),
 };
 
 // ---------------- engine loop (runner) ----------------
@@ -263,6 +362,15 @@ export const sounds = {
     if (!enabled) return;
     try {
       SFX[name]();
+    } catch {
+      // ignore
+    }
+  },
+
+  animal(name: AnimalName) {
+    if (!enabled) return;
+    try {
+      ANIMALS[name]();
     } catch {
       // ignore
     }

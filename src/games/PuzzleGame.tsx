@@ -53,6 +53,8 @@ const REPREVIEW_MS = 2000;   // preview again button: 2 seconds
 
 type GameLevelState = {
   size: number;
+  // level this board belongs to (the board is rebuilt in an effect after levelIndex changes)
+  level: number;
   // solutionImages[slotIndex] => image url that belongs there
   solutionImages: string[];
   // trayImages is shuffled set of images the user can pick from (same set as solutionImages)
@@ -62,7 +64,7 @@ type GameLevelState = {
   selectedImage: string | null;
 };
 
-function buildLevelState(size: number): GameLevelState {
+function buildLevelState(size: number, level: number): GameLevelState {
   const total = size * size;
 
   // Use as many unique images as possible, repeat if not enough for 5x5.
@@ -75,6 +77,7 @@ function buildLevelState(size: number): GameLevelState {
 
   return {
     size,
+    level,
     solutionImages: solution,
     trayImages: tray,
     placedImages: Array(total).fill(null),
@@ -98,7 +101,7 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const [levelIndex, setLevelIndex] = useState(0);
   const level = LEVELS[levelIndex];
 
-  const [state, setState] = useState<GameLevelState>(() => buildLevelState(level.size));
+  const [state, setState] = useState<GameLevelState>(() => buildLevelState(level.size, 0));
   const [score, setScore] = useState(0); // levels completed
   const [power, setPower] = useState(0);
   const [gameOver, setGameOver] = useState(false);
@@ -115,7 +118,7 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
   // Reset state when levelIndex changes
   useEffect(() => {
-    const s = buildLevelState(LEVELS[levelIndex].size);
+    const s = buildLevelState(LEVELS[levelIndex].size, levelIndex);
     setState(s);
     setShowPreview(true);
     setElapsed(0);
@@ -143,13 +146,14 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const solvedCount = state.placedImages.filter(Boolean).length;
 
   const isLevelComplete = useMemo(() => {
+    if (state.level !== levelIndex) return false; // old finished board, new level not built yet
     if (state.placedImages.some((x) => x === null)) return false;
     // Must match exactly each slot
     for (let i = 0; i < totalSlots; i++) {
       if (state.placedImages[i] !== state.solutionImages[i]) return false;
     }
     return true;
-  }, [state.placedImages, state.solutionImages, totalSlots]);
+  }, [state.placedImages, state.solutionImages, state.level, levelIndex, totalSlots]);
 
   useEffect(() => {
     if (!isLevelComplete) return;

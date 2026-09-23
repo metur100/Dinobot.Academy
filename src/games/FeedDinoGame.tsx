@@ -178,7 +178,7 @@ const FeedDinoGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
       } else if (r.mode === "color" && f.color) {
         sounds.speak(lang === "de" ? `Ich möchte ${COLOR_INFO[f.color].de}!` : `Želim ${COLOR_INFO[f.color].bs}!`, lang);
       } else {
-        sounds.speak(lang === "de" ? `Ich habe Hunger! Gib mir ${f.de}!` : `Gladan sam! Daj mi ${f.bs}!`, lang);
+        sounds.speak(lang === "de" ? `Gib mir ${f.de}!` : `Daj mi ${f.bs}!`, lang);
       }
     },
     [lang]
@@ -192,7 +192,8 @@ const FeedDinoGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
 
   useEffect(() => {
     if (phase !== "play" || roundIdx !== 0) return;
-    const hello = lang === "de" ? `Hallo, ich bin ${meal.name}!` : `Zdravo, ja sam ${meal.name}!`;
+    // "I'm hungry" only once per dino, afterwards just "Gib mir ..."
+    const hello = lang === "de" ? `Hallo, ich bin ${meal.name}! Ich habe Hunger!` : `Zdravo, ja sam ${meal.name}! Gladan sam!`;
     sounds.speak(hello, lang);
     later(() => say(round), 1600);
     // eslint-disable-next-line react-hooks/exhaustive-deps

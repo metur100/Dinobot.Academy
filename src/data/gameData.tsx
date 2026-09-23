@@ -21,7 +21,11 @@ export interface Mission {
     | "feedDino"
     | "balloons"
     | "coloring"
-    | "roboCode";
+    | "roboCode"
+    | "animals"
+    | "shapeSorter"
+    | "letterTrain"
+    | "mathRocket";
   /** recommended minimum age (shown as a badge for parents) */
   age?: number;
   stars: number;
@@ -43,6 +47,10 @@ export const MISSIONS: Mission[] = [
   { id: "balloons", icon: "🎈", color: "#ec4899", game: "balloons", age: 2, stars: 0, unlocked: true },
   { id: "coloring", icon: "🎨", color: "#f59e0b", game: "coloring", age: 2, stars: 0, unlocked: true },
   { id: "roboCode", icon: "🤖", color: "#06b6d4", game: "roboCode", age: 5, stars: 0, unlocked: true },
+  { id: "animals", icon: "🐮", color: "#65a30d", game: "animals", age: 2, stars: 0, unlocked: true },
+  { id: "shapeSorter", icon: "🔷", color: "#fb923c", game: "shapeSorter", age: 2, stars: 0, unlocked: true },
+  { id: "letterTrain", icon: "🚂", color: "#dc2626", game: "letterTrain", age: 5, stars: 0, unlocked: true },
+  { id: "mathRocket", icon: "🚀", color: "#7c3aed", game: "mathRocket", age: 5, stars: 0, unlocked: true },
 ];
 
 // -------- Letters --------
