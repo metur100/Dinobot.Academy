@@ -35,7 +35,9 @@ export const TRANSLATIONS = {
       counting: { title: "Zähl-Quest!", desc: "Zähle die Dinosaurier und Sterne!" },
       patterns: { title: "Muster-Detektor!", desc: "Erkenne das Muster und vervollständige es!" },
       photoPuzzle: { title: "Foto-Puzzle!", desc: "Setze ein echtes Bild als Puzzle zusammen!" },
-      runner: { title: "Optimus Runner!", desc: "Springe, sammle Energon und weiche aus!" },
+      runner: { title: "Optimus Runner!", desc: "Fahre, sammle Nitro und weiche aus!" },
+      feedDino: { title: "Dino füttern!", desc: "Der Dino hat Hunger! Gib ihm das Richtige!" },
+      balloons: { title: "Ballon-Party!", desc: "Lass die Ballons platzen und zähle mit!" },
     },
 
     letters: {
@@ -60,11 +62,23 @@ export const TRANSLATIONS = {
     photoPuzzle: { title: "Foto-Puzzle!", desc: "Ziehe Teile an die richtige Stelle!", choose: "Wähle ein Bild", result: "Puzzle fertig!" },
     runner: {
       title: "Optimus Runner!",
-      desc: "Tippe zum Springen. Halte gedrückt für einen langen Sprung!",
+      desc: "Tippe links oder rechts auf die Straße, um auszuweichen. Sammle Nitro ⚡!",
       start: "Start",
       score: "Punkte",
       best: "Bestwert",
-      gameOver: "Game Over!",
+      gameOver: "Autsch!",
+      great: "Super gefahren!",
+      again: "Nochmal!",
+      pick: "Wähle dein Auto!",
+    },
+    feedDino: {
+      great: "Lecker! Danke!",
+      again: "Nochmal spielen",
+    },
+    balloons: {
+      tapHint: "Tippe auf die Ballons!",
+      great: "Super gezählt!",
+      again: "Nochmal spielen",
     },
     puzzle: {
       title: "Puzzle-Abenteuer!",
@@ -109,7 +123,9 @@ export const TRANSLATIONS = {
       counting: { title: "Misija brojanja!", desc: "Prebroji dinosauruse i zvijezde!" },
       patterns: { title: "Detektor obrazaca!", desc: "Prepoznaj obrazac i dovrši ga!" },
       photoPuzzle: { title: "Foto puzzle!", desc: "Složi pravu sliku kao puzzle!" },
-      runner: { title: "Optimus runner!", desc: "Skači, skupljaj energon i izbjegavaj prepreke!" },
+      runner: { title: "Optimus runner!", desc: "Vozi, skupljaj nitro i izbjegavaj prepreke!" },
+      feedDino: { title: "Nahrani dina!", desc: "Dino je gladan! Daj mu pravu hranu!" },
+      balloons: { title: "Balon žurka!", desc: "Pucaj balone i broji s nama!" },
     },
 
     letters: { title: "Slova!", hint: "Tapni tačna slova da završiš riječ!", wordWas: "Riječ je bila:", result: "riječi tačno!" },
@@ -129,11 +145,23 @@ export const TRANSLATIONS = {
     photoPuzzle: { title: "Foto puzzle!", desc: "Prevuci dijelove na pravo mjesto!", choose: "Izaberi sliku", result: "Puzzle završen!" },
     runner: {
       title: "Optimus runner!",
-      desc: "Tapni za skok. Drži za duži skok!",
+      desc: "Tapni lijevo ili desno na cestu da izbjegneš prepreke. Skupljaj nitro ⚡!",
       start: "Start",
       score: "Poeni",
       best: "Rekord",
-      gameOver: "Kraj igre!",
+      gameOver: "Ups!",
+      great: "Super vožnja!",
+      again: "Opet!",
+      pick: "Izaberi auto!",
+    },
+    feedDino: {
+      great: "Njam! Hvala!",
+      again: "Igraj opet",
+    },
+    balloons: {
+      tapHint: "Tapni balone!",
+      great: "Super brojanje!",
+      again: "Igraj opet",
     },
     puzzle: {
       title: "Puzzle!",

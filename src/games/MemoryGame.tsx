@@ -1,6 +1,8 @@
 import React, { useMemo, useState, useEffect } from "react";
 import GameShell from "../components/GameShell";
 import { MEMORY_POOL } from "../assets/images";
+import { sounds } from "../audio/sound";
+import { useLang } from "../data/LangContext";
 
 type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
 
@@ -13,17 +15,22 @@ function shuffle<T>(arr: T[]) {
   return a;
 }
 
+// Gentle difficulty curve for 2-5 year olds (max 16 cards)
 const ROUNDS = [
   { grid: 2, pairs: 2, poolShift: 0 },
+  { grid: 3, pairs: 3, poolShift: 4 },
+  { grid: 4, pairs: 6, poolShift: 8 },
   { grid: 4, pairs: 8, poolShift: 0 },
-  { grid: 4, pairs: 8, poolShift: 8 },
-  { grid: 6, pairs: 18, poolShift: 0 },
 ] as const;
+const TOTAL_PAIRS = ROUNDS.reduce((a, r) => a + r.pairs, 0);
 
 type RoundIndex = 0 | 1 | 2 | 3;
 
 const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
+  const { lang } = useLang();
   const [roundIndex, setRoundIndex] = useState<RoundIndex>(0);
+  const [finished, setFinished] = useState(false);
+  const [seed, setSeed] = useState(0);
 
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
@@ -59,7 +66,8 @@ const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
     // make pairs + shuffle deck
     return shuffle([...picked, ...picked]);
-  }, [roundIndex, roundDef.poolShift, pairs]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [roundIndex, roundDef.poolShift, pairs, seed]);
 
   const resetRoundState = () => {
     setFlipped([]);
@@ -79,10 +87,14 @@ const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
     const t = window.setTimeout(() => {
       if (isLast) {
-        const avg = (totalMoves + moves) / ROUNDS.length;
-        const stars = avg <= 10 ? 3 : avg <= 16 ? 2 : 1;
+        // perfect play = 1 move per pair; small kids get plenty of slack
+        const ratio = (totalMoves + moves) / TOTAL_PAIRS;
+        const stars = ratio <= 2 ? 3 : ratio <= 3 ? 2 : 1;
+        sounds.play("fanfare");
+        setFinished(true);
         onComplete(stars, `Rounds: ${ROUNDS.length}/${ROUNDS.length}, Total moves: ${totalMoves + moves}`);
       } else {
+        sounds.play("fanfare");
         setRoundIndex((ri) => (ri + 1) as RoundIndex);
         resetRoundState();
       }
@@ -104,6 +116,7 @@ const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
       const [a, b] = next;
 
       if (cards[a] === cards[b]) {
+        sounds.play("success");
         setMatched((mm) => [...mm, a, b]);
         window.setTimeout(() => setFlipped([]), 260);
       } else {
@@ -115,16 +128,38 @@ const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
   return (
     <GameShell onBack={onBack} current={roundIndex + 1} total={ROUNDS.length} score={roundsWon}>
       <div style={{ width: "100%", maxWidth: 1100, margin: "0 auto", padding: "0 14px 40px" }}>
-        <div style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: 14 }}>
-           {moves}
+        <div style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: 14, textAlign: "center" }}>
+          {"🟢".repeat(matched.length / 2)}
+          {"⚪".repeat(Math.max(0, pairs - matched.length / 2))}
         </div>
+
+        {finished && (
+          <div className="pop" style={{ textAlign: "center", marginBottom: 16 }}>
+            <button
+              className="btn btn-yellow"
+              style={{ fontSize: "1.3rem" }}
+              onClick={() => {
+                setFinished(false);
+                setRoundsWon(0);
+                setTotalMoves(0);
+                resetRoundState();
+                setRoundIndex(0);
+                setSeed((s) => s + 1);
+              }}
+            >
+              🔄 {lang === "de" ? "Nochmal spielen" : "Igraj opet"}
+            </button>
+          </div>
+        )}
 
         <div
           className="memoryGrid"
           style={{
             display: "grid",
             gridTemplateColumns: `repeat(${grid}, minmax(0, 1fr))`,
-            gap: 16,
+            gap: grid <= 3 ? 20 : 14,
+            maxWidth: grid <= 2 ? 420 : grid === 3 ? 560 : 680,
+            margin: "0 auto",
           }}
         >
           {cards.map((src, idx) => {
@@ -140,7 +175,9 @@ const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 {isFlipped ? (
                   <img src={src} alt="card" draggable={false} className="memoryImg" />
                 ) : (
-                  <div className="memoryBack" />
+                  <div className="memoryBack" style={{ display: "grid", placeItems: "center", fontSize: "2.4rem", opacity: 0.8 }}>
+                    ⭐
+                  </div>
                 )}
               </button>
             );

@@ -1,334 +1,318 @@
 import React, { useEffect, useRef, useState } from "react";
 import GameShell from "../components/GameShell";
+import StarRating from "../components/StarRating";
 import { publicUrl } from "../assets/url";
+import { useLang } from "../data/LangContext";
+import { sounds } from "../audio/sound";
 
 type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
 
 type CarChoice = "optimus" | "bumblebee";
-type Obstacle = { id: string; lane: number; y: number; kind: "" | "" };
-type Pickup = { id: string; lane: number; y: number; kind: "nitro" };
+type Item = { id: number; lane: number; y: number };
+type Phase = "pick" | "running" | "over";
+type Rect = { x: number; y: number; w: number; h: number };
 
 const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
-const randId = () => String(Math.random()).slice(2);
 
-function rectsOverlap(a: { x: number; y: number; w: number; h: number }, b: { x: number; y: number; w: number; h: number }) {
+function rectsOverlap(a: Rect, b: Rect) {
   return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 }
 
+const LANES = 3;
+const LIVES = 3;
+const HIT_INVULN_MS = 1400;
+const NITRO_MS = 1600;
+const SPAWN_OBS_MS = 1100;
+const SPAWN_NITRO_MS = 2800;
+
+const STAR_THRESHOLDS = [600, 1400, 2400];
+const starsFromScore = (d: number) => (d >= STAR_THRESHOLDS[2] ? 3 : d >= STAR_THRESHOLDS[1] ? 2 : d >= STAR_THRESHOLDS[0] ? 1 : 0);
+
+function layoutFor(vw: number, vh: number) {
+  const isMobile = vw < 860;
+  // .screen has 16-20px side padding => keep the stage inside it
+  const stageW = isMobile ? Math.min(560, vw - 36) : Math.min(980, vw - 48);
+  const stageH = isMobile ? clamp(vh - 260, 400, 580) : 540;
+  const roadPad = isMobile ? 14 : 24;
+  const roadW = stageW - roadPad * 2;
+  const laneW = roadW / LANES;
+  const carW = Math.min(isMobile ? 94 : 84, laneW * 0.8);
+  const carH = carW * 1.4;
+  const obW = Math.min(isMobile ? 84 : 72, laneW * 0.75);
+  const pickW = Math.min(isMobile ? 70 : 60, laneW * 0.65);
+  const carY = stageH - carH - 40;
+  return { isMobile, stageW, stageH, roadPad, roadW, laneW, carW, carH, obW, pickW, carY };
+}
+type Layout = ReturnType<typeof layoutFor>;
+
+const laneCenter = (L: Layout, lane: number) => L.roadPad + lane * L.laneW + L.laneW / 2;
+
 const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
-  const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 1024));
+  const { lang, t } = useLang();
+
+  const [viewport, setViewport] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
   useEffect(() => {
-    const onResize = () => setVw(window.innerWidth);
+    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
-  const isMobile = vw < 860;
 
-  const STAGE_W = isMobile ? Math.min(560, vw - 24) : 980;
-  const STAGE_H = isMobile ? 580 : 540;
-
-  const LANES = 3;
-  const ROAD_PAD = isMobile ? 18 : 24;
-  const ROAD_W = STAGE_W - ROAD_PAD * 2;
-  const LANE_W = ROAD_W / LANES;
-
-  const CAR_W = isMobile ? 94 : 84;
-  const CAR_H = isMobile ? 130 : 120;
-
-  const OB_W = isMobile ? 84 : 72;
-  const OB_H = isMobile ? 84 : 72;
-
-  const PICK_W = isMobile ? 70 : 60;
-  const PICK_H = isMobile ? 70 : 60;
-
-  const carBaseY = STAGE_H - (isMobile ? 185 : 175);
+  const L = layoutFor(viewport.w, viewport.h);
+  const layoutRef = useRef(L);
+  layoutRef.current = L;
 
   const [choice, setChoice] = useState<CarChoice | null>(null);
-  const [running, setRunning] = useState(false);
-  const [hit, setHit] = useState(false);
-  const [distance, setDistance] = useState(0);
-  const [nitroMs, setNitroMs] = useState(0);
+  const [phase, setPhase] = useState<Phase>("pick");
+  const phaseRef = useRef<Phase>("pick");
+  phaseRef.current = phase;
+  const [lastStars, setLastStars] = useState(0);
 
-  const [obstacles, setObstacles] = useState<Obstacle[]>([]);
-  const [pickups, setPickups] = useState<Pickup[]>([]);
-
-  const obstaclesRef = useRef<Obstacle[]>([]);
-  const pickupsRef = useRef<Pickup[]>([]);
-  useEffect(() => void (obstaclesRef.current = obstacles), [obstacles]);
-  useEffect(() => void (pickupsRef.current = pickups), [pickups]);
-
-  // Stars
-  const STAR_THRESHOLDS = [600, 1400, 2400];
-  const starsFromScore = (d: number) => (d >= STAR_THRESHOLDS[2] ? 3 : d >= STAR_THRESHOLDS[1] ? 2 : d >= STAR_THRESHOLDS[0] ? 1 : 0);
-
-  const [bestStars, setBestStars] = useState(0);
-
-  // Hint popup only AFTER crash, and only until 3★
-  const [showStarHint, setShowStarHint] = useState(false);
-  const shownHintThisCrashRef = useRef(false);
-
-  // Banner once at 3★
-  const [showStarsUnlocked, setShowStarsUnlocked] = useState(false);
-  const bannerShownRef = useRef(false);
-
-  const raf = useRef<number | null>(null);
-
-  const sRef = useRef({
+  // All per-frame game state lives in a ref => one render per frame, no effect re-subscribing
+  const g = useRef({
     targetLane: 1,
-    laneLerp: 1,
-    lastSpawnObs: 0,
-    lastSpawnNitro: 0,
-    baseSpeed: 4.0,
-    speed: 4.0,
+    laneX: 1,
+    obstacles: [] as Item[],
+    pickups: [] as Item[],
+    distance: 0,
+    nitroMs: 0,
+    invulnMs: 0,
+    lives: LIVES,
+    lastObs: 0,
+    lastNitro: 0,
+    nextId: 1,
   });
+  const [, setFrame] = useState(0);
 
-  // images (WORKING PATHS)
+  const onCompleteRef = useRef(onComplete);
+  onCompleteRef.current = onComplete;
+  const completeTimer = useRef<number | null>(null);
+  useEffect(() => () => void (completeTimer.current && window.clearTimeout(completeTimer.current)), []);
+
   const optimusImg = publicUrl("images/optimus-top.png");
   const bumbleImg = publicUrl("images/bumblebee-top.png");
   const obstacleImg = publicUrl("images/obstacle.png");
   const nitroImg = publicUrl("images/nitro.png");
-
   const carImg = choice === "bumblebee" ? bumbleImg : optimusImg;
 
-  const carX = (laneLerp: number) => ROAD_PAD + laneLerp * LANE_W + LANE_W / 2 - CAR_W / 2;
-
-  const obstacleRect = (o: Obstacle) => ({
-    x: ROAD_PAD + o.lane * LANE_W + LANE_W / 2 - OB_W / 2,
-    y: o.y,
-    w: OB_W,
-    h: OB_H,
-  });
-
-  const pickupRect = (p: Pickup) => ({
-    x: ROAD_PAD + p.lane * LANE_W + LANE_W / 2 - PICK_W / 2,
-    y: p.y,
-    w: PICK_W,
-    h: PICK_H,
-  });
-
-  const carRect = (laneLerp: number) => ({
-    x: carX(laneLerp),
-    y: carBaseY,
-    w: CAR_W,
-    h: CAR_H,
-  });
-
-  const moveLeft = () => {
-    if (!running) return;
-    sRef.current.targetLane = clamp(sRef.current.targetLane - 1, 0, LANES - 1);
-  };
-  const moveRight = () => {
-    if (!running) return;
-    sRef.current.targetLane = clamp(sRef.current.targetLane + 1, 0, LANES - 1);
+  const move = (dir: -1 | 1) => {
+    if (phaseRef.current !== "running") return;
+    const s = g.current;
+    s.targetLane = clamp(s.targetLane + dir, 0, LANES - 1);
   };
 
+  const startGame = (c: CarChoice) => {
+    const now = performance.now();
+    g.current = {
+      targetLane: 1,
+      laneX: 1,
+      obstacles: [],
+      pickups: [],
+      distance: 0,
+      nitroMs: 0,
+      invulnMs: 0,
+      lives: LIVES,
+      // first obstacle after ~0.6s, first nitro after ~1.5s
+      lastObs: now - SPAWN_OBS_MS + 600,
+      lastNitro: now - SPAWN_NITRO_MS + 1500,
+      nextId: 1,
+    };
+    setChoice(c);
+    setPhase("running");
+  };
+
+  const restart = () => {
+    if (choice) startGame(choice);
+  };
+
+  // Keyboard: registered once, reads refs
+  const restartRef = useRef(restart);
+  restartRef.current = restart;
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft" || e.key.toLowerCase() === "a") {
+      const k = e.key.toLowerCase();
+      if (e.key === "ArrowLeft" || k === "a") {
         e.preventDefault();
-        moveLeft();
-      }
-      if (e.key === "ArrowRight" || e.key.toLowerCase() === "d") {
+        move(-1);
+      } else if (e.key === "ArrowRight" || k === "d") {
         e.preventDefault();
-        moveRight();
-      }
-      if (e.key.toLowerCase() === "r") {
+        move(1);
+      } else if (k === "r") {
         e.preventDefault();
-        restart();
+        restartRef.current();
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, choice]);
-
-  const spawnObstacle = () => {
-    const alive = obstaclesRef.current.filter((o) => o.y < STAGE_H + 120);
-    if (alive.length >= 2) return;
-
-    const used = new Set(alive.map((o) => o.lane));
-    let lane = Math.floor(Math.random() * LANES);
-    if (used.has(lane) && Math.random() < 0.85) lane = (lane + 1) % LANES;
-
-    const kind: Obstacle["kind"] = Math.random() < 0.55 ? "" : "";
-    setObstacles((prev) => [...prev, { id: randId(), lane, y: -OB_H - 18, kind }]);
-  };
-
-  const spawnNitro = () => {
-    const alive = pickupsRef.current.filter((p) => p.y < STAGE_H + 120);
-    if (alive.length >= 1) return;
-    const lane = Math.floor(Math.random() * LANES);
-    setPickups((prev) => [...prev, { id: randId(), lane, y: -PICK_H - 26, kind: "nitro" }]);
-  };
-
-  const startGame = (c: CarChoice) => {
-    setChoice(c);
-    setRunning(true);
-    setHit(false);
-    setDistance(0);
-    setNitroMs(0);
-    setObstacles([]);
-    setPickups([]);
-    setShowStarHint(false);
-
-    shownHintThisCrashRef.current = false;
-
-    const now = performance.now();
-    sRef.current.targetLane = 1;
-    sRef.current.laneLerp = 1;
-    sRef.current.lastSpawnObs = now - 9999;
-    sRef.current.lastSpawnNitro = now - 9999;
-
-    window.setTimeout(() => spawnObstacle(), 50);
-    window.setTimeout(() => spawnObstacle(), 500);
-    window.setTimeout(() => spawnNitro(), 900);
-  };
-
-  const restart = () => {
-    if (!choice) return;
-    startGame(choice);
-  };
-
-  const endFail = () => {
-    setHit(true);
-    setRunning(false);
-
-    const earned = starsFromScore(distance);
-    const nextBest = Math.max(bestStars, earned);
-    if (nextBest !== bestStars) setBestStars(nextBest);
-
-    // show hint ONLY after crash and only until 3★
-    if (nextBest < 3 && !shownHintThisCrashRef.current) {
-      shownHintThisCrashRef.current = true;
-      setShowStarHint(true);
-    }
-  };
-
-  // Update bestStars during run + show banner once at 3★
-  useEffect(() => {
-    const nowStars = starsFromScore(distance);
-    if (nowStars > bestStars) setBestStars(nowStars);
-
-    if (nowStars >= 3) {
-      setShowStarHint(false);
-
-      if (!bannerShownRef.current) {
-        bannerShownRef.current = true;
-        setShowStarsUnlocked(true);
-        window.setTimeout(() => setShowStarsUnlocked(false), 1400);
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [distance]);
-
-  useEffect(() => {
-    if (!running) return;
-
-    let lastT = performance.now();
-
-    const loop = (t: number) => {
-      if (!running) return;
-
-      const dtMs = clamp(t - lastT, 0, 34);
-      lastT = t;
-
-      const s = sRef.current;
-
-      const lerpSpeed = isMobile ? 0.2 : 0.18;
-      s.laneLerp = s.laneLerp + (s.targetLane - s.laneLerp) * lerpSpeed;
-
-      const nitroOn = nitroMs > 0;
-
-      const base = 4.0;
-      const maxExtra = 3.0;
-      const ramp = clamp(Math.floor(distance / 520) * 0.2, 0, maxExtra);
-      s.baseSpeed = base + ramp;
-
-      const speed = nitroOn ? s.baseSpeed * 1.65 : s.baseSpeed;
-      s.speed = speed;
-
-      const spawnObsEvery = 1050;
-      const spawnNitroEvery = 2600;
-
-      if (t - s.lastSpawnObs > spawnObsEvery) {
-        s.lastSpawnObs = t;
-        spawnObstacle();
-      }
-      if (t - s.lastSpawnNitro > spawnNitroEvery) {
-        s.lastSpawnNitro = t;
-        if (Math.random() < 0.8) spawnNitro();
-      }
-
-      setObstacles((prev) => prev.map((o) => ({ ...o, y: o.y + speed })).filter((o) => o.y < STAGE_H + 240));
-      setPickups((prev) => prev.map((p) => ({ ...p, y: p.y + speed })).filter((p) => p.y < STAGE_H + 240));
-
-      const cRect = carRect(s.laneLerp);
-
-      const crash = obstaclesRef.current.some((o) => rectsOverlap(cRect, obstacleRect(o)));
-      if (crash) {
-        endFail();
-        return;
-      }
-
-      const gotNitro = pickupsRef.current.some((p) => rectsOverlap(cRect, pickupRect(p)));
-      if (gotNitro) {
-        setPickups((prev) => prev.filter((p) => !rectsOverlap(cRect, pickupRect(p))));
-        setNitroMs((ms) => Math.max(ms, 1400));
-      }
-
-      setDistance((d) => d + speed);
-      if (nitroMs > 0) setNitroMs((ms) => Math.max(0, ms - dtMs));
-
-      raf.current = requestAnimationFrame(loop);
-    };
-
-    raf.current = requestAnimationFrame(loop);
-    return () => {
-      if (raf.current) cancelAnimationFrame(raf.current);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, isMobile, STAGE_H, STAGE_W, ROAD_PAD, ROAD_W, LANE_W, nitroMs, distance]);
-
-  useEffect(() => {
-    return () => {
-      if (raf.current) cancelAnimationFrame(raf.current);
-    };
   }, []);
 
-  const scoreNow = Math.round(distance);
+  // Game loop
+  useEffect(() => {
+    if (phase !== "running") return;
+
+    let raf = 0;
+    let last = performance.now();
+
+    const finish = () => {
+      const s = g.current;
+      const earned = starsFromScore(s.distance);
+      setLastStars(earned);
+      setPhase("over");
+      if (earned > 0) {
+        completeTimer.current = window.setTimeout(
+          () => onCompleteRef.current(earned, `Distance: ${Math.round(s.distance)}`),
+          900
+        );
+      }
+    };
+
+    const step = (now: number) => {
+      const dt = clamp(now - last, 0, 50);
+      last = now;
+      const f = dt / 16.67; // 1.0 at 60fps
+      const s = g.current;
+      const Lc = layoutRef.current;
+
+      // Snappy, frame-rate independent lane change (~100ms)
+      s.laneX += (s.targetLane - s.laneX) * (1 - Math.exp(-dt / 40));
+      if (Math.abs(s.targetLane - s.laneX) < 0.01) s.laneX = s.targetLane;
+
+      const base = 3.6 + clamp(Math.floor(s.distance / 600) * 0.2, 0, 2.6);
+      const speed = (s.nitroMs > 0 ? base * 1.6 : base) * f;
+
+      // Spawning (max 2 obstacles on screen => a free lane always exists)
+      if (now - s.lastObs > SPAWN_OBS_MS) {
+        s.lastObs = now;
+        const alive = s.obstacles.filter((o) => o.y < Lc.stageH);
+        if (alive.length < 2) {
+          const used = new Set(alive.filter((o) => o.y < Lc.stageH * 0.5).map((o) => o.lane));
+          // don't drop a roadblock on top of a nitro that just appeared
+          s.pickups.filter((p) => p.y < 120).forEach((p) => used.add(p.lane));
+          const free = [0, 1, 2].filter((l) => !used.has(l));
+          const lane = free[Math.floor(Math.random() * free.length)] ?? 1;
+          s.obstacles.push({ id: s.nextId++, lane, y: -Lc.obW - 18 });
+        }
+      }
+      if (now - s.lastNitro > SPAWN_NITRO_MS) {
+        s.lastNitro = now;
+        if (s.pickups.length === 0 && Math.random() < 0.8) {
+          const recent = s.obstacles.filter((o) => o.y < 120).map((o) => o.lane);
+          const free = [0, 1, 2].filter((l) => !recent.includes(l));
+          const lane = free[Math.floor(Math.random() * free.length)] ?? 1;
+          s.pickups.push({ id: s.nextId++, lane, y: -Lc.pickW - 26 });
+        }
+      }
+
+      for (const o of s.obstacles) o.y += speed;
+      for (const p of s.pickups) p.y += speed;
+      s.obstacles = s.obstacles.filter((o) => o.y < Lc.stageH + 40);
+      s.pickups = s.pickups.filter((p) => p.y < Lc.stageH + 40);
+
+      // Forgiving hitbox (small hands, small reactions)
+      const shrink = 0.2;
+      const carX = laneCenter(Lc, s.laneX) - Lc.carW / 2;
+      const car: Rect = {
+        x: carX + Lc.carW * shrink,
+        y: Lc.carY + Lc.carH * shrink,
+        w: Lc.carW * (1 - 2 * shrink),
+        h: Lc.carH * (1 - 2 * shrink),
+      };
+      const obRect = (o: Item): Rect => ({ x: laneCenter(Lc, o.lane) - Lc.obW / 2, y: o.y, w: Lc.obW, h: Lc.obW });
+      const pickRect = (p: Item): Rect => ({ x: laneCenter(Lc, p.lane) - Lc.pickW / 2, y: p.y, w: Lc.pickW, h: Lc.pickW });
+
+      if (s.invulnMs <= 0) {
+        const hit = s.obstacles.find((o) => rectsOverlap(car, obRect(o)));
+        if (hit) {
+          s.obstacles = s.obstacles.filter((o) => o !== hit);
+          s.lives -= 1;
+          s.invulnMs = HIT_INVULN_MS;
+          sounds.play("error");
+          if (navigator.vibrate) navigator.vibrate(120);
+        }
+      }
+
+      const got = s.pickups.find((p) => rectsOverlap(car, pickRect(p)));
+      if (got) {
+        s.pickups = s.pickups.filter((p) => p !== got);
+        s.nitroMs = NITRO_MS;
+        sounds.play("success");
+      }
+
+      const prevStars = starsFromScore(s.distance);
+      s.distance += speed;
+      if (starsFromScore(s.distance) > prevStars) sounds.play("fanfare");
+      s.nitroMs = Math.max(0, s.nitroMs - dt);
+      s.invulnMs = Math.max(0, s.invulnMs - dt);
+
+      setFrame((n) => (n + 1) % 1_000_000);
+
+      if (s.lives <= 0) {
+        finish();
+        return;
+      }
+      raf = requestAnimationFrame(step);
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [phase]);
+
+  const s = g.current;
+  const scoreNow = Math.round(s.distance);
+  const liveStars = starsFromScore(s.distance);
+  const carLeft = laneCenter(L, s.laneX) - L.carW / 2;
+  const blink = s.invulnMs > 0 && Math.floor(s.invulnMs / 120) % 2 === 0;
+
+  // Tap left / right half of the road to steer (easier for toddlers than small buttons)
+  const onStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (phase !== "running") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    move(e.clientX - r.left < r.width / 2 ? -1 : 1);
+  };
+
+  const carButton = (c: CarChoice, img: string, name: string) => (
+    <button
+      onClick={() => startGame(c)}
+      style={{
+        display: "flex",
+        flexDirection: L.isMobile ? "row" : "column",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 14,
+        padding: 18,
+        borderRadius: 22,
+        border: `3px solid ${c === "optimus" ? "rgba(239,68,68,0.6)" : "rgba(255,230,109,0.6)"}`,
+        background: "rgba(255,255,255,0.06)",
+        color: "white",
+        fontWeight: 900,
+        fontSize: "1.3rem",
+      }}
+    >
+      <img src={img} alt={name} className="bounce" style={{ width: 120, height: 120, objectFit: "contain" }} draggable={false} />
+      {name}
+    </button>
+  );
+
+  const bigBtn = (color: string): React.CSSProperties => ({
+    flex: 1,
+    minHeight: 96,
+    borderRadius: 24,
+    fontWeight: 900,
+    fontSize: "2.4rem",
+    border: `3px solid ${color}88`,
+    background: `linear-gradient(180deg, ${color}44, rgba(255,255,255,0.06))`,
+    color: "white",
+    boxShadow: "0 16px 30px rgba(0,0,0,0.35)",
+    touchAction: "manipulation",
+    userSelect: "none",
+  });
 
   return (
-  <GameShell
-    current={scoreNow}
-    total={2400}
-    score={0}
-    onBack={onBack}
-  >
+    <GameShell current={scoreNow} total={STAR_THRESHOLDS[2]} score={0} onBack={onBack}>
       <div style={{ width: "100%", maxWidth: 1100, margin: "0 auto" }}>
-        <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginBottom: 12 }}>
-          {choice && (
-            <button
-              onClick={restart}
-              style={{
-                marginLeft: "auto",
-                height: 52,
-                borderRadius: 16,
-                padding: "0 16px",
-                fontWeight: 1000,
-                border: "2px solid rgba(255,255,255,0.14)",
-                background: "rgba(255,255,255,0.08)",
-                color: "white",
-              }}
-            >
-              RESTART
-            </button>
-          )}
-        </div>
-
-        {!choice && (
+        {phase === "pick" && (
           <div
             style={{
-              maxWidth: STAGE_W,
+              maxWidth: L.stageW,
               margin: "0 auto",
               borderRadius: 22,
               border: "2px solid rgba(255,255,255,0.14)",
@@ -337,189 +321,207 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
               padding: 18,
             }}
           >
-            <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 14 }}>
-              <button
-                onClick={() => startGame("optimus")}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  padding: 14,
-                  borderRadius: 18,
-                  border: "2px solid rgba(255,255,255,0.14)",
-                  background: "rgba(255,255,255,0.06)",
-                  color: "white",
-                  fontWeight: 1000,
-                  fontSize: "1.2rem",
-                }}
-              >
-                <img src={optimusImg} alt="Optimus" style={{ width: 92, height: 92, objectFit: "contain" }} draggable={false} />
-                Optimus Prime
-              </button>
-
-              <button
-                onClick={() => startGame("bumblebee")}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 14,
-                  padding: 14,
-                  borderRadius: 18,
-                  border: "2px solid rgba(255,255,255,0.14)",
-                  background: "rgba(255,255,255,0.06)",
-                  color: "white",
-                  fontWeight: 1000,
-                  fontSize: "1.2rem",
-                }}
-              >
-                <img src={bumbleImg} alt="Bumblebee" style={{ width: 92, height: 92, objectFit: "contain" }} draggable={false} />
-                Bumblebee
-              </button>
+            <h2 style={{ textAlign: "center", color: "#ffe66d", marginBottom: 14 }}>{t.runner.pick}</h2>
+            <div style={{ display: "grid", gridTemplateColumns: L.isMobile ? "1fr" : "1fr 1fr", gap: 14 }}>
+              {carButton("optimus", optimusImg, "Optimus Prime")}
+              {carButton("bumblebee", bumbleImg, "Bumblebee")}
             </div>
+            <p style={{ textAlign: "center", color: "#7a8fa6", marginTop: 14 }}>{t.runner.desc}</p>
           </div>
         )}
 
-        {choice && (
+        {phase !== "pick" && (
           <>
             <div
+              onPointerDown={onStagePointerDown}
               style={{
-                width: "100%",
-                maxWidth: STAGE_W,
-                height: STAGE_H,
+                width: L.stageW,
+                height: L.stageH,
                 borderRadius: 22,
                 border: "2px solid rgba(255,255,255,0.14)",
-                background: "linear-gradient(180deg, rgba(30,41,59,0.95), rgba(2,6,23,0.95))",
+                background: "linear-gradient(180deg, #14532d, #052e16)",
                 boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
                 position: "relative",
                 overflow: "hidden",
                 margin: "0 auto",
+                touchAction: "manipulation",
+                userSelect: "none",
               }}
             >
+              {/* road */}
               <div
                 style={{
                   position: "absolute",
-                  left: ROAD_PAD,
+                  left: L.roadPad,
                   top: 0,
-                  width: ROAD_W,
+                  width: L.roadW,
                   height: "100%",
-                  borderRadius: 18,
-                  background: "linear-gradient(180deg, rgba(148,163,184,0.12), rgba(148,163,184,0.06))",
-                  border: "2px solid rgba(255,255,255,0.10)",
+                  background: "linear-gradient(180deg, #475569, #334155)",
+                  borderLeft: "5px solid #e2e8f0",
+                  borderRight: "5px solid #e2e8f0",
                 }}
               />
+              {/* scrolling lane dashes => feeling of speed */}
               {[1, 2].map((i) => (
                 <div
                   key={i}
                   style={{
                     position: "absolute",
-                    left: ROAD_PAD + i * LANE_W,
+                    left: L.roadPad + i * L.laneW - 3,
                     top: 0,
-                    width: 2,
+                    width: 6,
                     height: "100%",
-                    background: "rgba(255,255,255,0.08)",
+                    backgroundImage: "linear-gradient(180deg, rgba(255,255,255,0.75) 50%, transparent 50%)",
+                    backgroundSize: "6px 64px",
+                    backgroundPositionY: s.distance % 64,
                   }}
                 />
               ))}
 
-              {obstacles.map((o) => {
-                const r = obstacleRect(o);
-                return (
-                  <div
-                    key={o.id}
-                    style={{
-                      position: "absolute",
-                      left: r.x,
-                      top: r.y,
-                      width: r.w,
-                      height: r.h,
-                      borderRadius: 18,
-                      overflow: "hidden",
-                      border: "2px solid rgba(255,255,255,0.14)",
-                      background: o.kind === "" ? "rgba(249,115,22,0.22)" : "rgba(148,163,184,0.18)",
-                      boxShadow: "0 14px 28px rgba(0,0,0,0.35)",
-                      display: "grid",
-                      placeItems: "center",
-                      fontWeight: 1000,
-                    }}
-                  >
-                    <img
-                      src={obstacleImg}
-                      alt="obstacle"
-                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.95 }}
-                      draggable={false}
-                      onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
-                    />
-                    {o.kind === "" ? "" : ""}
-                  </div>
-                );
-              })}
+              {s.obstacles.map((o) => (
+                <div
+                  key={o.id}
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    transform: `translate3d(${laneCenter(L, o.lane) - L.obW / 2}px, ${o.y}px, 0)`,
+                    width: L.obW,
+                    height: L.obW,
+                    borderRadius: 18,
+                    overflow: "hidden",
+                    border: "2px solid rgba(255,255,255,0.14)",
+                    background: "rgba(249,115,22,0.35)",
+                    boxShadow: "0 14px 28px rgba(0,0,0,0.35)",
+                    display: "grid",
+                    placeItems: "center",
+                    fontSize: L.obW * 0.55,
+                  }}
+                >
+                  🚧
+                  <img
+                    src={obstacleImg}
+                    alt=""
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                    draggable={false}
+                    onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
+                  />
+                </div>
+              ))}
 
-              {pickups.map((p) => {
-                const r = pickupRect(p);
-                return (
-                  <div
-                    key={p.id}
-                    style={{
-                      position: "absolute",
-                      left: r.x,
-                      top: r.y,
-                      width: r.w,
-                      height: r.h,
-                      borderRadius: 18,
-                      overflow: "hidden",
-                      border: "2px solid rgba(56,189,248,0.35)",
-                      background: "rgba(56,189,248,0.18)",
-                      boxShadow: "0 0 18px rgba(56,189,248,0.35)",
-                      display: "grid",
-                      placeItems: "center",
-                      fontWeight: 1100,
-                    }}
-                  >
-                    <img
-                      src={nitroImg}
-                      alt="nitro"
-                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", opacity: 0.95 }}
-                      draggable={false}
-                      onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
-                    />
-                    NITRO
-                  </div>
-                );
-              })}
+              {s.pickups.map((p) => (
+                <div
+                  key={p.id}
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    transform: `translate3d(${laneCenter(L, p.lane) - L.pickW / 2}px, ${p.y}px, 0)`,
+                    width: L.pickW,
+                    height: L.pickW,
+                    borderRadius: 18,
+                    overflow: "hidden",
+                    border: "2px solid rgba(56,189,248,0.55)",
+                    background: "rgba(56,189,248,0.25)",
+                    boxShadow: "0 0 18px rgba(56,189,248,0.55)",
+                    display: "grid",
+                    placeItems: "center",
+                    fontSize: L.pickW * 0.55,
+                  }}
+                >
+                  ⚡
+                  <img
+                    src={nitroImg}
+                    alt=""
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                    draggable={false}
+                    onError={(e) => ((e.currentTarget as HTMLImageElement).style.display = "none")}
+                  />
+                </div>
+              ))}
 
+              {/* car */}
               <div
                 style={{
                   position: "absolute",
-                  left: carX(sRef.current.laneLerp),
-                  top: carBaseY,
-                  width: CAR_W,
-                  height: CAR_H,
-                  borderRadius: 18,
-                  border: "2px solid rgba(255,255,255,0.14)",
-                  overflow: "hidden",
-                  background: "rgba(0,0,0,0.14)",
-                  boxShadow: hit ? "0 0 0 10px rgba(239,68,68,0.35)" : "0 18px 34px rgba(0,0,0,0.45)",
+                  left: 0,
+                  top: 0,
+                  transform: `translate3d(${carLeft}px, ${L.carY}px, 0) rotate(${(s.targetLane - s.laneX) * 10}deg)`,
+                  width: L.carW,
+                  height: L.carH,
+                  opacity: blink ? 0.35 : 1,
+                  filter: phase === "over" ? "drop-shadow(0 0 16px rgba(239,68,68,0.9))" : "drop-shadow(0 14px 18px rgba(0,0,0,0.5))",
+                  willChange: "transform",
                 }}
               >
                 <img src={carImg} alt="car" style={{ width: "100%", height: "100%", objectFit: "contain" }} draggable={false} />
+                {s.nitroMs > 0 && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      left: L.carW / 2 - 18,
+                      top: L.carH - 6,
+                      width: 36,
+                      height: 56,
+                      borderRadius: 999,
+                      background:
+                        "radial-gradient(circle at 50% 20%, rgba(255,230,109,0.95), rgba(255,119,0,0.75) 45%, rgba(255,0,0,0.0) 72%)",
+                    }}
+                  />
+                )}
               </div>
 
-              {nitroMs > 0 && (
+              {/* HUD: lives + stars */}
+              <div
+                style={{
+                  position: "absolute",
+                  top: 10,
+                  left: 12,
+                  right: 12,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  pointerEvents: "none",
+                }}
+              >
+                <div style={{ fontSize: "1.6rem", letterSpacing: 2 }}>
+                  {Array.from({ length: LIVES }, (_, i) => (
+                    <span key={i} style={{ filter: i < s.lives ? "none" : "grayscale(1) opacity(0.3)" }}>
+                      ❤️
+                    </span>
+                  ))}
+                </div>
+                <div style={{ background: "rgba(0,0,0,0.35)", borderRadius: 99, padding: "4px 10px" }}>
+                  <StarRating stars={liveStars} />
+                </div>
+              </div>
+
+              {phase === "over" && (
                 <div
+                  className="pop"
                   style={{
                     position: "absolute",
-                    left: carX(sRef.current.laneLerp) + CAR_W / 2 - 18,
-                    top: carBaseY + CAR_H - 6,
-                    width: 36,
-                    height: 56,
-                    borderRadius: 999,
-                    pointerEvents: "none",
-                    background:
-                      "radial-gradient(circle at 50% 20%, rgba(255,230,109,0.95), rgba(255,119,0,0.75) 45%, rgba(255,0,0,0.0) 72%)",
-                    filter: "blur(0.25px)",
-                    opacity: 0.95,
+                    inset: 0,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 16,
+                    background: "rgba(2,6,23,0.72)",
                   }}
-                />
+                >
+                  <div style={{ fontSize: "4rem" }}>{lastStars > 0 ? "🏆" : "💥"}</div>
+                  <h2 style={{ color: "#ffe66d", fontSize: "2.2rem" }}>{lastStars > 0 ? t.runner.great : t.runner.gameOver}</h2>
+                  <div style={{ transform: "scale(1.6)" }}>
+                    <StarRating stars={lastStars} />
+                  </div>
+                  <button className="btn btn-yellow" style={{ fontSize: "1.6rem", padding: "18px 42px" }} onClick={restart}>
+                    🔄 {t.runner.again}
+                  </button>
+                  <button className="btn btn-muted" onClick={() => setPhase("pick")}>
+                    🚗 {lang === "de" ? "Auto wechseln" : "Promijeni auto"}
+                  </button>
+                </div>
               )}
             </div>
 
@@ -528,47 +530,19 @@ const RunnerGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 marginTop: 14,
                 display: "flex",
                 gap: 12,
-                width: "100%",
-                maxWidth: STAGE_W,
+                width: L.stageW,
                 marginLeft: "auto",
                 marginRight: "auto",
                 paddingBottom: 8,
               }}
             >
-              <button
-                onClick={moveLeft}
-                style={{
-                  flex: 1,
-                  minHeight: 88,
-                  borderRadius: 22,
-                  fontWeight: 1000,
-                  fontSize: "1.35rem",
-                  border: "2px solid rgba(255,230,109,0.45)",
-                  background: "linear-gradient(180deg, rgba(255,230,109,0.22), rgba(255,255,255,0.06))",
-                  color: "white",
-                  boxShadow: "0 16px 30px rgba(0,0,0,0.35)",
-                }}
-              >
-                LEFT
+              <button onPointerDown={() => move(-1)} style={bigBtn("#ffe66d")} aria-label="left">
+                ⬅️
               </button>
-              <button
-                onClick={moveRight}
-                style={{
-                  flex: 1,
-                  minHeight: 88,
-                  borderRadius: 22,
-                  fontWeight: 1000,
-                  fontSize: "1.35rem",
-                  border: "2px solid rgba(56,189,248,0.45)",
-                  background: "linear-gradient(180deg, rgba(56,189,248,0.22), rgba(255,255,255,0.06))",
-                  color: "white",
-                  boxShadow: "0 16px 30px rgba(0,0,0,0.35)",
-                }}
-              >
-                RIGHT
+              <button onPointerDown={() => move(1)} style={bigBtn("#38bdf8")} aria-label="right">
+                ➡️
               </button>
             </div>
-
           </>
         )}
       </div>

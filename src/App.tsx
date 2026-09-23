@@ -12,6 +12,8 @@ import PuzzleGame from "./games/PuzzleGame";
 import PatternsGame from './games/PatternsGame'; */
 import PhotoPuzzleGame from "./games/PhotoPuzzleGame";
 import RunnerGame from "./games/RunnerGame";
+import FeedDinoGame from "./games/FeedDinoGame";
+import BalloonGame from "./games/BalloonGame";
 import { sounds } from "./audio/sound";
 import StarRating from "./components/StarRating";
 
@@ -39,7 +41,6 @@ const Inner: React.FC = () => {
   const [celebration, setCelebration] = useState(false);
 
   const [lastEarned, setLastEarned] = useState(0);
-  const [lastMissionId, setLastMissionId] = useState("");
 
   const handleSelect = useCallback((m: Mission) => {
     setMissionId(m.id);
@@ -49,7 +50,6 @@ const Inner: React.FC = () => {
   const handleComplete = useCallback(
     (earned: number) => {
       setLastEarned(earned);
-      setLastMissionId(missionId);
 
       setStars((prev) => {
         const updated = { ...prev, [missionId]: Math.max(prev[missionId] ?? 0, earned) };
@@ -59,13 +59,17 @@ const Inner: React.FC = () => {
 
       // Show overlay only if earned > 0
       if (earned > 0) {
+        sounds.play("fanfare");
         setCelebration(true);
       }
     },
     [missionId]
   );
 
-  const handleBack = useCallback(() => setView("home"), []);
+  const handleBack = useCallback(() => {
+    setCelebration(false);
+    setView("home");
+  }, []);
   const gp = { onComplete: handleComplete, onBack: handleBack };
 
   useEffect(() => {
@@ -103,8 +107,10 @@ const Inner: React.FC = () => {
             backdropFilter: "blur(4px)",
           }}
         >
-          <div className="pop" style={{ textAlign: "center", minWidth: 320 }}>
-            <div style={{ height: 12 }} />
+          <div className="pop" style={{ textAlign: "center", minWidth: 280, padding: 16 }}>
+            <div className="bounce" style={{ fontSize: "4.5rem", marginBottom: 8 }}>
+              🎉
+            </div>
 
             <h2
               style={{
@@ -120,11 +126,11 @@ const Inner: React.FC = () => {
               {t.claimStars}
             </h2>
 
-            <div style={{ marginTop: 12, display: "flex", justifyContent: "center" }}>
+            <div style={{ marginTop: 16, display: "flex", justifyContent: "center", transform: "scale(1.8)" }}>
               <StarRating stars={lastEarned} />
             </div>
 
-            <div style={{ height: 16 }} />
+            <div style={{ height: 28 }} />
 
             <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
               <button
@@ -148,9 +154,6 @@ const Inner: React.FC = () => {
               </button>
             </div>
 
-            <div style={{ height: 10, opacity: 0.65, fontSize: "0.9rem" }}>
-              Mission: {lastMissionId} • Stars: {lastEarned}
-            </div>
           </div>
         </div>
       )}
@@ -166,6 +169,8 @@ const Inner: React.FC = () => {
       {view === 'patterns' && <PatternsGame {...gp} />} */}
       {view === "photoPuzzle" && <PhotoPuzzleGame {...gp} />}
       {view === "runner" && <RunnerGame {...gp} />}
+      {view === "feedDino" && <FeedDinoGame {...gp} />}
+      {view === "balloons" && <BalloonGame {...gp} />}
     </>
   );
 };

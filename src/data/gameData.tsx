@@ -17,7 +17,9 @@ export interface Mission {
     | "counting"
     | "patterns"
     | "photoPuzzle"
-    | "runner";
+    | "runner"
+    | "feedDino"
+    | "balloons";
   stars: number;
   unlocked: boolean;
 }
@@ -33,6 +35,8 @@ export const MISSIONS: Mission[] = [
   { id: "patterns", icon: "🔁", image: publicUrl("images/optimus-pose.jpg"), color: "#d97706", game: "patterns", stars: 0, unlocked: true },
   { id: "photoPuzzle", icon: "🧩", image: publicUrl("images/Grimlock.webp"), color: "#38bdf8", game: "photoPuzzle", stars: 0, unlocked: true },
   { id: "runner", icon: "🏃", image: publicUrl("images/optimus-top.png"), color: "#f43f5e", game: "runner", stars: 0, unlocked: true },
+  { id: "feedDino", icon: "🦖", color: "#84cc16", game: "feedDino", stars: 0, unlocked: true },
+  { id: "balloons", icon: "🎈", color: "#ec4899", game: "balloons", stars: 0, unlocked: true },
 ];
 
 // -------- Letters --------

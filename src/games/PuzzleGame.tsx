@@ -4,6 +4,7 @@ import { useLang } from "../data/LangContext";
 import DinoBot from "../components/DinoBot";
 import WinScreen from "../components/WinScreen";
 import { publicUrl } from "../assets/url";
+import { sounds } from "../audio/sound";
 
 interface Props {
   onComplete: (s: number) => void;
@@ -169,32 +170,35 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
     setState((s) => ({ ...s, selectedImage: s.selectedImage === img ? null : img }));
   }, []);
 
-  const placeInSlot = useCallback((slotIdx: number) => {
-    setState((s) => {
-      if (!s.selectedImage) return s;
-      if (s.placedImages[slotIdx] !== null) return s;
+  // Side effects stay outside the state updater (StrictMode runs updaters twice)
+  const placeInSlot = (slotIdx: number) => {
+    const s = state;
+    if (!s.selectedImage) return;
+    if (s.placedImages[slotIdx] !== null) return;
 
-      const img = s.selectedImage;
-      const isCorrect = img === s.solutionImages[slotIdx];
+    const img = s.selectedImage;
+    if (img !== s.solutionImages[slotIdx]) {
+      sounds.play("error");
+      setWrongFlash(slotIdx);
+      window.setTimeout(() => setWrongFlash(null), 450);
+      setState({ ...s, selectedImage: null });
+      return;
+    }
 
-      if (!isCorrect) {
-        setWrongFlash(slotIdx);
-        window.setTimeout(() => setWrongFlash(null), 450);
-        return { ...s, selectedImage: null };
-      }
+    const placed = [...s.placedImages];
+    placed[slotIdx] = img;
 
-      const placed = [...s.placedImages];
-      placed[slotIdx] = img;
+    // 5x5 reuses images => remove only ONE copy from the tray, otherwise the level can't be finished
+    const tray = [...s.trayImages];
+    tray.splice(tray.indexOf(img), 1);
 
-      const tray = s.trayImages.filter((x) => x !== img);
+    sounds.play("success");
+    setCorrectFlash(slotIdx);
+    window.setTimeout(() => setCorrectFlash(null), 450);
+    setPower((p) => Math.min(100, p + 4));
 
-      setCorrectFlash(slotIdx);
-      window.setTimeout(() => setCorrectFlash(null), 450);
-      setPower((p) => Math.min(100, p + 4));
-
-      return { ...s, placedImages: placed, trayImages: tray, selectedImage: null };
-    });
-  }, []);
+    setState({ ...s, placedImages: placed, trayImages: tray, selectedImage: null });
+  };
 
   const onShowPreviewAgain = () => {
     if (showPreview) return;

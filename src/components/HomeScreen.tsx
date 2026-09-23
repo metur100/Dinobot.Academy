@@ -184,15 +184,15 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
                 <div
                   style={{
-                    width: 58,
-                    height: 58,
-                    borderRadius: 16,
+                    width: 76,
+                    height: 76,
+                    borderRadius: 20,
                     background: m.color + "22",
                     border: `3px solid ${m.color}`,
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: "1.8rem",
+                    fontSize: "2.8rem",
                     flexShrink: 0,
                     overflow: "hidden",
                   }}
@@ -205,8 +205,8 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
                 </div>
 
                 <div>
-                  <div style={{ fontFamily: "Fredoka One,cursive", fontSize: "1.05rem", color: m.color, marginBottom: 2 }}>{mt?.title}</div>
-                  <div style={{ color: "#7a8fa6", fontSize: "0.8rem" }}>{mt?.desc}</div>
+                  <div style={{ fontFamily: "Fredoka One,cursive", fontSize: "1.25rem", color: m.color, marginBottom: 2 }}>{mt?.title}</div>
+                  <div style={{ color: "#94a3b8", fontSize: "0.9rem" }}>{mt?.desc}</div>
                 </div>
               </div>
 
