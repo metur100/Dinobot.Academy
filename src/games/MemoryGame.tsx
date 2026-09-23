@@ -1,73 +1,60 @@
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import GameShell from "../components/GameShell";
+import { Burst, Confetti } from "../components/Effects";
 import { MEMORY_POOL } from "../assets/images";
 import { sounds } from "../audio/sound";
 import { useLang } from "../data/LangContext";
-
-type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
-
-function shuffle<T>(arr: T[]) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+import { useViewport } from "../utils/viewport";
+import { shuffle } from "../utils/shuffle";
+import type { GameProps } from "../App";
 
 // Gentle difficulty curve for 2-5 year olds (max 16 cards)
 const ROUNDS = [
-  { grid: 2, pairs: 2, poolShift: 0 },
-  { grid: 3, pairs: 3, poolShift: 4 },
-  { grid: 4, pairs: 6, poolShift: 8 },
-  { grid: 4, pairs: 8, poolShift: 0 },
+  { pairs: 2, poolShift: 0 },
+  { pairs: 3, poolShift: 4 },
+  { pairs: 6, poolShift: 8 },
+  { pairs: 8, poolShift: 0 },
 ] as const;
 const TOTAL_PAIRS = ROUNDS.reduce((a, r) => a + r.pairs, 0);
+const GAP = 12;
 
-type RoundIndex = 0 | 1 | 2 | 3;
+/** pick the column count that gives the biggest cards for this screen */
+const bestGrid = (n: number, w: number, h: number) => {
+  let best = { cols: 2, size: 0 };
+  for (let cols = 2; cols <= Math.min(8, n); cols++) {
+    const rows = Math.ceil(n / cols);
+    const size = Math.min((w - GAP * (cols - 1)) / cols, (h - GAP * (rows - 1)) / rows);
+    if (size > best.size) best = { cols, size };
+  }
+  return { cols: best.cols, size: Math.floor(Math.min(best.size, 200)) };
+};
 
-const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
+const MemoryGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
   const { lang } = useLang();
-  const [roundIndex, setRoundIndex] = useState<RoundIndex>(0);
+  const vp = useViewport();
+  const [roundIndex, setRoundIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const [seed, setSeed] = useState(0);
 
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
   const [moves, setMoves] = useState(0);
-
-  const [roundsWon, setRoundsWon] = useState(0);
   const [totalMoves, setTotalMoves] = useState(0);
+  const [sparks, setSparks] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [confetti, setConfetti] = useState(0);
+  const gridRef = useRef<HTMLDivElement | null>(null);
 
-  const roundDef = ROUNDS[roundIndex];
-  const grid = roundDef.grid;
-  const pairs = roundDef.pairs;
+  const pairs = ROUNDS[roundIndex].pairs;
 
-  // build deck for the current round (changes when round changes)
   const cards = useMemo(() => {
-    const poolLen = MEMORY_POOL.length;
-
-    // safety: if pool empty, avoid crash
-    if (poolLen === 0) return [];
-
-    // rotate by shift (so round 3 uses a different “window”)
-    const start = (roundDef.poolShift + roundIndex * pairs) % poolLen;
+    if (MEMORY_POOL.length === 0) return [];
+    const start = (ROUNDS[roundIndex].poolShift + roundIndex * pairs) % MEMORY_POOL.length;
     const rotated = [...MEMORY_POOL.slice(start), ...MEMORY_POOL.slice(0, start)];
-
-    // KEY CHANGE: shuffle rotated pool so rounds are always random
-    const randomizedPool = shuffle(rotated);
-
-    // pick exactly N unique images for pairs
-    // (if you ever have fewer images than needed, reuse safely)
-    const picked: string[] = [];
-    for (let i = 0; i < pairs; i++) {
-      picked.push(randomizedPool[i % randomizedPool.length]);
-    }
-
-    // make pairs + shuffle deck
+    const pool = shuffle(rotated);
+    const picked = Array.from({ length: pairs }, (_, i) => pool[i % pool.length]);
     return shuffle([...picked, ...picked]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roundIndex, roundDef.poolShift, pairs, seed]);
+  }, [roundIndex, pairs, seed]);
 
   const resetRoundState = () => {
     setFlipped([]);
@@ -75,113 +62,135 @@ const MemoryGame: React.FC<Props> = ({ onComplete, onBack }) => {
     setMoves(0);
   };
 
-  // when a round is completed
+  // round completed
   useEffect(() => {
-    if (cards.length === 0) return;
-    if (matched.length !== cards.length) return;
-
-    setRoundsWon((w) => w + 1);
+    if (cards.length === 0 || matched.length !== cards.length) return;
     setTotalMoves((tm) => tm + moves);
-
     const isLast = roundIndex >= ROUNDS.length - 1;
 
-    const t = window.setTimeout(() => {
+    const t1 = window.setTimeout(() => {
+      sounds.play("fanfare");
+      setConfetti(Date.now());
+    }, 300);
+    const t2 = window.setTimeout(() => {
       if (isLast) {
         // perfect play = 1 move per pair; small kids get plenty of slack
         const ratio = (totalMoves + moves) / TOTAL_PAIRS;
         const stars = ratio <= 2 ? 3 : ratio <= 3 ? 2 : 1;
-        sounds.play("fanfare");
         setFinished(true);
-        onComplete(stars, `Rounds: ${ROUNDS.length}/${ROUNDS.length}, Total moves: ${totalMoves + moves}`);
+        onComplete(stars, `Total moves: ${totalMoves + moves}`);
       } else {
-        sounds.play("fanfare");
-        setRoundIndex((ri) => (ri + 1) as RoundIndex);
+        setRoundIndex((ri) => ri + 1);
         resetRoundState();
+        sounds.play("whoosh");
       }
-    }, 650);
-
-    return () => window.clearTimeout(t);
+    }, 1500);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matched.length, cards.length]);
 
-  const handleFlip = (idx: number) => {
-    if (flipped.includes(idx) || matched.includes(idx)) return;
-    if (flipped.length === 2) return;
-
+  const handleFlip = (idx: number, el: HTMLElement) => {
+    if (flipped.includes(idx) || matched.includes(idx) || flipped.length === 2) return;
+    sounds.play("flip");
     const next = [...flipped, idx];
     setFlipped(next);
+    if (next.length < 2) return;
 
-    if (next.length === 2) {
-      setMoves((m) => m + 1);
-      const [a, b] = next;
-
-      if (cards[a] === cards[b]) {
+    setMoves((m) => m + 1);
+    const [a, b] = next;
+    if (cards[a] === cards[b]) {
+      window.setTimeout(() => {
         sounds.play("success");
+        sounds.play("sparkle");
         setMatched((mm) => [...mm, a, b]);
-        window.setTimeout(() => setFlipped([]), 260);
-      } else {
-        window.setTimeout(() => setFlipped([]), 700);
-      }
+        setFlipped([]);
+        const g = gridRef.current?.getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        if (g) {
+          const id = Date.now();
+          setSparks((s) => [...s, { id, x: r.left - g.left + r.width / 2, y: r.top - g.top + r.height / 2 }]);
+          window.setTimeout(() => setSparks((s) => s.filter((x) => x.id !== id)), 800);
+        }
+      }, 450);
+    } else {
+      window.setTimeout(() => {
+        sounds.play("error");
+        setFlipped([]);
+      }, 1000);
     }
   };
 
+  const { cols, size } = bestGrid(cards.length, Math.min(vp.w - 32, 1100), vp.h - 150);
+
   return (
-    <GameShell onBack={onBack} current={roundIndex + 1} total={ROUNDS.length} score={roundsWon}>
-      <div style={{ width: "100%", maxWidth: 1100, margin: "0 auto", padding: "0 14px 40px" }}>
-        <div style={{ fontSize: "1.25rem", fontWeight: 800, marginBottom: 14, textAlign: "center" }}>
-          {"🟢".repeat(matched.length / 2)}
-          {"⚪".repeat(Math.max(0, pairs - matched.length / 2))}
+    <GameShell onBack={onBack} current={roundIndex + 1} total={ROUNDS.length} score={0}>
+      <Confetti seed={confetti} count={40} />
+      <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
+        <div style={{ fontSize: "1.3rem", textAlign: "center", letterSpacing: 2 }}>
+          {Array.from({ length: pairs }, (_, i) => (
+            <span key={i} className={i < matched.length / 2 ? "pop" : undefined} style={{ display: "inline-block" }}>
+              {i < matched.length / 2 ? "⭐" : "⚪"}
+            </span>
+          ))}
         </div>
 
         {finished && (
-          <div className="pop" style={{ textAlign: "center", marginBottom: 16 }}>
-            <button
-              className="btn btn-yellow"
-              style={{ fontSize: "1.3rem" }}
-              onClick={() => {
-                setFinished(false);
-                setRoundsWon(0);
-                setTotalMoves(0);
-                resetRoundState();
-                setRoundIndex(0);
-                setSeed((s) => s + 1);
-              }}
-            >
-              🔄 {lang === "de" ? "Nochmal spielen" : "Igraj opet"}
-            </button>
-          </div>
+          <button
+            className="btn btn-yellow pop"
+            style={{ fontSize: "1.3rem" }}
+            onClick={() => {
+              setFinished(false);
+              setTotalMoves(0);
+              resetRoundState();
+              setRoundIndex(0);
+              setSeed((s) => s + 1);
+            }}
+          >
+            🔄 {lang === "de" ? "Nochmal spielen" : "Igraj opet"}
+          </button>
         )}
 
         <div
-          className="memoryGrid"
+          ref={gridRef}
           style={{
+            position: "relative",
             display: "grid",
-            gridTemplateColumns: `repeat(${grid}, minmax(0, 1fr))`,
-            gap: grid <= 3 ? 20 : 14,
-            maxWidth: grid <= 2 ? 420 : grid === 3 ? 560 : 680,
-            margin: "0 auto",
+            gridTemplateColumns: `repeat(${cols}, ${size}px)`,
+            gap: GAP,
+            justifyContent: "center",
           }}
         >
           {cards.map((src, idx) => {
-            const isFlipped = flipped.includes(idx) || matched.includes(idx);
-
+            const open = flipped.includes(idx) || matched.includes(idx);
+            const isMatched = matched.includes(idx);
             return (
               <button
-                key={`${roundIndex}-${idx}`}
+                key={`${roundIndex}-${seed}-${idx}`}
                 type="button"
-                onClick={() => handleFlip(idx)}
-                className="memoryCard"
+                onClick={(e) => handleFlip(idx, e.currentTarget)}
+                className="flipCard zoomIn"
+                style={{ width: size, height: size, animationDelay: `${idx * 0.04}s` }}
               >
-                {isFlipped ? (
-                  <img src={src} alt="card" draggable={false} className="memoryImg" />
-                ) : (
-                  <div className="memoryBack" style={{ display: "grid", placeItems: "center", fontSize: "2.4rem", opacity: 0.8 }}>
+                <div className={`flipInner${open ? " open" : ""}`}>
+                  <div className="flipFace flipBack" style={{ fontSize: size * 0.4 }}>
                     ⭐
                   </div>
-                )}
+                  <div
+                    className="flipFace flipFront"
+                    style={{ boxShadow: isMatched ? "0 0 0 4px #22c55e, 0 0 18px rgba(34,197,94,0.6)" : undefined }}
+                  >
+                    <img src={src} alt="card" draggable={false} />
+                  </div>
+                </div>
               </button>
             );
           })}
+          {sparks.map((s) => (
+            <Burst key={s.id} x={s.x} y={s.y} emoji="⭐" count={8} radius={size * 0.7} />
+          ))}
         </div>
       </div>
     </GameShell>

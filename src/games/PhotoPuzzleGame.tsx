@@ -2,8 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import GameShell from "../components/GameShell";
 import { PHOTO_POOL } from "../assets/images";
 import { useViewport } from "../utils/viewport";
+import { sounds } from "../audio/sound";
+import { Confetti } from "../components/Effects";
+import type { GameProps } from "../App";
 
-type Props = { onComplete: (stars: number, detail: string) => void; onBack: () => void };
+type Props = GameProps;
 
 function range(n: number) {
   return Array.from({ length: n }, (_, i) => i);
@@ -54,17 +57,24 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const [tray, setTray] = useState<number[]>(() => shuffle(range(total)));
   const [slots, setSlots] = useState<(number | null)[]>(() => Array(total).fill(null));
   const [moves, setMoves] = useState(0);
+  const [confetti, setConfetti] = useState(0);
 
   const isComplete = slots.length === total && slots.every((v, i) => v === i);
 
   useEffect(() => {
     if (!isComplete) return;
+    sounds.play("fanfare");
+    setConfetti(Date.now());
+    // 3 pictures = 1 star, 6 = 2 stars (saved right away), 9 = 3 stars
+    if (levelIndex === 2) onComplete(1, "Level 3", { silent: true });
+    if (levelIndex === 5) onComplete(2, "Level 6", { silent: true });
     const t = window.setTimeout(() => {
       if (levelIndex < levels.length - 1) setLevelIndex((i) => i + 1);
       else onComplete(3, `Finished 9 levels. Moves last level: ${moves}`);
-    }, 700);
+    }, 1600);
     return () => window.clearTimeout(t);
-  }, [isComplete, levelIndex, levels.length, moves, onComplete]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isComplete, levelIndex]);
 
   // ---- sizing
   const pad = 16;
@@ -225,6 +235,9 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
       stopDragging();
       return;
     }
+    // a piece on its right place sounds happy, anything else just "clicks"
+    if (target.kind === "board") sounds.play(piece === target.slotIndex ? "success" : "snap");
+    else sounds.play("flip");
 
     if (target.kind === "tray") {
       if (from.kind === "board") {
@@ -280,6 +293,7 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
   const onPointerDownTray = (e: React.PointerEvent, piece: number, indexInTray: number) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    sounds.play("tap");
     setDragging({
       from: { kind: "tray", piece, indexInTray },
       piece,
@@ -291,6 +305,7 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
   const onPointerDownBoard = (e: React.PointerEvent, slotIndex: number, piece: number) => {
     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    sounds.play("tap");
     setDragging({
       from: { kind: "board", piece, slotIndex },
       piece,
@@ -341,6 +356,7 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
   return (
     <GameShell onBack={onBack} current={levelIndex + 1} total={levels.length} score={moves}>
+      <Confetti seed={confetti} count={45} />
       <div
         style={{ width: "100%", maxWidth: 980, margin: "0 auto" }}
         onPointerMove={onPointerMove}
@@ -403,6 +419,8 @@ const PhotoPuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
                 style={{
                   ...tileFrameStyle(sizesPx.boardTile, filledPiece !== null, highlight),
                   cursor: filledPiece !== null ? "grab" : "default",
+                  // right piece in the right place => soft green glow (helps small kids)
+                  ...(filledPiece === slotIndex && !highlight ? { border: "3px solid #22c55e" } : {}),
                 }}
               >
                 {filledPiece !== null ? (

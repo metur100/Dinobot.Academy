@@ -2,20 +2,17 @@ import React, { useState, useCallback, useEffect } from "react";
 import { LangProvider, useLang } from "./data/LangContext";
 import { Mission } from "./data/gameData";
 import HomeScreen from "./components/HomeScreen";
-/* import LettersGame  from './games/LettersGame';
-import NumbersGame  from './games/NumbersGame';
-import ShapesGame   from './games/ShapesGame';
-import ColorsGame   from './games/ColorsGame'; */
 import MemoryGame from "./games/MemoryGame";
 import PuzzleGame from "./games/PuzzleGame";
-/* import CountingGame from './games/CountingGame';
-import PatternsGame from './games/PatternsGame'; */
 import PhotoPuzzleGame from "./games/PhotoPuzzleGame";
 import RunnerGame from "./games/RunnerGame";
 import FeedDinoGame from "./games/FeedDinoGame";
 import BalloonGame from "./games/BalloonGame";
+import ColoringGame from "./games/ColoringGame";
+import RoboCodeGame from "./games/RoboCodeGame";
 import { sounds } from "./audio/sound";
 import StarRating from "./components/StarRating";
+import { Confetti } from "./components/Effects";
 
 const STORAGE_KEY = "dinobot-stars-v2";
 const load = (): Record<string, number> => {
@@ -31,6 +28,13 @@ const save = (data: Record<string, number>) => {
   } catch {}
 };
 
+/**
+ * Every game gets this callback.
+ * silent: true => only save the stars (milestone in a long game, the game shows its own effect)
+ */
+export type CompleteFn = (stars: number, detail?: string, opts?: { silent?: boolean }) => void;
+export type GameProps = { onComplete: CompleteFn; onBack: () => void };
+
 type View = "home" | Mission["game"];
 
 const Inner: React.FC = () => {
@@ -39,27 +43,28 @@ const Inner: React.FC = () => {
   const [missionId, setMissionId] = useState("");
   const [stars, setStars] = useState<Record<string, number>>(load);
   const [celebration, setCelebration] = useState(false);
-
+  const [confetti, setConfetti] = useState(0);
   const [lastEarned, setLastEarned] = useState(0);
 
   const handleSelect = useCallback((m: Mission) => {
+    sounds.play("tap");
     setMissionId(m.id);
     setView(m.game);
   }, []);
 
-  const handleComplete = useCallback(
-    (earned: number) => {
-      setLastEarned(earned);
-
+  const handleComplete = useCallback<CompleteFn>(
+    (earned, _detail, opts) => {
       setStars((prev) => {
-        const updated = { ...prev, [missionId]: Math.max(prev[missionId] ?? 0, earned) };
+        if ((prev[missionId] ?? 0) >= earned) return prev;
+        const updated = { ...prev, [missionId]: earned };
         save(updated);
         return updated;
       });
 
-      // Show overlay only if earned > 0
-      if (earned > 0) {
-        sounds.play("fanfare");
+      if (earned > 0 && !opts?.silent) {
+        setLastEarned(earned);
+        sounds.play("tada");
+        setConfetti(Date.now());
         setCelebration(true);
       }
     },
@@ -69,36 +74,20 @@ const Inner: React.FC = () => {
   // opening a game from further down the home list must not start scrolled down
   useEffect(() => {
     document.getElementById("root")?.scrollTo(0, 0);
+    if (view === "home") sounds.stopEngine();
   }, [view]);
 
   const handleBack = useCallback(() => {
+    sounds.play("tap");
     setCelebration(false);
     setView("home");
   }, []);
-  const gp = { onComplete: handleComplete, onBack: handleBack };
-
-  useEffect(() => {
-    // Start BG music after first user gesture (mobile friendly)
-    const onFirstGesture = () => {
-      sounds.startBg();
-      window.removeEventListener("pointerdown", onFirstGesture);
-      window.removeEventListener("touchstart", onFirstGesture);
-      window.removeEventListener("keydown", onFirstGesture);
-    };
-
-    window.addEventListener("pointerdown", onFirstGesture, { passive: true });
-    window.addEventListener("touchstart", onFirstGesture, { passive: true });
-    window.addEventListener("keydown", onFirstGesture);
-
-    return () => {
-      window.removeEventListener("pointerdown", onFirstGesture);
-      window.removeEventListener("touchstart", onFirstGesture);
-      window.removeEventListener("keydown", onFirstGesture);
-    };
-  }, []);
+  const gp: GameProps = { onComplete: handleComplete, onBack: handleBack };
 
   return (
     <>
+      <Confetti seed={confetti} emojis={["⭐", "🦖", "🎈"]} />
+
       {celebration && (
         <div
           style={{
@@ -110,17 +99,18 @@ const Inner: React.FC = () => {
             justifyContent: "center",
             background: "rgba(0,0,0,0.75)",
             backdropFilter: "blur(4px)",
+            padding: 16,
           }}
         >
-          <div className="pop" style={{ textAlign: "center", minWidth: 280, padding: 16 }}>
-            <div className="bounce" style={{ fontSize: "4.5rem", marginBottom: 8 }}>
+          <div className="pop" style={{ textAlign: "center", width: "min(420px, 100%)" }}>
+            <div className="bounce" style={{ fontSize: "clamp(3.5rem, 12vw, 5rem)", marginBottom: 8 }}>
               🎉
             </div>
 
             <h2
               style={{
                 fontFamily: "Fredoka One,cursive",
-                fontSize: "2.3rem",
+                fontSize: "clamp(1.8rem, 7vw, 2.4rem)",
                 background: "linear-gradient(135deg,#ff6b35,#ffe66d)",
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
@@ -131,51 +121,40 @@ const Inner: React.FC = () => {
               {t.claimStars}
             </h2>
 
-            <div style={{ marginTop: 16, display: "flex", justifyContent: "center", transform: "scale(1.8)" }}>
+            <div style={{ marginTop: 18, display: "flex", justifyContent: "center", transform: "scale(1.9)" }}>
               <StarRating stars={lastEarned} />
             </div>
 
-            <div style={{ height: 28 }} />
+            <div style={{ height: 32 }} />
 
-            <div style={{ display: "flex", gap: 12, justifyContent: "center" }}>
-              <button
-                className="btn btn-muted"
-                onClick={() => {
-                  setCelebration(false);
-                  // stay in game (no forced home)
-                }}
-              >
-                OK
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+              <button className="btn btn-muted" style={{ minWidth: 120 }} onClick={() => setCelebration(false)}>
+                👍 OK
               </button>
-
               <button
                 className="btn btn-yellow"
+                style={{ minWidth: 120 }}
                 onClick={() => {
                   setCelebration(false);
                   setView("home");
                 }}
               >
-                {t.academy}
+                🏠 {t.academy}
               </button>
             </div>
-
           </div>
         </div>
       )}
 
       {view === "home" && <HomeScreen missionStars={stars} onSelect={handleSelect} />}
-      {/* {view === 'letters'  && <LettersGame  {...gp} />}
-      {view === 'numbers'  && <NumbersGame  {...gp} />}
-      {view === 'shapes'   && <ShapesGame   {...gp} />}
-      {view === 'colors'   && <ColorsGame   {...gp} />} */}
       {view === "memory" && <MemoryGame {...gp} />}
       {view === "puzzle" && <PuzzleGame {...gp} />}
-      {/* {view === 'counting' && <CountingGame {...gp} />}
-      {view === 'patterns' && <PatternsGame {...gp} />} */}
       {view === "photoPuzzle" && <PhotoPuzzleGame {...gp} />}
       {view === "runner" && <RunnerGame {...gp} />}
       {view === "feedDino" && <FeedDinoGame {...gp} />}
       {view === "balloons" && <BalloonGame {...gp} />}
+      {view === "coloring" && <ColoringGame {...gp} />}
+      {view === "roboCode" && <RoboCodeGame {...gp} />}
     </>
   );
 };

@@ -19,7 +19,11 @@ export interface Mission {
     | "photoPuzzle"
     | "runner"
     | "feedDino"
-    | "balloons";
+    | "balloons"
+    | "coloring"
+    | "roboCode";
+  /** recommended minimum age (shown as a badge for parents) */
+  age?: number;
   stars: number;
   unlocked: boolean;
 }
@@ -29,14 +33,16 @@ export const MISSIONS: Mission[] = [
   { id: "numbers", icon: "🔢", image: publicUrl("images/optimus-fortnite.jpg"), color: "#4ecdc4", game: "numbers", stars: 0, unlocked: true },
   { id: "shapes", icon: "🔷", image: publicUrl("images/trex-volcano.jpg"), color: "#a855f7", game: "shapes", stars: 0, unlocked: true },
   { id: "colors", icon: "🎨", image: publicUrl("images/optimus-pose.jpg"), color: "#f97316", game: "colors", stars: 0, unlocked: true },
-  { id: "memory", icon: "🧠", image: publicUrl("images/optimus-face.jpg"), color: "#22c55e", game: "memory", stars: 0, unlocked: true },
-  { id: "puzzle", icon: "🧩", image: publicUrl("images/trex.jpg"), color: "#e11d48", game: "puzzle", stars: 0, unlocked: true },
+  { id: "memory", icon: "🧠", image: publicUrl("images/optimus-face.jpg"), color: "#22c55e", game: "memory", age: 3, stars: 0, unlocked: true },
+  { id: "puzzle", icon: "🧩", image: publicUrl("images/trex.jpg"), color: "#e11d48", game: "puzzle", age: 4, stars: 0, unlocked: true },
   { id: "counting", icon: "🔢", image: publicUrl("images/trex-volcano.jpg"), color: "#0ea5e9", game: "counting", stars: 0, unlocked: true },
   { id: "patterns", icon: "🔁", image: publicUrl("images/optimus-pose.jpg"), color: "#d97706", game: "patterns", stars: 0, unlocked: true },
-  { id: "photoPuzzle", icon: "🧩", image: publicUrl("images/Grimlock.webp"), color: "#38bdf8", game: "photoPuzzle", stars: 0, unlocked: true },
-  { id: "runner", icon: "🏃", image: publicUrl("images/optimus-top.png"), color: "#f43f5e", game: "runner", stars: 0, unlocked: true },
-  { id: "feedDino", icon: "🦖", color: "#84cc16", game: "feedDino", stars: 0, unlocked: true },
-  { id: "balloons", icon: "🎈", color: "#ec4899", game: "balloons", stars: 0, unlocked: true },
+  { id: "photoPuzzle", icon: "🧩", image: publicUrl("images/Grimlock.webp"), color: "#38bdf8", game: "photoPuzzle", age: 4, stars: 0, unlocked: true },
+  { id: "runner", icon: "🏃", image: publicUrl("images/optimus-top.png"), color: "#f43f5e", game: "runner", age: 3, stars: 0, unlocked: true },
+  { id: "feedDino", icon: "🦖", color: "#84cc16", game: "feedDino", age: 2, stars: 0, unlocked: true },
+  { id: "balloons", icon: "🎈", color: "#ec4899", game: "balloons", age: 2, stars: 0, unlocked: true },
+  { id: "coloring", icon: "🎨", color: "#f59e0b", game: "coloring", age: 2, stars: 0, unlocked: true },
+  { id: "roboCode", icon: "🤖", color: "#06b6d4", game: "roboCode", age: 5, stars: 0, unlocked: true },
 ];
 
 // -------- Letters --------

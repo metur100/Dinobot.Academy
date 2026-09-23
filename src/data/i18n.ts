@@ -35,9 +35,11 @@ export const TRANSLATIONS = {
       counting: { title: "Zähl-Quest!", desc: "Zähle die Dinosaurier und Sterne!" },
       patterns: { title: "Muster-Detektor!", desc: "Erkenne das Muster und vervollständige es!" },
       photoPuzzle: { title: "Foto-Puzzle!", desc: "Setze ein echtes Bild als Puzzle zusammen!" },
-      runner: { title: "Optimus Runner!", desc: "Fahre, sammle Nitro und weiche aus!" },
+      runner: { title: "Optimus Runner!", desc: "Lange Fahrt durch Stadt, Wüste und Nacht!" },
       feedDino: { title: "Dino füttern!", desc: "Der Dino hat Hunger! Gib ihm das Richtige!" },
       balloons: { title: "Ballon-Party!", desc: "Lass die Ballons platzen und zähle mit!" },
+      coloring: { title: "Malbuch!", desc: "Male Bilder bunt an – dann werden sie lebendig!" },
+      roboCode: { title: "Robo-Code!", desc: "Programmiere den Roboter mit Pfeilen!" },
     },
 
     letters: {
@@ -62,7 +64,7 @@ export const TRANSLATIONS = {
     photoPuzzle: { title: "Foto-Puzzle!", desc: "Ziehe Teile an die richtige Stelle!", choose: "Wähle ein Bild", result: "Puzzle fertig!" },
     runner: {
       title: "Optimus Runner!",
-      desc: "Tippe links oder rechts auf die Straße, um auszuweichen. Sammle Nitro ⚡!",
+      desc: "Fahre durch Stadt, Wüste und Nacht bis ins Ziel! Tippe links oder rechts. Sammle 💎 und ⚡, hupe mit 📯!",
       start: "Start",
       score: "Punkte",
       best: "Bestwert",
@@ -81,6 +83,16 @@ export const TRANSLATIONS = {
       great: "Super gezählt!",
       again: "Nochmal spielen",
     },
+    coloring: { done: "Bilder fertig" },
+    roboCode: {
+      run: "Start",
+      great: "Geschafft!",
+      next: "Weiter",
+      again: "Nochmal von vorne",
+      help: "Tippe auf einen Pfeil im Programm, um ihn zu löschen",
+    },
+    sound: { on: "Ton an", off: "Ton aus" },
+    age: "ab",
     puzzle: {
       title: "Puzzle-Abenteuer!",
       hint: "Wähle ein Teil, dann tippe auf das richtige Feld!",
@@ -124,9 +136,11 @@ export const TRANSLATIONS = {
       counting: { title: "Misija brojanja!", desc: "Prebroji dinosauruse i zvijezde!" },
       patterns: { title: "Detektor obrazaca!", desc: "Prepoznaj obrazac i dovrši ga!" },
       photoPuzzle: { title: "Foto puzzle!", desc: "Složi pravu sliku kao puzzle!" },
-      runner: { title: "Optimus runner!", desc: "Vozi, skupljaj nitro i izbjegavaj prepreke!" },
+      runner: { title: "Optimus runner!", desc: "Duga vožnja kroz grad, pustinju i noć!" },
       feedDino: { title: "Nahrani dina!", desc: "Dino je gladan! Daj mu pravu hranu!" },
       balloons: { title: "Balon žurka!", desc: "Pucaj balone i broji s nama!" },
+      coloring: { title: "Bojanka!", desc: "Oboji slike – onda ožive!" },
+      roboCode: { title: "Robo-kod!", desc: "Programiraj robota strelicama!" },
     },
 
     letters: { title: "Slova!", hint: "Tapni tačna slova da završiš riječ!", wordWas: "Riječ je bila:", result: "riječi tačno!" },
@@ -146,7 +160,7 @@ export const TRANSLATIONS = {
     photoPuzzle: { title: "Foto puzzle!", desc: "Prevuci dijelove na pravo mjesto!", choose: "Izaberi sliku", result: "Puzzle završen!" },
     runner: {
       title: "Optimus runner!",
-      desc: "Tapni lijevo ili desno na cestu da izbjegneš prepreke. Skupljaj nitro ⚡!",
+      desc: "Vozi kroz grad, pustinju i noć do cilja! Tapni lijevo ili desno. Skupljaj 💎 i ⚡, trubi sa 📯!",
       start: "Start",
       score: "Poeni",
       best: "Rekord",
@@ -165,6 +179,16 @@ export const TRANSLATIONS = {
       great: "Super brojanje!",
       again: "Igraj opet",
     },
+    coloring: { done: "slika gotovo" },
+    roboCode: {
+      run: "Start",
+      great: "Bravo!",
+      next: "Dalje",
+      again: "Ispočetka",
+      help: "Tapni strelicu u programu da je obrišeš",
+    },
+    sound: { on: "Zvuk uključen", off: "Zvuk isključen" },
+    age: "od",
     puzzle: {
       title: "Puzzle!",
       hint: "Odaberi dio, pa tapni pravo polje!",

@@ -3,6 +3,7 @@ import { MISSIONS, Mission } from "../data/gameData";
 import { useLang } from "../data/LangContext";
 import StarRating from "./StarRating";
 import { publicUrl } from "../assets/url";
+import { sounds } from "../audio/sound";
 
 interface Props {
   missionStars: Record<string, number>;
@@ -21,6 +22,7 @@ const DISABLED_GAMES = new Set<Mission["game"]>([
 
 const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
   const { lang, setLang, t } = useLang();
+  const [soundOn, setSoundOn] = React.useState(sounds.isEnabled());
 
   // Filter missions shown on home screen to match App.tsx routing
   const visibleMissions = MISSIONS.filter((m) => !DISABLED_GAMES.has(m.game));
@@ -44,8 +46,29 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
 
   return (
     <div style={{ minHeight: "100%", background: "var(--bg)", padding: "16px clamp(14px, 3vw, 32px) 28px" }}>
-      {/* Language switcher */}
-      <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginBottom: 16 }}>
+      {/* Sound toggle + language switcher */}
+      <div style={{ display: "flex", justifyContent: "flex-end", gap: 10, marginBottom: 16, flexWrap: "wrap" }}>
+        <button
+          onClick={() => {
+            const v = !soundOn;
+            sounds.setEnabled(v);
+            setSoundOn(v);
+            if (v) sounds.play("success");
+          }}
+          aria-label={soundOn ? t.sound.on : t.sound.off}
+          title={soundOn ? t.sound.on : t.sound.off}
+          style={{
+            width: 44,
+            height: 38,
+            borderRadius: 50,
+            fontSize: "1.2rem",
+            background: "var(--card)",
+            border: "2px solid #2a3a4a",
+            marginRight: "auto",
+          }}
+        >
+          {soundOn ? "🔊" : "🔇"}
+        </button>
         {(["de", "bs"] as const).map((l) => (
           <button
             key={l}
@@ -150,6 +173,7 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
               key={m.id}
               onClick={() => onSelect(m)}
               style={{
+                minHeight: 150,
                 background: done ? `linear-gradient(135deg,${m.color}22,${m.color}0d)` : "var(--card)",
                 border: `3px solid ${done ? m.color : "#1e2d3d"}`,
                 borderRadius: 18,
@@ -168,6 +192,24 @@ const HomeScreen: React.FC<Props> = ({ missionStars, onSelect }) => {
                 (e.currentTarget as HTMLElement).style.transform = "";
               }}
             >
+              {m.age && (
+                <span
+                  style={{
+                    position: "absolute",
+                    top: 10,
+                    right: 12,
+                    padding: "2px 10px",
+                    borderRadius: 99,
+                    fontSize: "0.8rem",
+                    fontWeight: 900,
+                    color: "#0d1117",
+                    background: m.color,
+                    zIndex: 1,
+                  }}
+                >
+                  {t.age} {m.age}+
+                </span>
+              )}
               <div
                 style={{
                   position: "absolute",

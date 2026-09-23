@@ -6,11 +6,10 @@ import WinScreen from "../components/WinScreen";
 import { publicUrl } from "../assets/url";
 import { sounds } from "../audio/sound";
 import { useViewport } from "../utils/viewport";
+import { Confetti } from "../components/Effects";
+import type { GameProps } from "../App";
 
-interface Props {
-  onComplete: (s: number) => void;
-  onBack: () => void;
-}
+type Props = GameProps;
 
 type LevelDef = { size: 3 | 4 | 5 };
 
@@ -110,6 +109,7 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
   const [wrongFlash, setWrongFlash] = useState<number | null>(null);
   const [correctFlash, setCorrectFlash] = useState<number | null>(null);
+  const [confetti, setConfetti] = useState(0);
 
   const dinobot = DINOBOTS[5];
 
@@ -156,6 +156,10 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
 
     setScore((s) => s + 1);
     setPower((p) => Math.min(100, p + 25));
+    sounds.play("fanfare");
+    setConfetti(Date.now());
+    // every finished board = 1 star, saved right away
+    if (levelIndex < LEVELS.length - 1) onComplete(levelIndex + 1, "Level " + (levelIndex + 1), { silent: true });
 
     const id = setTimeout(() => {
       if (levelIndex >= LEVELS.length - 1) {
@@ -163,12 +167,14 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
       } else {
         setLevelIndex((i) => i + 1);
       }
-    }, 600);
+    }, 1400);
 
     return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isLevelComplete, levelIndex]);
 
   const selectImage = useCallback((img: string) => {
+    sounds.play("tap");
     setState((s) => ({ ...s, selectedImage: s.selectedImage === img ? null : img }));
   }, []);
 
@@ -194,6 +200,7 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
     const tray = [...s.trayImages];
     tray.splice(tray.indexOf(img), 1);
 
+    sounds.play("snap");
     sounds.play("success");
     setCorrectFlash(slotIdx);
     window.setTimeout(() => setCorrectFlash(null), 450);
@@ -230,7 +237,8 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
   const bankTile = vp.isTablet ? 88 : vp.w < 380 ? 58 : 70;
 
   return (
-    <div className="screen" style={{ gap: 16, justifyContent: "flex-start", paddingTop: 20 }}>
+    <div className="screen gameScreen">
+      <Confetti seed={confetti} count={45} />
       {/* Top bar */}
       <div style={{ display: "flex", justifyContent: "space-between", width: "100%", maxWidth: 680, alignItems: "center" }}>
         <button className="btn btn-muted" style={{ padding: "8px 16px", fontSize: "0.9rem" }} onClick={onBack}>
@@ -241,7 +249,7 @@ const PuzzleGame: React.FC<Props> = ({ onComplete, onBack }) => {
           {levelIndex + 1}/{LEVELS.length} • {state.size}×{state.size}
         </div>
 
-        <div style={{ fontSize: "0.95rem", color: "#7a8fa6" }}>{elapsed}s</div>
+        <div style={{ width: 60 }} />
       </div>
 
       <DinoBot {...dinobot} powerLevel={power} size={70} animate={false} />
