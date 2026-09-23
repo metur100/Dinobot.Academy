@@ -329,6 +329,10 @@ const ANIMALS: Record<AnimalName, () => void> = {
 // ---------------- engine loop (runner) ----------------
 let engine: { osc: OscillatorNode; osc2: OscillatorNode; gain: GainNode; filter: BiquadFilterNode } | null = null;
 
+/** set by the Android app via webView.addJavascriptInterface(..., "AndroidTTS") */
+type NativeTts = { speak(text: string, lang: string): void; stop(): void };
+const nativeTts = (): NativeTts | undefined => (window as unknown as { AndroidTTS?: NativeTts }).AndroidTTS;
+
 export const sounds = {
   isEnabled: () => enabled,
 
@@ -342,6 +346,7 @@ export const sounds = {
     if (!v) {
       sounds.stopEngine();
       try {
+        nativeTts()?.stop();
         window.speechSynthesis?.cancel();
       } catch {
         // ignore
@@ -452,6 +457,12 @@ export const sounds = {
   speak(text: string, lang: "de" | "bs") {
     if (!enabled) return;
     try {
+      // Android WebView has no speechSynthesis: the app injects a native TextToSpeech bridge instead
+      const native = nativeTts();
+      if (native) {
+        native.speak(text, lang);
+        return;
+      }
       const synth = window.speechSynthesis;
       if (!synth) return;
       const prefixes = lang === "de" ? ["de"] : ["bs", "hr", "sr"];
