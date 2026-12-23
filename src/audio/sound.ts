@@ -25,8 +25,8 @@ export type SfxName =
   | "snap"
   | "hint";
 
-const MUTE_KEY = "tala-sound";
-const SLOW_KEY = "tala-slow-voice";
+const MUTE_KEY = "pippity-sound";
+const SPEED_KEY = "pippity-voice-speed";
 const BASE = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
 let ctx: AudioContext | null = null;
@@ -39,11 +39,12 @@ let enabled = (() => {
     return true;
   }
 })();
-let slowVoice = (() => {
+let voiceSpeed = (() => {
   try {
-    return localStorage.getItem(SLOW_KEY) === "1";
+    const saved = Number(localStorage.getItem(SPEED_KEY));
+    return Number.isFinite(saved) && saved >= 0.7 && saved <= 1.3 ? saved : 1;
   } catch {
-    return false;
+    return 1;
   }
 })();
 
@@ -195,6 +196,8 @@ const SFX: Record<SfxName, () => void> = {
   hint: () => [0, 2, 4].forEach((n, i) => tone({ freq: NOTE(n + 4), dur: 160, gain: 0.035, delay: i * 90 })),
 };
 
+const animalBuffers = new Map<string, AudioBuffer>();
+
 /* --------------------------------- Voice pack -------------------------------- */
 
 type VoiceLineMap = Record<string, Record<Lang, string>>;
@@ -202,22 +205,8 @@ type VoiceDict = Record<string, Record<Lang, string>>;
 const lines = voiceData.lines as VoiceLineMap;
 const vocab = voiceData.vocab as VoiceDict;
 const countWords = voiceData.numbers as Record<Lang, string[]>;
-const callWords = voiceData.animalCalls as Record<Lang, Record<string, string>>;
-const sentenceWords = voiceData.animalSentences as Record<string, Record<Lang, string>>;
-const syllableItems = voiceData.syllables as Record<Lang, { id: string; vocab: string; parts: string[] }[]>;
 const manifest = voiceManifest as Record<Lang, Record<string, string>>;
 
-const spoken = new Map<string, string>();
-for (const [key, values] of Object.entries(lines)) spoken.set(key, values.en);
-for (const [id, values] of Object.entries(vocab)) spoken.set(`word.${id}`, values.en);
-for (const [lang, words] of Object.entries(countWords)) {
-  words.forEach((word, i) => {
-    const key = `number.${i + 1}`;
-    if (lang === "en") spoken.set(key, word);
-  });
-}
-for (const [animal, values] of Object.entries(sentenceWords)) spoken.set(`animal.${animal}.sentence`, values.en);
-for (const [animal, call] of Object.entries(callWords.en)) spoken.set(`animal.${animal}.call`, call);
 
 function fallbackText(key: string, lang: Lang): string {
   if (lines[key]) return lines[key][lang];
@@ -228,16 +217,6 @@ function fallbackText(key: string, lang: Lang): string {
   if (key.startsWith("number.")) {
     const i = Number(key.slice(7)) - 1;
     return countWords[lang]?.[i] ?? String(i + 1);
-  }
-  if (key.startsWith("animal.")) {
-    const [, animal, kind] = key.split(".");
-    if (kind === "call") return callWords[lang]?.[animal] ?? "";
-    if (kind === "sentence") return sentenceWords[animal]?.[lang] ?? "";
-  }
-  if (key.startsWith("syllable.word.") || key.startsWith("syllable.parts.")) {
-    const id = key.split(".").slice(2).join(".");
-    const item = syllableItems[lang]?.find((s) => s.id === id);
-    if (item) return key.startsWith("syllable.parts.") ? item.parts.join(", ") : vocab[item.vocab]?.[lang] ?? id;
   }
   return key;
 }
@@ -265,7 +244,7 @@ function speakWithDevice(text: string, lang: Lang): Promise<void> {
       const voice = pickDeviceVoice(lang);
       u.lang = voice?.lang ?? (lang === "de" ? "de-DE" : lang === "bs" ? "bs-BA" : "en-US");
       if (voice) u.voice = voice;
-      u.rate = slowVoice ? 0.7 : 0.86;
+      u.rate = Math.max(0.55, Math.min(1.25, 0.9 * voiceSpeed));
       u.pitch = 1.12;
       const safety = window.setTimeout(resolve, 9000);
       u.onend = () => {
@@ -364,7 +343,7 @@ async function playBuffer(rel: string, run: number): Promise<boolean> {
       const source = c.createBufferSource();
       const gain = c.createGain();
       source.buffer = buffer!;
-      source.playbackRate.value = slowVoice ? 0.84 : 1;
+      source.playbackRate.value = voiceSpeed;
       gain.gain.value = 0.95;
       source.connect(gain);
       gain.connect(c.destination);
@@ -410,7 +389,7 @@ async function playOne(key: string, lang: Lang, run: number): Promise<void> {
     await new Promise<void>((resolve) => {
       const audio = new Audio(`${BASE}audio/voice/${rel}`);
       audio.preload = "auto";
-      audio.playbackRate = slowVoice ? 0.84 : 1;
+      audio.playbackRate = voiceSpeed;
       voiceAudio = audio;
       let finished = false;
       const done = () => {
@@ -433,7 +412,7 @@ async function playOne(key: string, lang: Lang, run: number): Promise<void> {
   await speakWithDevice(fallbackText(key, lang), lang);
 }
 
-async function sayKeys(keys: string[], lang: Lang, gap = 170): Promise<void> {
+async function sayKeys(keys: string[], lang: Lang, gap = 70): Promise<void> {
   cancelVoice();
   if (!enabled || keys.length === 0) return;
   const run = voiceRun;
@@ -448,7 +427,7 @@ async function sayKeys(keys: string[], lang: Lang, gap = 170): Promise<void> {
 
 export const sounds = {
   isEnabled: () => enabled,
-  isSlowVoice: () => slowVoice,
+  getVoiceSpeed: () => voiceSpeed,
 
   setEnabled(v: boolean) {
     enabled = v;
@@ -460,15 +439,74 @@ export const sounds = {
     if (!v) cancelVoice();
   },
 
-  setSlowVoice(v: boolean) {
-    slowVoice = v;
+  setVoiceSpeed(v: number) {
+    voiceSpeed = Math.max(0.7, Math.min(1.3, v));
     try {
-      localStorage.setItem(SLOW_KEY, v ? "1" : "0");
+      localStorage.setItem(SPEED_KEY, String(voiceSpeed));
     } catch {
       // ignore
     }
-    if (voiceAudio) voiceAudio.playbackRate = v ? 0.84 : 1;
-    if (voiceSource) voiceSource.playbackRate.value = v ? 0.84 : 1;
+    if (voiceAudio) voiceAudio.playbackRate = voiceSpeed;
+    if (voiceSource) voiceSource.playbackRate.value = voiceSpeed;
+  },
+
+  /** A short, real CC0 animal recording (not synthesized speech). */
+  animal(id: string) {
+    if (!enabled) return;
+    const url = `${BASE}audio/animals/${id}.mp3`;
+    try {
+      const c = getCtx();
+      if (c.state === "running") {
+        const cached = animalBuffers.get(url);
+        if (cached) {
+          const src = c.createBufferSource();
+          src.buffer = cached;
+          src.connect(c.destination);
+          src.start();
+          return;
+        }
+        void fetch(url)
+          .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error("animal sound missing"))))
+          .then((data) => c.decodeAudioData(data))
+          .then((buf) => {
+            animalBuffers.set(url, buf);
+            if (!enabled) return;
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            src.connect(c.destination);
+            src.start();
+          })
+          .catch(() => {
+            const audio = new Audio(url);
+            void audio.play().catch(() => undefined);
+          });
+        return;
+      }
+    } catch {
+      // fall through to HTMLAudio
+    }
+    try {
+      const audio = new Audio(url);
+      void audio.play().catch(() => undefined);
+    } catch {
+      // ignore
+    }
+  },
+
+  /** Friendly tuned percussion for Echo Pals and Music Pals. */
+  instrument(pad: number, world = 0) {
+    if (!enabled) return;
+    try {
+      const notes = [392, 440, 523.25, 659.25];
+      const types: OscillatorType[] = ["triangle", "sine", "triangle", "sine"];
+      const i = ((pad % 4) + 4) % 4;
+      const lifts = [1, 1.06, 1.122, 1.26];
+      const freq = notes[i] * lifts[world % 4];
+      tone({ freq, dur: 380, type: types[i], gain: 0.075 });
+      tone({ freq: freq * 2, dur: 150, type: "sine", gain: 0.024, delay: 8 });
+    } catch {
+      // ignore
+    }
   },
 
   unlock() {
@@ -483,6 +521,9 @@ export const sounds = {
     if (!enabled) return;
     try {
       SFX[name]();
+      // The visual effects layer listens for these tiny events, so chimes and
+      // sparkles arrive together in every game without duplicating feedback code.
+      window.dispatchEvent(new CustomEvent("tala:feedback", { detail: { name } }));
     } catch {
       // Audio is optional; never interrupt play.
     }
@@ -492,7 +533,7 @@ export const sounds = {
     void sayKeys([key], lang);
   },
 
-  sayKeys(keys: string[], lang: Lang, gap = 170) {
+  sayKeys(keys: string[], lang: Lang, gap = 70) {
     void sayKeys(keys, lang, gap);
   },
 

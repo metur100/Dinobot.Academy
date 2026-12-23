@@ -20,7 +20,9 @@ export type BuddyId =
   | "sheep"
   | "duck"
   | "pig"
-  | "horse";
+  | "horse"
+  | "monkey"
+  | "rooster";
 
 type EarKind = "round" | "long" | "triangle" | "flop" | "tiny" | "none";
 type FaceKind = "round" | "oval" | "penguin" | "whale" | "frog" | "horse" | "tala" | "tiko";
@@ -35,7 +37,7 @@ interface BuddyDef {
   muzzle?: string;
   nose?: string;
   patch?: string;
-  accessory?: "lion" | "panda" | "sheep" | "dino" | "whale" | "cow" | "horse" | "owl" | "duck" | "pig";
+  accessory?: "lion" | "panda" | "sheep" | "dino" | "whale" | "cow" | "horse" | "owl" | "duck" | "pig" | "rooster";
 }
 
 export const BUDDY_DEFS: Record<BuddyId, BuddyDef> = {
@@ -59,6 +61,8 @@ export const BUDDY_DEFS: Record<BuddyId, BuddyDef> = {
   duck: { face: "#F8D467", ear: "#F8D467", inner: "#FAE9A3", earKind: "tiny", faceKind: "round", accessory: "duck", line: "#594A3C" },
   pig: { face: "#F4B5C7", ear: "#EBA0B6", inner: "#F9D4DD", earKind: "triangle", faceKind: "round", accessory: "pig", line: "#594A3C" },
   horse: { face: "#D7A681", ear: "#D7A681", inner: "#F0C7B4", earKind: "triangle", faceKind: "horse", accessory: "horse", muzzle: "#F4D6C4", nose: "#765652", line: "#594A3C" },
+  monkey: { face: "#B98565", ear: "#B98565", inner: "#EAC5AB", earKind: "round", faceKind: "round", muzzle: "#F2D4B8", nose: "#725044", line: "#594A3C" },
+  rooster: { face: "#F8E7BA", ear: "#F8E7BA", inner: "#F0D08A", earKind: "none", faceKind: "round", accessory: "rooster", nose: "#E9954B", line: "#594A3C" },
 };
 
 function Ears({ def }: { def: BuddyDef }) {
@@ -219,6 +223,12 @@ const BuddyFace: React.FC<{ type: BuddyId; className?: string }> = ({ type, clas
           <path d="M100 138 Q100 148 84 144 M100 138 Q100 148 116 144" fill="none" stroke={line} strokeWidth="4" strokeLinecap="round" />
         </>
       )}
+      {def.accessory === "rooster" && (
+        <g fill="#EE7F79" stroke={line} strokeWidth="5" strokeLinejoin="round">
+          <path d="M76 55 Q63 23 84 33 Q84 13 100 28 Q115 12 119 34 Q138 26 128 57 Q104 48 76 55Z" />
+          <path d="M94 146 Q102 161 111 146 Q105 137 94 146Z" />
+        </g>
+      )}
 
       {/* eyes */}
       {(isPenguin || def.accessory === "owl" || isFrog) && (
@@ -305,6 +315,12 @@ const BuddyFace: React.FC<{ type: BuddyId; className?: string }> = ({ type, clas
         </>
       )}
       {isFrog && <path d="M58 130 Q100 169 142 130" fill="none" stroke={line} strokeWidth="6" strokeLinecap="round" />}
+      {def.accessory === "rooster" && (
+        <>
+          <path d="M100 109 L83 126 L100 141 L117 126Z" fill="#EFA052" stroke={line} strokeWidth="5" strokeLinejoin="round" />
+          <path d="M74 152 Q100 170 126 152" fill="none" stroke={line} strokeWidth="5" strokeLinecap="round" />
+        </>
+      )}
 
       {(def.earKind === "round" || def.earKind === "flop" || def.earKind === "triangle" || def.earKind === "long") &&
         !isTala &&

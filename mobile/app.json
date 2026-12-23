@@ -1,35 +1,43 @@
 {
   "expo": {
-    "name": "Tala & Tiko",
-    "slug": "tala-and-tiko",
-    "scheme": "talaandtiko",
-    "version": "1.0.0",
+    "name": "Learn & Play",
+    "slug": "learn-and-play-kids",
+    "scheme": "learnandplay",
+    "version": "3.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
     "backgroundColor": "#FFF8EE",
     "primaryColor": "#EF8C76",
+    "plugins": [
+      "./plugins/with-pippity-android.cjs"
+    ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.talaandtiko.app",
+      "bundleIdentifier": "com.learnandplay.kids",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
     },
     "android": {
-      "package": "com.talaandtiko.app",
+      "package": "com.learnandplay.kids",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundColor": "#7CC8E0"
       },
       "softwareKeyboardLayoutMode": "resize",
-      "predictiveBackGestureEnabled": true
+      "predictiveBackGestureEnabled": true,
+      "versionCode": 3
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "extra": {
-      "webUrl": "https://metur100.github.io/Dinobot.Academy/"
+      "webUrl": "https://YOUR-DOMAIN.example/"
+    },
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#FFF8EE",
+      "translucent": true
     }
   }
 }

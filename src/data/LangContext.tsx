@@ -6,12 +6,6 @@ export type VoiceSource = typeof voiceSource;
 export const voiceLines = voiceSource.lines as Record<string, Record<Lang, string>>;
 export const vocabulary = voiceSource.vocab as Record<string, Record<Lang, string>>;
 export const numberWords = voiceSource.numbers as Record<Lang, string[]>;
-export const animalCalls = voiceSource.animalCalls as Record<Lang, Record<string, string>>;
-export const animalSentences = voiceSource.animalSentences as Record<string, Record<Lang, string>>;
-export const syllableSets = voiceSource.syllables as Record<
-  Lang,
-  { id: string; vocab: string; parts: string[] }[]
->;
 
 interface Ctx {
   lang: Lang;
@@ -29,7 +23,7 @@ const LangContext = createContext<Ctx>({
   word: (id) => vocabulary[id]?.en ?? id,
 });
 
-const STORAGE_KEY = "tala-language";
+const STORAGE_KEY = "pippity-language";
 
 function initialLang(): Lang {
   try {
@@ -59,7 +53,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     document.documentElement.lang = lang;
     const labels = LANGUAGES.find((l) => l.code === lang)?.label ?? lang;
-    document.title = `Tala & Tiko — Play, Say, Grow (${labels})`;
+    document.title = `Learn & Play Kids — 100 Games (${labels})`;
   }, [lang]);
 
   const value = useMemo<Ctx>(

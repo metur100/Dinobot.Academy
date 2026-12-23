@@ -40,12 +40,66 @@ const MissionArt: React.FC<{ game: GameId; className?: string }> = ({ game, clas
             <span className="art-note art-note--b">♫</span>
           </>
         );
-      case "syllable":
+      case "echo":
         return (
           <>
-            <ObjectIcon name="flower" className="art-object art-object--flower" />
-            <div className="art-beats"><i /><i /><i /></div>
-            <span className="art-clap">♡</span>
+            <div className="art-echo-grid">
+              <span className="art-echo-face art-echo-face--a"><BuddyFace type="tala" /></span>
+              <span className="art-echo-face art-echo-face--b"><BuddyFace type="tiko" /></span>
+              <span className="art-echo-face art-echo-face--c"><BuddyFace type="cat" /></span>
+              <span className="art-echo-face art-echo-face--d"><BuddyFace type="owl" /></span>
+            </div>
+            <span className="art-note">♪</span>
+            <span className="art-note art-note--b">♫</span>
+          </>
+        );
+      case "storySteps":
+        return (
+          <>
+            <div className="art-story-row">
+              <span className="art-story-step"><i>1</i><ObjectIcon name="cloud" /></span>
+              <span className="art-story-step art-story-step--b"><i>2</i><ObjectIcon name="rainbow" /></span>
+              <span className="art-story-step art-story-step--c"><i>3</i><ObjectIcon name="sun" /></span>
+            </div>
+            <span className="art-sparkle art-sparkle--b">✦</span>
+          </>
+        );
+      case "patternPath":
+        return (
+          <>
+            <div className="art-pattern-row">
+              <ObjectIcon name="apple" />
+              <span>→</span>
+              <ObjectIcon name="banana" />
+              <span>→</span>
+              <ObjectIcon name="apple" />
+              <span>→</span>
+              <b>?</b>
+            </div>
+            <span className="art-sparkle art-sparkle--a">✦</span>
+          </>
+        );
+      case "musicMaker":
+        return (
+          <>
+            <div className="art-music-friends">
+              <span><BuddyFace type="tala" /></span>
+              <span><BuddyFace type="tiko" /></span>
+              <span><BuddyFace type="cat" /></span>
+            </div>
+            <div className="art-music-notes"><i>♪</i><i>♫</i><i>♪</i><i>♫</i></div>
+          </>
+        );
+      case "stickerStudio":
+        return (
+          <>
+            <div className="art-sticker-scene">
+              <span className="art-sticker art-sticker--a"><ObjectIcon name="flower" /></span>
+              <span className="art-sticker art-sticker--b"><BuddyFace type="tiko" /></span>
+              <span className="art-sticker art-sticker--c"><ObjectIcon name="star" /></span>
+              <span className="art-sticker art-sticker--d"><ObjectIcon name="heart" /></span>
+            </div>
+            <span className="art-sparkle art-sparkle--b">✦</span>
           </>
         );
       case "cloudHop":

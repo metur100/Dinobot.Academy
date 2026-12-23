@@ -3,7 +3,7 @@ import BuddyFace from "./BuddyFace";
 
 const INK = "#594A3C";
 
-type ObjectName =
+export type ObjectName =
   | "apple"
   | "ball"
   | "balloon"
@@ -18,6 +18,7 @@ type ObjectName =
   | "car"
   | "carrot"
   | "cat"
+  | "cheese"
   | "cloud"
   | "cookie"
   | "duck"
@@ -30,12 +31,16 @@ type ObjectName =
   | "house"
   | "leaf"
   | "moon"
+  | "milk"
   | "nest"
   | "owl"
+  | "orange"
   | "pear"
+  | "bread"
   | "rabbit"
   | "rainbow"
   | "rocket"
+  | "rooster"
   | "star"
   | "sun"
   | "tree"
@@ -160,6 +165,60 @@ const content = (name: ObjectName): React.ReactNode => {
           <circle cx="55" cy="115" r="4" fill="#E7879D" />
           <circle cx="80" cy="119" r="4" fill="#E7879D" />
           <circle cx="104" cy="115" r="4" fill="#E7879D" />
+        </>
+      );
+    case "orange":
+      return (
+        <>
+          <circle cx="80" cy="89" r="49" fill="#F4A04F" stroke={INK} strokeWidth="6" />
+          <ellipse cx="60" cy="74" rx="10" ry="16" fill="#FFD18E" opacity=".72" transform="rotate(24 60 74)" />
+          <path d="M80 45 Q80 32 89 25" fill="none" stroke={INK} strokeWidth="6" strokeLinecap="round" />
+          <path d="M88 36 Q108 17 121 34 Q107 51 88 36Z" fill="#8EC27F" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+          <circle cx="87" cy="61" r="3" fill="#CE7B36" />
+          <circle cx="62" cy="67" r="2.5" fill="#CE7B36" />
+        </>
+      );
+    case "cheese":
+      return (
+        <>
+          <path d="M26 111 L84 45 L140 76 L140 119 Q140 130 129 130 H37 Q26 130 26 119Z" fill="#F6CE63" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
+          <path d="M26 111 L140 119 M84 45 L82 116 M84 45 L140 76" fill="none" stroke="#D19F43" strokeWidth="5" strokeLinejoin="round" />
+          <circle cx="57" cy="104" r="8" fill="#E2AD4D" />
+          <circle cx="107" cy="91" r="9" fill="#E2AD4D" />
+          <circle cx="113" cy="119" r="5" fill="#E2AD4D" />
+          <circle cx="70" cy="73" r="4" fill="#E2AD4D" />
+        </>
+      );
+    case "bread":
+      return (
+        <>
+          <path d="M27 117 Q23 79 49 59 Q82 33 122 61 Q141 77 133 115 Q131 132 113 132 H46 Q30 132 27 117Z" fill="#D9A66B" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
+          <path d="M47 70 Q39 86 43 105 M73 56 Q62 75 67 100 M99 56 Q89 78 95 100 M121 76 Q115 91 118 108" fill="none" stroke="#F3D4A0" strokeWidth="7" strokeLinecap="round" />
+          <path d="M34 116 Q66 107 94 116 Q115 123 129 115" fill="none" stroke="#BD8857" strokeWidth="5" strokeLinecap="round" opacity=".65" />
+        </>
+      );
+    case "milk":
+      return (
+        <>
+          <path d="M55 48 H103 L99 66 Q112 87 108 131 Q108 143 95 143 H65 Q51 143 51 130 Q48 88 60 66Z" fill="#F7FBFD" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
+          <path d="M56 95 H105 V119 Q90 125 75 119 Q63 125 55 118Z" fill="#8FC2E6" />
+          <rect x="51" y="36" width="55" height="17" rx="7" fill="#6BA5D0" stroke={INK} strokeWidth="6" />
+          <path d="M76 100 Q89 107 99 100" fill="none" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" opacity=".8" />
+          <circle cx="79" cy="130" r="6" fill="#D4EAF6" />
+        </>
+      );
+    case "rooster":
+      return (
+        <>
+          <path d="M102 133 Q138 120 133 89 Q119 102 98 100" fill="#F3B768" stroke={INK} strokeWidth="6" strokeLinejoin="round" />
+          <path d="M70 57 L60 35 L83 45 L91 23 L105 45 L123 31 L119 62" fill="#EF7F77" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+          <ellipse cx="88" cy="96" rx="43" ry="46" fill="#F9E6B4" stroke={INK} strokeWidth="6" />
+          <path d="M44 92 L27 101 L45 108Z" fill="#EFA04E" stroke={INK} strokeWidth="5" strokeLinejoin="round" />
+          <path d="M69 119 Q73 134 63 137" fill="none" stroke="#EF7F77" strokeWidth="6" strokeLinecap="round" />
+          <circle cx="67" cy="86" r="7" fill="#3F3A4A" />
+          <circle cx="69" cy="83" r="2.4" fill="#FFF" />
+          <circle cx="54" cy="107" r="7" fill="#F1A0A6" opacity=".55" />
+          <path d="M79 133 L74 147 M98 131 L103 147" stroke="#E59B4D" strokeWidth="5" strokeLinecap="round" />
         </>
       );
     case "car":

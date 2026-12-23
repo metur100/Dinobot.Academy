@@ -1,173 +1,176 @@
-# Tala & Tiko — Play, Say, Grow
+# Learn & Play — 100 kids games
 
-A cozy, speech-friendly play app for children aged **3–6**. Twelve original games help little ones listen, speak, count, create and discover — in **English, German and Bosnian**.
+**100 calm, one-screen learning games for ages 3–6**, in ten categories of ten, in English, German and Bosnian. Learn & Play is an original, ad-free, account-free app for little voices: listen, remember, match, sort, count, imagine and create.
 
-> **Rebrand note:** this project was formerly *Dinobot Academy*. All Transformers names, copyrighted character images and audio files were removed. The new identity, mascots, illustrations, UI, sounds and voice pack are built for Tala & Tiko.
+> **Brand note:** this project began as *Dinobot Academy*, then *Tala & Tiko*, then *Pippity*. The Tala & Tiko characters and original art remain. The store title is now **Learn & Play Kids: 100 Games**, chosen to match the way parents search for “learn and play kids games”. The name is not trademark-cleared; check availability before publishing.
 
-![Tala & Tiko app icon](public/icons/icon-512.png)
+![Learn & Play feature graphic](store/assets/feature-graphic-1024x500.png)
 
-## A look at the new design
+| Home | Animal Voices | First Words | Balloon Pop |
+|---|---|---|---|
+| ![Learn & Play categories](store/screenshots/phone/01-home.png) | ![Animal Voices](store/screenshots/phone/03-animal-voices.png) | ![First Words](store/screenshots/phone/04-first-words.png) | ![Balloon Pop](store/screenshots/phone/07-balloon-pop.png) |
 
-| Home | Picture Puzzle |
+More store screenshots, icons and validated copy are in [store/](store). Android/iOS publishing details are in [store/PUBLISHING.md](store/PUBLISHING.md).
+
+## What changed in 3.0
+
+- **10 categories × 10 games = 100 activities.** Every tile opens a real activity with 8–10+ rounds/pieces (or 2 memory boards). The old Music Pals is gone.
+- **New activity engines** for picture words, first sounds, letter hunts, odd-one-out, patterns, themed memory, sorting, counting/comparing, word building, hidden-object searches, rising pop and sticker scenes. The 14 original custom games (Animal Voices, Sound Train, Story Steps, Picture Puzzle, Peek-a-Boo Pairs, Shape Nest, Pattern Path, Snack Time, Pip's Path, Number Rocket, Coloring, Cloud Hop, Echo Pals, Sticker Studio) remain.
+- **No spoken game intros.** Opening the app or any game is quiet. Only activities that need a target word speak one word, once per round. The old header speaker “help” button is now a **question-mark Help** icon. The real sound toggle (speaker with waves / muted ✕) is in the home top bar and Settings and shows its state clearly.
+- **Clean animal voices.** The 12 real animal recordings now come from later, speech-free source sections; narrator numbers (“sixteen”, “eleven”, “twenty one”) are removed. Animal Voices plays only a real animal call on tap, never a spoken intro. See [docs/ANIMAL-SOUNDS.md](docs/ANIMAL-SOUNDS.md).
+- **Sound Train fixed:** no GameShell intro speech, so there is no broken/overlapping voice. The target word plays once, after 520 ms, with the normal voice clip.
+- **Balloon Pop redesigned:** balloons rise from the bottom; tapping pops one with a sparkle burst; the popped balloon and all old “surprise friend” remains disappear immediately. No ghost balloon is left behind.
+- **100% more motion/effects:** ambient floating shapes, animated icons and mascots, page/card entrances, hover/tap lift, correct/wrong pops and shakes, popping bursts, confetti on wins, a cheering mascot reaction, and reduced-motion support.
+- **Redesigned dense home:** 10 category cards on one screen (2×5) and 10 games per category on one screen (4 columns ×3 rows on phones, 5×2 on tablets). No scrolling.
+- **Cleaner settings button:** a crisp line gear on a rounded pale square; new Help icon; sound state has distinct colour/icon.
+- **Android full-screen:** both the status bar and gesture/navigation bar are hidden on Android via `expo-status-bar` + `expo-navigation-bar`; bars are re-hidden after resume. A tiny cutout safety margin remains.
+- **Privacy fixed:** policy page links back to `./index.html` instead of a directory URL; hardware back on the policy page returns to the working app, so there is no “Couldn’t load”/Try again screen.
+- **Contact fixed:** privacy policy and store listing name **Medin Turkes** and **certidevelopment@gmail.com** (only hosting URLs remain placeholders).
+
+## The 100 games
+
+| Category | 10 games |
 |---|---|
-| ![Tala & Tiko home screen](docs/screenshots/home-desktop.png) | ![Picture Puzzle game](docs/screenshots/picture-puzzle-desktop.png) |
+| **First Words** | Fruits · Vegetables · Yummy Treats · Breakfast & Drinks · My Toys · In My Home · Clothes I Wear · Things That Go · Weather & Sky · Animal Friends |
+| **Animals & Nature** | Animal Voices · Farm Friends · Forest Friends · Ocean Friends · Birds & Critters · Animal Shadows · Animal Pairs · Farm or Ocean? · Nature Words · Animal First Sounds |
+| **Letters & Reading** | Sound Train · Story Steps · Letter Hunt A–H · Letter Hunt I–P · Letter Hunt Q–X · Letter Mix · First Sounds: Animals · First Sounds: Food · Animal Word Builder · Food Word Builder |
+| **Numbers & Counting** | Number Rocket · Count the Apples · Count the Ducks · Count the Stars · Count the Fish · Count the Balloons · Count the Cookies · Which Is More? · Which Is Fewer? · Find the Number |
+| **Shapes & Colors** | Shape Nest · Shape Friends · Color Hunt · Shape Shadows · Shape Pairs · Color Pairs · Round or Pointy? · Warm or Cool? · Color Words · Shape Patterns |
+| **Matching & Memory** | Picture Puzzle · Peek-a-Boo Pairs · Farm Pairs · Ocean Pairs · Fruit Pairs · Toy Pairs · Toy Shadows · Food Shadows · Home Shadows · Vehicle Shadows |
+| **Logic & Patterns** | Pattern Path · Pip's Path · Odd One Out: Animals & Food · Odd One Out: Toys & Clothes · Odd One Out: Nature & Vehicles · Odd One Out: Home & Food · Animal Patterns · Food Patterns · Toy Patterns · Land, Sea or Sky |
+| **Around Us** | Snack Time · Around Town · Musical Instruments · Sports & Games · At the Playground · In the Kitchen · Tools & Machines · Jobs & Helpers · Town Vehicles · Toys or Food? |
+| **Creative Play** | Coloring · Sticker Studio · Sticker Farm · Sticker Ocean · Sticker Jungle · Sticker Castle · Sticker Winter · Sticker Town · Sticker Fairy Tale · Sticker Camp |
+| **Brain & Fun** | Echo Pals · Cloud Hop · Balloon Pop · Bubble Pop · Star Shower · Floating Hearts · Fruit Splash · Find the Friends · Find the Treats · Silly Mix |
 
-| Phone home | Syllable Garden | Calm Coloring |
-|---|---|---|
-| ![Phone home screen](docs/screenshots/home-mobile.png) | ![Syllable Garden on a phone](docs/screenshots/syllable-garden-mobile.png) | ![Calm Coloring on a phone](docs/screenshots/coloring-mobile.png) |
+Data for all missions is in [src/data/expanded.ts](src/data/expanded.ts) and combined into `MISSIONS` in [src/data/content.ts](src/data/content.ts). Every category has exactly 10 entries.
 
-More screens, including Cloud Hop and the grown-ups panel, are in [docs/screenshots](docs/screenshots).
+### Content depth
 
-## Why Tala & Tiko
+- Picture/shadow/initial/letter/odd/pattern quiz: **8 rounds** (a few have 8+ inputs); 3 options (4 for odd-one-out).
+- Themed memory: **2 boards** × 4 pairs (or 5 pairs for Animal Pairs).
+- Sorting: **8–9 unique pieces** into 2–3 bins.
+- Counting: **8 rounds** of 1–10 items; more/fewer: 8 compare rounds.
+- Word builder: **8 words** per round set.
+- Find-it: **8 rounds** of a 12-item field.
+- Bubble/star/heart/fruit pop: **3 rounds × 8**; Balloon Pop: **4 rounds × 10**.
+- Sticker scenes: **8 stickers to complete** from a tray of 12.
+- Existing custom games keep their full previous content (e.g. 20 Sound Train rounds, 12 Pip's Path levels, 20 maths questions, 8 colouring pictures).
 
-- **Speech and language at the centre:** listening, animal sounds, naming, syllable clapping, first-letter sounds, vocabulary, sequencing and early maths.
-- **Made for ages 3–6:** picture-first prompts read aloud, very large touch targets, no timers, no harsh failure states and no reading required to start.
-- **Gentle pacing:** a breathing / stretch pause appears between levels and before the next activity. Children can skip it at any time, and nothing auto-advances before they are ready.
-- **Three languages:** English, German and Bosnian, including a welcome from Tala and a slow, clear voice setting for grown-ups.
-- **Calm, roomy design:** warm paper tones, soft rounded shapes, friendly original characters, large spacing and a high-contrast supporting palette (coral, honey, mint, sky, lilac) that feels closer to modern preschool animation than a dark action game.
-- **Private and offline:** no ads, accounts, tracking or purchases. Stars, language and sound settings stay on the device. The PWA caches all games, artwork, fonts and voices after first load.
+## One-screen design and motion
 
-## Games
+- `#root`, home, category and game shells are **height-locked and non-scrolling**. Each game uses flex/grid sizing and `min-height: 0` so its board, controls and options fit the viewport.
+- Automated layout sweeps covered **all 100 games** at **390×688, 432×768, 360×640 and 768×1024**: root scroll height equals viewport height and no interactive control falls outside the viewport. (A 100-game sweep at each size.)
+- **Top bar in games:** home arrow, title + progress bar, restart, question-mark help (only where there is an intro to hear), settings. A deliberate tap on home opens the “Leave game?” card with Keep playing / Leave.
+- **Motion layer:** ambient floating blobs/bubbles/hearts, icon bobs, mascot bounces, card pop-ins, burst particles on pops, success confetti, and a cheering Tiko reaction. `prefers-reduced-motion: reduce` hides the ambient and effects layers; CSS animations are lightweight.
+- **Sound toggle:** home top-bar speaker shows waves in green when on, a muted X on grey when off; it updates the stored preference and actual audio state. Settings has the same switch; generic game header has restart/help/settings, not a fake mute button.
+- All text and settings are in EN/DE/BS.
 
-| Group | Game | Age | What children practise |
-|---|---|---:|---|
-| Speak & listen | **Hello, Animals!** / *Hallo, Tiere!* / *Zdravo, životinje!* | 3+ | Listening, animal calls and playful speech imitation |
-| Speak & listen | **Syllable Garden** / *Silben-Garten* / *Bašta slogova* | 4+ | Clapping syllables, rhythm and phonological awareness |
-| Speak & listen | **Sound Train** / *Laut-Zug* / *Voz glasova* | 5+ | First-letter sounds and early phonics |
-| Look & think | **Picture Puzzle** / *Bild-Puzzle* / *Puzzle sa slikama* | 4+ | Visual matching with six clear, colourful original pictures |
-| Look & think | **Peek-a-Boo Pairs** / *Guck-Guck-Paare* / *Kukavica parovi* | 3+ | Memory, attention and naming friendly faces |
-| Look & think | **Cloud Hop** / *Wolken-Hüpfer* / *Skok kroz oblake* | 4+ | Focus and left/right coordination across three gentle sky worlds |
-| Create & count | **Calm Coloring** / *Ruhiges Ausmalen* / *Mirno bojenje* | 3+ | Colour words, creativity and fine motor control |
-| Create & count | **Munch’s Snack Time** / *Munchs Snackzeit* / *Munchova užina* | 3+ | Food vocabulary and listening for details |
-| Create & count | **Balloon Bunch** / *Ballon-Trupp* / *Balon družina* | 3+ | Counting, one-to-one matching and listening |
-| Create & count | **Shape Nest** / *Formen-Nest* / *Gnijezdo oblika* | 3+ | Shape names and visual matching |
-| Create & count | **Pip’s Path** / *Pips Weg* / *Pipov put* | 5+ | Sequencing, planning and first programming ideas |
-| Create & count | **Number Rocket** / *Zahlen-Rakete* / *Raketa brojeva* | 5+ | Addition and subtraction within 10 |
+## Voices, sounds and art
 
-**Replaced game:** *Puzzle-Abenteuer* is gone. **Syllable Garden** takes its place as a speech/language activity, while **Picture Puzzle** is now the featured game on the home screen. The old “Foto-Puzzle” used stock photos and small pieces; it now uses six bold original vector pictures, a large always-visible helper image, a 2×2 → 3×3 progression and extra-clear piece highlighting.
+- **801 bundled neural voice clips** (267 per language): short helper lines, 236 vocabulary words, target words and numbers. Files live in `public/audio/voice/`; the map is `src/data/voiceManifest.json`.
+- **12 real animal recordings**, CC0 public-domain files from the Internet Archive — now trimmed from clean, later sections (see [docs/ANIMAL-SOUNDS.md](docs/ANIMAL-SOUNDS.md)).
+- **Voice speed:** 0.85× slow / 1× normal / 1.15× fast from Settings.
+- **No praise-audio after taps.** Correct answers get a chime/sparkle; mistakes get a soft sound and another try. No automatic spoken intros; only target words where needed.
+- **No background music.** Sound effects are synthesised locally with Web Audio; animal calls and voices are short local MP3s.
+- Art: original SVG characters, puzzle scenes, mascots and colouring pictures, plus **209 MIT-licensed Fluent Emoji icons** for the new picture vocabulary. See [docs/FLUENT-EMOJI.md](docs/FLUENT-EMOJI.md). Fonts: Fredoka & Nunito under the SIL Open Font License.
 
-## Design and accessibility
+**Voice licensing before a commercial store release:** the TTS clips were generated with `edge-tts` voices. Confirm your provider’s terms allow redistribution, or regenerate the pack with your own licensed voices. Instructions: edit `src/data/voice-source.json` (and `src/data/picto.json` for the picture map), then:
 
-- **New brand:** **Tala & Tiko**, with the line “Play, Say, Grow”. Tala is a warm little star; Tiko is a round mint owlet. App name, icon, mascots and wordmark are original.
-- **Picture-first instructions:** every activity shows a friendly prompt bubble and an audio replay button, so pre-readers can play independently.
-- **No pressure:** wrong answers never remove stars, end a game or trigger loud sounds. They give a calm spoken model and let the child try again.
-- **Touch-friendly:** key targets are 48–90 px; drag-only interactions were replaced with tap–tap interactions except the timer-free Lane game, which uses big arrow buttons and keyboard support.
-- **Pause moment:** a soft breathing / “stretch like a star” overlay gives a break between levels and before the next activity in games that save progress mid-way. It disappears automatically or can be skipped instantly.
-- **Safe areas and responsive layout:** tested at desktop and 390 px phone widths with notched-screen safe-area support, portrait and landscape layouts.
-- **Reduced motion:** animations are largely removed when `prefers-reduced-motion` is enabled.
-- **Language:** native Bosnian voice included in the offline pack, plus German and English voices; the “slow, clear voice” toggle is in the grown-ups panel.
-
-## Grown-ups panel
-
-Tap **For grown-ups** on the home screen (desktop/tablet) or the link in the home footer (phone) for:
-
-- short, practical co-play tips (let the child lead, wait five seconds, praise every try),
-- the skills each group practises,
-- the slow voice switch,
-- a plain-language privacy note and credits.
-
-The panel makes no medical claims. Tala & Tiko is playful practice — not a test, diagnosis or therapy.
-
-## Getting started
-
-Requirements: Node.js 18+ and npm.
-
-```bash
-npm install
-npm run dev       # local development, Vite prints the URL
-npm run build     # TypeScript check + production build into dist/
-npm run preview   # preview the production build
-```
-
-The build uses relative asset paths, so it works at a domain root, on a GitHub Pages sub-path (for example `/Dinobot.Academy/`) and in the mobile shell without hard-coded repository names.
-
-## Voices and sound
-
-- **555 bundled voice clips** live in [public/audio/voice](public/audio/voice) and are mapped in [voiceManifest.json](src/data/voiceManifest.json). This makes characters, numbers, animal calls and game prompts available offline and consistent across devices.
-- Spoken text lives in [voice-source.json](src/data/voice-source.json); the same source generates the manifest and clips, so translations stay in sync.
-- Music is gone. Sound effects are synthesised locally with the Web Audio API. There is no continuous background music.
-- To regenerate the pack after editing spoken text:
-
-```bash
+```powershell
 python -m pip install edge-tts
-npm run voice            # or: python scripts/generate_voice.py --force
+npm run voice                 # generate + trim
 npm run build
 ```
 
-> **Voice licensing note:** the included clips are neural TTS renders of this project’s original scripts (Microsoft Edge voices via `edge-tts`). Before a commercial app-store release, confirm that your TTS provider’s terms allow redistribution of generated audio, or replace the pack using your own licensed voice recordings. The images, mascots, game art, UI and sound effects are original to this project. Fonts are Fredoka and Nunito under the SIL Open Font License (files in [public/fonts](public/fonts)).
+Animal recordings are CC0 and require no attribution (credit is still included). Fluent Emoji is MIT (credit + licence in [docs/FLUENT-EMOJI.md](docs/FLUENT-EMOJI.md)). More licence notes in [store/PUBLISHING.md](store/PUBLISHING.md).
 
-## PWA and offline use
+## Getting started
 
-- `vite-plugin-pwa` generates a service worker and web manifest. After the first successful visit, games, artwork, fonts and voices are cached for offline play.
-- A plain-language privacy page (English, German, Bosnian) is published at [public/privacy.html](public/privacy.html) and linked from the grown-ups panel — ready to use as the privacy-policy URL in app stores.
-- Install from the browser menu (“Add to Home Screen” / “Install app”) on iOS or Android. The manifest includes 192/512 px icons, a maskable icon, theme colour and app shortcuts.
-- The generated cache is about 10 MB because every voice clip is pre-cached for offline play.
-
-## React Native (Expo) shell for iOS and Android
-
-A ready-to-run Expo project lives in [mobile](mobile). It wraps the deployed web app in a React Native `WebView` with a warm loading screen, an offline/error fallback with “Try again”, external-link handling, Android hardware-back support and safe-area handling.
-
-This is a **React Native WebView shell**, not a native reimplementation of every game. It is the fastest way to keep the PWA and both app-store builds in sync. For deep native haptics, game centre integration or a pure-native rewrite later, the core content/data in `src/data` can be reused.
+Requirements: Node.js 20+, npm, and the bundled/browser Chrome only for screenshot scripts.
 
 ```bash
-cd mobile
-copy .env.example .env      # macOS/Linux: cp .env.example .env
 npm install
-npm run android             # Android development build / emulator
-npm run ios                 # macOS + Xcode
-npx eas-cli build --profile preview --platform android   # installable APK via EAS
+npm run dev                   # local Vite dev server
+npm run build                 # TypeScript check + production PWA build
+npm run preview               # preview production build
 ```
 
-- The default `EXPO_PUBLIC_WEB_URL` points at `https://metur100.github.io/Dinobot.Academy/`. Deploy the latest web build there, or set the variable to your own URL (for example a custom domain) in `mobile/.env` and in `mobile/eas.json`.
-- App identifiers in [mobile/app.json](mobile/app.json) are placeholders (`com.talaandtiko.app`) — change them to identifiers you own before the first store submission.
-- The shell targets Expo SDK 58 / React Native 0.88. Its TypeScript check passes and `expo-doctor` reports 20/20 checks passing. It has not been built or run on an iOS/Android device from this Windows environment; do a physical-device pass before submitting to stores.
-- The app itself never needs internet once the PWA is cached, but the minimal shell loads the hosted web app on first launch. If you need a fully offline native bundle, the next step is bundling `dist/` as app assets and serving it inside the shell.
+The build uses relative paths and works at a domain root, under a GitHub Pages sub-path, or in the mobile shell. The PWA precaches the compact bundle (about 5 MB, ~1061 entries, including 801 voice clips and 12 animal sounds) for offline play after first visit.
+
+## Android APK — local offline test build
+
+The final offline APK is built by `scripts/build-apk.ps1` and copied to `release/LearnAndPlay-3.0.0.apk`.
+
+- **Size / SHA-256 / device results:** see [release/README.md](release/README.md) for the exact build and Android 17 emulator test record.
+- Package **`com.learnandplay.kids`** (placeholder — own it before publishing), version **3.0.0** (versionCode **3**), min Android 7.0 (API 24), target API 36.
+- ABI: `arm64-v8a`, `armeabi-v7a`, `x86_64`.
+- The whole web app, art, voice pack, animal sounds and privacy page are embedded. No `INTERNET` permission is requested in offline mode.
+- **Signed with the local debug keystore** (v2). This is a sideload/test APK, **not** an upload-ready Play build. Use EAS with your own production keystore and an AAB for Google Play.
+- Build requirements: Node 20+, JDK 17/21, Android SDK platform/build-tools + NDK. The script builds the web app, stages `mobile/` and `dist/` under a free short root (`C:\a` … `C:\z`), runs `expo prebuild`, embeds `dist/` via `mobile/plugins/with-pippity-android.cjs`, compiles and copies the APK to `release/`.
+- **Android full-screen:** `expo-navigation-bar` hides the navigation bar and `expo-status-bar` hides the status bar. See [mobile/README.md](mobile/README.md).
+- **Privacy:** the policy link and Android hardware back return to the working app; no error overlay/Try again.
+- Offline Android is the default when `EXPO_PUBLIC_WEB_URL` is not set. The plugin removes `INTERNET` and unused permissions. An explicit URL switches the shell to remote mode and keeps `INTERNET`.
+- Android hardware back is bridged into the web app: it asks before leaving a game, goes back from a category, and exits only from the root categories screen (via the safe `exit-app` WebView message).
+- **iOS is not built or tested** here (no macOS/Xcode). The iOS shell currently loads a remote HTTPS URL (`EXPO_PUBLIC_WEB_URL`); true offline iOS bundling is still to do. See [mobile/README.md](mobile/README.md) and [store/PUBLISHING.md](store/PUBLISHING.md).
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1
+```
+
+## Verification for this rework
+
+- `npx tsc --noEmit` root and mobile pass; `npm run build` passes; Expo Doctor results in the release notes.
+- Browser QA: **all 100 games open at 390×688, 432×768, 360×640 and 768×1024 with zero layout or console errors** in the sweep; 16/17 then 17/17 interaction scenarios complete to a 3-star celebration after fixing the sort final-piece lock. The tested engines include every quiz mode, themed memory, sorting, counting & comparing, spelling, find-it, rising pop (balloons, items, bubbles) and stickers.
+- Audio QA: animal opening makes no voice request; tapping an animal requests only its `/audio/animals/…mp3`; Sound Train makes exactly one `/audio/voice/en/word.apple.mp3` request in its first 2.4 s (no intro clip); sound toggle class and stored preference switch; privacy link/hardware back both land on the working home page.
+- Animal clips rebuilt from clean sections; Vosk ASR checked that the four reported clips no longer contain number slates. `docs/ANIMAL-SOUNDS.md` records the windows.
+- Android emulator and final APK results: see [release/README.md](release/README.md).
+
+## Store package
+
+Everything that can be prepared without store accounts is in **[store/](store)**:
+
+- **[PUBLISHING.md](store/PUBLISHING.md)** — step-by-step Google Play Console and App Store Connect guide, privacy/data-safety answers, signing/build steps, review risks and checklists.
+- **[STORE-COPY.md](store/STORE-COPY.md)** — validated title, subtitle, short/full descriptions, keywords and release notes in EN/DE/BS. Contact: **Medin Turkes · certidevelopment@gmail.com**.
+- **[listing.json](store/listing.json)** — the same fields structured for copy/paste.
+- **Screenshots:** 8 phone + 8 tablet for Google Play (`store/screenshots/phone`, `tablet`) and 8 each for App Store (`apple-phone`, `apple-tablet`), generated from real 3.0 app captures.
+- **Assets:** App Store icon 1024², Play icon 512², feature graphic 1024×500, social image 1200×630.
+- **[store/README.md](store/README.md)** — asset index and regeneration commands.
+
+**Before you publish:** supply the hosting URLs for privacy/support and own the bundle ID `com.learnandplay.kids`; create production-signed builds (AAB for Play, IPA for iOS), confirm the **Learn & Play** name/trademark (very crowded — may need a qualifier), and settle the neural-voice licence. The local APK is a debug-signed test build only. These tasks need your accounts and legal identity and are listed with exact steps in the publishing guide.
 
 ## Project structure
 
 ```
-index.html                  viewport, theme, meta tags, PWA registration
-vite.config.ts              relative base + PWA / Workbox config
+index.html                 title/meta/icons (Learn & Play Kids)
+vite.config.ts             relative base + PWA manifest + Workbox
 public/
-  audio/voice/              555 bundled voice clips + manifest source
-  fonts/                    Fredoka & Nunito woff2 + OFL licences
-  icons/                    app icon SVG + PNGs (192/512/maskable/apple)
-  images/puzzles/           six original Picture Puzzle scenes (SVG)
-  privacy.html              trilingual offline privacy policy page
+  audio/voice/             801 voice clips (267 per language)
+  audio/animals/           12 CC0 animal recordings
+  icons/fluent/            209 Fluent Emoji SVGs (MIT)
+  fonts/                   Fredoka & Nunito woff2 + licences
+  icons/                   app icons
+  images/puzzles/          8 original puzzle scenes
+  privacy.html             trilingual privacy policy (contact filled)
 src/
-  App.tsx                   routing, stars, celebration, play-again
-  audio/sound.ts            local Web Audio effects + voice playback/fallback
-  components/               TopBar, HomeScreen, GameShell, PromptBubble,
-                            CozyPause, Celebration, ParentPanel, Icons, art/*
-  data/
-    i18n.ts                 all UI + game words in en/de/bs
-    LangContext.tsx         language, vocab and voice helpers
-    content.ts              missions, rounds, letters, robot levels, maths
-    voice-source.json       spoken scripts, vocabulary, syllable word sets
-    voiceManifest.json      generated key → MP3 mapping
-  games/                    twelve self-contained activity components
-  hooks/useNarrate.ts       gentle spoken prompt scheduling
-  index.css                 full cozy design system + responsive rules
-scripts/generate_voice.py   regenerate the neural voice pack
-mobile/                     Expo React Native shell for iOS + Android
-docs/LAUNCH-NOTES.md        naming, ASO, launch and roadmap suggestions
-.github/workflows/          GitHub Pages build + deploy on master
+  App.tsx                  category/game routing, stars, settings, celebration, effects
+  index.css, game-styles.css, expansion.css   design system + generic engines + motion layer
+  components/              GameShell (exit confirm/settings/back), HomeScreen, SettingsPanel, Picto, EffectsLayer, art
+  games/                   original game components + QuizGame, MemoryThemeGame, SortGame, CountGame, SpellGame, FindGame, RisingPopGame, StickerSceneGame
+  data/                    content, expanded catalogue, i18n (EN/DE/BS), picto.json, voice source + manifest
+  audio/sound.ts           voice, real animal audio, instruments, Web Audio SFX + feedback events
+  utils/drag.ts            touch/mouse drag helper with tap fallback
+scripts/                   web + voice + APK + store asset generation
+mobile/                    Expo WebView shell + Android config plugin
+store/                     store copy, screenshots, icons, publishing guide
+docs/                      launch notes, content redesign, animal and icon credits
+release/                   built APK + release README
 ```
 
-## What was verified
+## Known limits (honest notes)
 
-- `npm run build` (TypeScript + Vite + PWA generation) passes.
-- Headless Chrome end-to-end flows pass for all 12 games: opening, answering through every round/level, pause overlays, star saving and celebration screen, plus a timed Cloud Hop run and all three language files for key screens.
-- No console or page errors, no horizontal overflow at 1440 × 1000 or 390 × 844; screenshots checked on desktop and phone sizes.
-- Offline PWA precache includes 592 entries (~10 MB); 555 voice files verified against every spoken key used by the UI.
-- Visual checks on desktop and mobile are in local `.tools` working files (ignored by git); these are not required to run the app.
-
-## Deployment
-
-Push to **master** or run the **Deploy to GitHub Pages** workflow manually. The workflow runs `npm ci`, `npm run build` and publishes `dist/`. Because Vite now uses a relative base, the deployed URL works under any repository sub-path.
-
-If you rename the GitHub repository or move to a custom domain, update `EXPO_PUBLIC_WEB_URL` in [mobile/.env.example](mobile/.env.example), [mobile/eas.json](mobile/eas.json) and [mobile/app.json](mobile/app.json) (if required by the store listing), then rebuild.
-
-## More ideas
-
-See [docs/LAUNCH-NOTES.md](docs/LAUNCH-NOTES.md) for naming rationale, store listing suggestions, audience channels, a 30-day launch plan and a prioritised roadmap.
+- iOS build, App Store submission and physical-device testing are not done. App Store screenshots are the responsive web app rendered at the required pixel sizes, not a real device.
+- Android store upload needs your own upload key and an AAB; the included APK is debug-signed. EAS cloud offline bundling for an AAB needs the `dist/` availability step described in the publishing guide; the local offline APK is the verified path.
+- The Learn & Play name is a suggestion, not legal trademark clearance. Many apps share the phrase “Learn & Play”; a distinctive suffix/icon and a store availability check are needed. The neural TTS clips need a commercial-licence check; this is not legal advice.
+- The mature audience is still parents choosing/co-playing; the grown-ups page explains tips and there is a privacy link.
+- The real animal recordings and neural voice pack add personality but are not a substitute for a speech-language assessment or therapy.
+- Every new game uses a shared generic engine with themed data; several Creative Play games are sticker scenes with different art and stickers, not unique codebases. That keeps them one-screen and reliable but means some activities feel related.

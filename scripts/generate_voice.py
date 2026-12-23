@@ -31,21 +31,9 @@ OUT_DIR = ROOT / "public" / "audio" / "voice"
 MANIFEST = ROOT / "src" / "data" / "voiceManifest.json"
 
 VOICES = {
-    "en": {"voice": "en-US-AvaNeural", "rate": "-8%", "pitch": "+4Hz"},
-    "de": {"voice": "de-DE-KatjaNeural", "rate": "-8%", "pitch": "+3Hz"},
-    "bs": {"voice": "bs-BA-VesnaNeural", "rate": "-9%", "pitch": "+2Hz"},
-}
-
-# A little character for the short animal-call clips. Sentences stay untouched.
-CALL_STYLE = {
-    "cow": {"pitch": "-14Hz", "rate": "-8%"},
-    "dog": {"pitch": "+8Hz", "rate": "-4%"},
-    "cat": {"pitch": "+14Hz", "rate": "-6%"},
-    "sheep": {"pitch": "+2Hz", "rate": "-8%"},
-    "duck": {"pitch": "+18Hz", "rate": "-2%"},
-    "pig": {"pitch": "-8Hz", "rate": "-6%"},
-    "owl": {"pitch": "-16Hz", "rate": "-14%"},
-    "horse": {"pitch": "+5Hz", "rate": "-2%"},
+    "en": {"voice": "en-US-AvaNeural", "rate": "-2%", "pitch": "+3Hz"},
+    "de": {"voice": "de-DE-KatjaNeural", "rate": "-2%", "pitch": "+2Hz"},
+    "bs": {"voice": "bs-BA-VesnaNeural", "rate": "+5%", "pitch": "+0Hz"},
 }
 
 
@@ -68,18 +56,6 @@ def build_catalog(src: dict) -> dict[str, dict[str, str]]:
         for i, word in enumerate(words, start=1):
             catalog[lang][f"number.{i}"] = word
 
-    for lang, calls in src["animalCalls"].items():
-        for animal, call in calls.items():
-            catalog[lang][f"animal.{animal}.call"] = call
-    for animal, values in src["animalSentences"].items():
-        for lang in VOICES:
-            catalog[lang][f"animal.{animal}.sentence"] = values[lang]
-
-    for lang, items in src["syllables"].items():
-        for item in items:
-            catalog[lang][f"syllable.word.{item['id']}"] = src["vocab"][item["vocab"]][lang]
-            catalog[lang][f"syllable.parts.{item['id']}"] = ", ".join(item["parts"])
-
     return catalog
 
 
@@ -87,9 +63,6 @@ async def synth_one(key: str, text: str, lang: str, out_path: Path, sem: asyncio
     if out_path.exists() and out_path.stat().st_size > 1000 and not force:
         return
     style = dict(VOICES[lang])
-    if key.startswith("animal.") and key.endswith(".call"):
-        animal = key.split(".")[1]
-        style.update(CALL_STYLE.get(animal, {}))
     async with sem:
         for attempt in range(4):
             try:

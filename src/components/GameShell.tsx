@@ -1,9 +1,20 @@
-import React, { useEffect } from "react";
-import { useLang } from "../data/LangContext";
-import type { Mission } from "../data/content";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
-import { IconArrowLeft } from "./Icons";
-import MissionArt from "./art/MissionArt";
+import type { Mission } from "../data/content";
+import { useLang } from "../data/LangContext";
+import { IconArrowLeft, IconExit, IconPlay, IconRefresh, IconSettings, IconHelp } from "./Icons";
+
+export interface GameChrome {
+  onRestart: () => void;
+  openSettings: () => void;
+  backSignal: number;
+}
+
+export const GameChromeContext = createContext<GameChrome>({
+  onRestart: () => {},
+  openSettings: () => {},
+  backSignal: 0,
+});
 
 interface Props {
   mission: Mission;
@@ -11,17 +22,34 @@ interface Props {
   total: number;
   onBack: () => void;
   children: React.ReactNode;
+  introKey?: string;
   wide?: boolean;
 }
 
-/** Shared frame for every activity: clear way home, calm progress, no timers. */
-const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children, wide = false }) => {
-  const { t } = useLang();
-  const meta = t.missions[mission.id];
+/** Compact, icon-first frame shared by all games. It fits one display and never scrolls. */
+const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children, introKey }) => {
+  const { t, lang } = useLang();
+  const chrome = useContext(GameChromeContext);
+  const title = mission.title[lang];
+  const [confirmExit, setConfirmExit] = useState(false);
+  const lastSignal = useRef(chrome.backSignal);
 
   useEffect(() => {
     return () => sounds.stopVoice();
   }, []);
+
+  useEffect(() => {
+    if (chrome.backSignal !== lastSignal.current) {
+      lastSignal.current = chrome.backSignal;
+      sounds.stopVoice();
+      setConfirmExit(true);
+    }
+  }, [chrome.backSignal]);
+
+  const replayIntro = () => {
+    sounds.play("tap");
+    if (introKey) sounds.say(introKey, lang);
+  };
 
   return (
     <div
@@ -29,24 +57,73 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
       style={{ "--accent": mission.color, "--tint": mission.tint } as React.CSSProperties}
     >
       <header className="game-top">
-        <button type="button" className="game-home" onClick={onBack} aria-label={t.topbar.home}>
-          <IconArrowLeft size={22} />
-          <span>{t.common.home}</span>
+        <button
+          type="button"
+          className="game-icon-btn game-home"
+          onClick={() => {
+            sounds.play("tap");
+            setConfirmExit(true);
+          }}
+          aria-label={t.topbar.home}
+          title={t.common.home}
+        >
+          <IconArrowLeft size={25} />
         </button>
         <div className="game-heading">
-          <span className="game-heading-art" aria-hidden="true">
-            <MissionArt game={mission.id} />
-          </span>
-          <h1>{meta.title}</h1>
-        </div>
-        <div className="game-progress" aria-label={`${t.common.round} ${current} ${t.common.of} ${total}`}>
-          <span>{current} / {total}</span>
-          <div className="game-progress-track" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={current}>
-            <i style={{ width: `${Math.min(100, Math.max(5, (current / total) * 100))}%` }} />
+          <h1>{title}</h1>
+          <div
+            className="game-progress-track"
+            role="progressbar"
+            aria-label={`${t.common.next} ${current} / ${total}`}
+            aria-valuemin={1}
+            aria-valuemax={total}
+            aria-valuenow={current}
+          >
+            <i style={{ width: `${Math.min(100, Math.max(4, (current / total) * 100))}%` }} />
           </div>
         </div>
+        <div className="game-actions">
+          <button type="button" className="game-icon-btn" onClick={() => { sounds.play("tap"); chrome.onRestart(); }} aria-label={t.common.restart} title={t.common.restart}>
+            <IconRefresh size={23} />
+          </button>
+          {introKey && (
+            <button type="button" className="game-icon-btn game-help" onClick={replayIntro} aria-label={t.common.help} title={t.common.help}>
+              <IconHelp size={24} />
+            </button>
+          )}
+          <button type="button" className="game-icon-btn" onClick={() => { sounds.play("tap"); chrome.openSettings(); }} aria-label={t.common.settings} title={t.common.settings}>
+            <IconSettings size={24} />
+          </button>
+        </div>
       </header>
-      <main className={`game-main${wide ? " game-main--wide" : ""}`}>{children}</main>
+
+      <main className="game-main">{children}</main>
+
+      {confirmExit && (
+        <div className="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+          <div className="exit-card">
+            <div className="exit-faces" aria-hidden="true"><span>?</span></div>
+            <h2 id="exit-title">{t.common.pauseTitle}</h2>
+            <p>{t.common.pauseText}</p>
+            <div className="exit-actions">
+              <button type="button" className="btn btn-green btn-large" onClick={() => setConfirmExit(false)} autoFocus>
+                <IconPlay size={24} /> {t.common.keepPlaying}
+              </button>
+              <button
+                type="button"
+                className="btn btn-primary btn-large"
+                onClick={() => {
+                  sounds.play("tap");
+                  setConfirmExit(false);
+                  onBack();
+                }}
+              >
+                <IconExit size={24} /> {t.common.leave}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

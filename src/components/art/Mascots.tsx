@@ -81,17 +81,20 @@ export const BrandMark: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 /** Munch — a round little plant-eating dino with a big appetite. */
-export const MunchMascot: React.FC<{ className?: string; style?: React.CSSProperties; chomp?: boolean }> = ({
-  className,
-  style,
-  chomp = false,
-}) => (
+export const MunchMascot: React.FC<{
+  className?: string;
+  style?: React.CSSProperties;
+  chomp?: boolean;
+  bodyColor?: string;
+  bellyColor?: string;
+  spikeColor?: string;
+}> = ({ className, style, chomp = false, bodyColor = "#8CC98E", bellyColor = "#BEE3AB", spikeColor = "#F4B768" }) => (
   <svg viewBox="0 0 280 250" className={className} style={style} aria-hidden="true" focusable="false">
     <ellipse cx="140" cy="233" rx="94" ry="10" fill={INK} opacity=".11" />
     {/* tail */}
-    <path d="M210 187 Q244 182 252 151 Q231 156 211 169Z" fill="#7FBF82" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+    <path d="M210 187 Q244 182 252 151 Q231 156 211 169Z" fill={bodyColor} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
     {/* back spikes */}
-    <g fill="#F4B768" stroke={INK} strokeWidth="7" strokeLinejoin="round">
+    <g fill={spikeColor} stroke={INK} strokeWidth="7" strokeLinejoin="round">
       <path d="M64 111 L48 79 L82 88Z" />
       <path d="M95 76 L99 39 L120 68Z" />
       <path d="M135 68 L150 32 L163 69Z" />
@@ -99,11 +102,11 @@ export const MunchMascot: React.FC<{ className?: string; style?: React.CSSProper
       <path d="M205 106 L238 97 L219 131Z" />
     </g>
     {/* body */}
-    <path d="M42 174 Q36 121 80 89 Q120 59 171 72 Q223 86 232 143 Q239 191 176 216 Q116 238 65 211 Q48 200 42 174Z" fill="#8CC98E" stroke={INK} strokeWidth="8" strokeLinejoin="round" />
-    <ellipse cx="129" cy="174" rx="52" ry="36" fill="#BEE3AB" transform="rotate(-5 129 174)" />
+    <path d="M42 174 Q36 121 80 89 Q120 59 171 72 Q223 86 232 143 Q239 191 176 216 Q116 238 65 211 Q48 200 42 174Z" fill={bodyColor} stroke={INK} strokeWidth="8" strokeLinejoin="round" />
+    <ellipse cx="129" cy="174" rx="52" ry="36" fill={bellyColor} transform="rotate(-5 129 174)" />
     {/* back leg and front arm */}
-    <path d="M170 205 Q195 215 206 232 Q180 234 161 223Z" fill="#7FBF82" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
-    <path d="M153 167 Q181 158 195 178 Q177 192 154 183Z" fill="#91CF91" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M170 205 Q195 215 206 232 Q180 234 161 223Z" fill={bodyColor} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M153 167 Q181 158 195 178 Q177 192 154 183Z" fill={bodyColor} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
     {/* eyes */}
     <circle cx="92" cy="110" r="20" fill="#FFFDF6" stroke={INK} strokeWidth="7" />
     <circle cx="139" cy="107" r="20" fill="#FFFDF6" stroke={INK} strokeWidth="7" />
@@ -124,7 +127,7 @@ export const MunchMascot: React.FC<{ className?: string; style?: React.CSSProper
       <path d="M40 166 Q67 189 99 166" fill="none" stroke={INK} strokeWidth="7" strokeLinecap="round" />
     )}
     {/* front foot */}
-    <path d="M67 212 Q52 223 59 236 Q84 239 101 229Z" fill="#7FBF82" stroke={INK} strokeWidth="7" strokeLinejoin="round" />
+    <path d="M67 212 Q52 223 59 236 Q84 239 101 229Z" fill={bodyColor} stroke={INK} strokeWidth="7" strokeLinejoin="round" />
     <path d="M214 60 L220 73 L233 79 L220 85 L214 98 L208 85 L195 79 L208 73Z" fill="#F8CF65" />
   </svg>
 );

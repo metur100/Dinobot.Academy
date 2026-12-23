@@ -8,13 +8,17 @@
       "distribution": "internal",
       "android": { "buildType": "apk" },
       "env": {
-        "EXPO_PUBLIC_WEB_URL": "https://metur100.github.io/Dinobot.Academy/"
+        "EXPO_PUBLIC_WEB_URL": "https://YOUR-DOMAIN.example/"
       }
+    },
+    "offline-android": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_WEB_URL": "https://metur100.github.io/Dinobot.Academy/"
+        "EXPO_PUBLIC_WEB_URL": "https://YOUR-DOMAIN.example/"
       }
     }
   },

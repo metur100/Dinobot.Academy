@@ -1,19 +1,23 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  AppState,
   BackHandler,
   Linking,
+  Platform,
   Pressable,
+  SafeAreaView,
+  StatusBar as RNStatusBar,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { NavigationBar } from "expo-navigation-bar";
 import { WebView } from "react-native-webview";
 
 /**
- * Tala & Tiko — React Native (Expo) shell for iOS and Android.
+ * Pippity — React Native (Expo) shell for iOS and Android.
  *
  * The games, artwork and voice pack are the same offline-ready web app in
  * ../dist, deployed to the URL below. Keeping one codebase means the PWA and
@@ -26,6 +30,20 @@ const envUrl = (globalThis as { process?: { env?: Record<string, string | undefi
 const WEB_URL = envUrl && /^https?:\/\//.test(envUrl) ? envUrl : FALLBACK_URL;
 const WEB_ORIGIN = WEB_URL.match(/^https?:\/\/[^/]+/)?.[0] ?? WEB_URL;
 
+// Android APKs built with scripts/build-apk.ps1 include ../dist in
+// android/app/src/main/assets/web. Loading those files directly makes the APK
+// fully offline. An explicit EXPO_PUBLIC_WEB_URL still wins (remote mode).
+const BUNDLED_ANDROID_URL = "file:///android_asset/web/index.html";
+const BUNDLED_ANDROID_PREFIX = "file:///android_asset/web/";
+const USE_BUNDLED_ANDROID = Platform.OS === "android" && !(envUrl && /^https?:\/\//.test(envUrl));
+const SOURCE_URL = USE_BUNDLED_ANDROID ? BUNDLED_ANDROID_URL : WEB_URL;
+// The Android app is fully immersive: status and navigation bars are hidden.
+// Only a small safety margin remains for rounded corners / camera cutouts.
+const ANDROID_INSETS =
+  Platform.OS === "android"
+    ? { paddingTop: 20, paddingBottom: 8 }
+    : null;
+
 export default function App() {
   const webRef = useRef<any>(null);
   const [failed, setFailed] = useState(false);
@@ -33,15 +51,32 @@ export default function App() {
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (Platform.OS === "android") {
+      const hideBars = () => {
+        NavigationBar.setHidden(true);
+        RNStatusBar.setHidden(true, "fade");
+      };
+      hideBars();
+      // Re-assert after transient system gestures, notifications or app resume.
+      const sub = AppState.addEventListener("change", (state) => {
+        if (state === "active") hideBars();
+      });
+      return () => sub.remove();
+    }
+  }, []);
+
+  useEffect(() => {
     const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
-      if (webRef.current?.canGoBack === true) {
-        webRef.current.goBack();
-        return true;
-      }
-      return false;
+      // Let the web app decide: it asks before leaving a game, goes back from
+      // a category, or posts `exit-app` when the child is on the root screen.
+      if (failed) return false;
+      webRef.current?.injectJavaScript(
+        "window.dispatchEvent(new Event('tala-request-back')); true;"
+      );
+      return true;
     });
     return () => subscription.remove();
-  }, []);
+  }, [failed]);
 
   const retry = useCallback(() => {
     setFailed(false);
@@ -50,14 +85,14 @@ export default function App() {
   }, []);
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.safe} edges={["top", "bottom", "left", "right"]}>
-        <StatusBar style="dark" />
+      <SafeAreaView style={[styles.safe, ANDROID_INSETS]}>
+        <NavigationBar hidden style="light" />
+        <StatusBar hidden={Platform.OS === "android"} style="dark" />
         <View style={styles.shell}>
           <WebView
-            key={`${reloadKey}-${WEB_URL}`}
+            key={`${reloadKey}-${SOURCE_URL}`}
             ref={webRef}
-            source={{ uri: WEB_URL }}
+            source={{ uri: SOURCE_URL }}
             style={styles.webview}
             containerStyle={styles.webviewContainer}
             originWhitelist={["*"]}
@@ -65,12 +100,20 @@ export default function App() {
             domStorageEnabled
             sharedCookiesEnabled
             thirdPartyCookiesEnabled
+            allowFileAccess
+            allowFileAccessFromFileURLs
+            allowUniversalAccessFromFileURLs
             allowsInlineMediaPlayback
             mediaPlaybackRequiresUserAction={false}
             setSupportMultipleWindows={false}
             allowsBackForwardNavigationGestures={false}
             overScrollMode="never"
             bounces={false}
+            onMessage={(event) => {
+              if (event.nativeEvent.data === "exit-app" && Platform.OS === "android") {
+                BackHandler.exitApp();
+              }
+            }}
             contentInsetAdjustmentBehavior="never"
             onLoadStart={() => setLoading(true)}
             onLoadEnd={() => setLoading(false)}
@@ -84,7 +127,13 @@ export default function App() {
             }}
             onShouldStartLoadWithRequest={(request) => {
               const url = request.url;
-              if (url.startsWith(WEB_ORIGIN) || url.startsWith("about:") || url.startsWith("data:")) {
+              if (
+                url.startsWith(WEB_ORIGIN) ||
+                url.startsWith(BUNDLED_ANDROID_PREFIX) ||
+                url.startsWith("about:") ||
+                url.startsWith("data:") ||
+                url.startsWith("blob:")
+              ) {
                 return true;
               }
               Linking.openURL(url).catch(() => undefined);
@@ -95,8 +144,8 @@ export default function App() {
           {loading && !failed && (
             <View style={styles.loading} pointerEvents="none">
               <ActivityIndicator size="large" color="#EF8C76" />
-              <Text style={styles.loadingTitle}>Tala &amp; Tiko</Text>
-              <Text style={styles.loadingText}>Warming up the games…</Text>
+              <Text style={styles.loadingTitle}>Pippity</Text>
+              <Text style={styles.loadingText}>Getting your games ready…</Text>
             </View>
           )}
 
@@ -105,7 +154,7 @@ export default function App() {
               <View style={styles.errorBadge}>
                 <Text style={styles.errorBadgeText}>✦</Text>
               </View>
-              <Text style={styles.errorTitle}>Tala &amp; Tiko</Text>
+              <Text style={styles.errorTitle}>Pippity</Text>
               <Text style={styles.errorText}>
                 We couldn&apos;t reach the games. Please check your internet connection and try again.
               </Text>
@@ -121,7 +170,6 @@ export default function App() {
           )}
         </View>
       </SafeAreaView>
-    </SafeAreaProvider>
   );
 }
 

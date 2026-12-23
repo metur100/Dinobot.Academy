@@ -1,16 +1,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
 import { useLang } from "../data/LangContext";
+import { IconPlay } from "./Icons";
 import { TalaMascot } from "./art/Mascots";
 
-const PAUSE_MS = 9000;
+const PAUSE_MS = 5200;
 
-/**
- * A soft, screen-wide breathing break. It can be skipped at any moment and
- * never punishes a child for taking longer (or for moving on).
- */
+/** A short, five-second breathing break. No long text; it never blocks for long. */
 const CozyPause: React.FC<{ onDone: () => void }> = ({ onDone }) => {
-  const { t, vt, lang } = useLang();
+  const { t, lang } = useLang();
   const onDoneRef = useRef(onDone);
   onDoneRef.current = onDone;
   const [left, setLeft] = useState(PAUSE_MS);
@@ -26,7 +24,7 @@ const CozyPause: React.FC<{ onDone: () => void }> = ({ onDone }) => {
         window.clearInterval(timer);
         onDoneRef.current();
       }
-    }, 250);
+    }, 200);
     return () => {
       window.clearInterval(timer);
       sounds.stopVoice();
@@ -36,7 +34,6 @@ const CozyPause: React.FC<{ onDone: () => void }> = ({ onDone }) => {
   return (
     <div className="cozy-pause" role="dialog" aria-modal="true" aria-labelledby="pause-title">
       <div className="cozy-pause-card">
-        <span className="cozy-pause-eyebrow">{t.pause.eyebrow}</span>
         <h2 id="pause-title">{t.pause.title}</h2>
         <div className="breathing-friend" aria-hidden="true">
           <span className="breathing-ring breathing-ring--one" />
@@ -44,7 +41,6 @@ const CozyPause: React.FC<{ onDone: () => void }> = ({ onDone }) => {
           <TalaMascot className="breathing-tala" />
         </div>
         <p className="cozy-pause-breath">{t.pause.breathing}</p>
-        <p className="cozy-pause-body">{vt("pause.body")}</p>
         <button
           type="button"
           className="btn btn-primary"
@@ -53,9 +49,8 @@ const CozyPause: React.FC<{ onDone: () => void }> = ({ onDone }) => {
             onDoneRef.current();
           }}
         >
-          {t.pause.ready}
+          <IconPlay size={22} /> {t.common.ready}
         </button>
-        <p className="cozy-pause-note">{t.pause.note}</p>
         <div className="cozy-pause-timer" aria-hidden="true">
           <span style={{ width: `${((PAUSE_MS - left) / PAUSE_MS) * 100}%` }} />
         </div>

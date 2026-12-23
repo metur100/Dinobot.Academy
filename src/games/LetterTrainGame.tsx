@@ -1,240 +1,151 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
+import ObjectIcon from "../components/art/ObjectIcon";
 import CozyPause from "../components/CozyPause";
 import GameShell from "../components/GameShell";
-import PromptBubble from "../components/PromptBubble";
-import ObjectIcon from "../components/art/ObjectIcon";
-import { IconArrow, IconSparkle, IconSound } from "../components/Icons";
-import { getLetterTrains, LETTER_DISTRACTORS, MISSIONS, type TrainWord } from "../data/content";
+import { IconCheck, IconSound } from "../components/Icons";
+import { LETTER_DISTRACTORS, MISSIONS, getLetterTrains } from "../data/content";
 import { useLang } from "../data/LangContext";
 import type { GameProps } from "../App";
+import { dragProps } from "../utils/drag";
 import { shuffle } from "../utils/shuffle";
 
 const mission = MISSIONS.find((m) => m.id === "letterTrain")!;
 
-const optionsFor = (lang: "en" | "de" | "bs", target: string, salt: number): string[] => {
-  const pool = LETTER_DISTRACTORS[lang].filter((l) => l !== target);
-  const picked = shuffle(pool).slice(0, 2);
-  const all = [target, ...picked];
-  return [...all.slice(salt % 3), ...all.slice(0, salt % 3)];
-};
-
-const TrainStage: React.FC<{ words: TrainWord[]; wagonIndex: number; completed: string[] }> = ({ words, wagonIndex, completed }) => (
-  <div className="sound-train" aria-hidden="true">
-    <div className="sound-train-puffs"><i /><i /><i /></div>
-    <div className="train-engine">
-      <span className="train-chimney" />
-      <span className="train-cab"><i>♪</i></span>
-      <span className="train-boiler"><i /></span>
-      <span className="train-cowcatcher" />
-      <span className="train-wheel train-wheel--a" />
-      <span className="train-wheel train-wheel--b" />
-      <span className="train-wheel train-wheel--c" />
-    </div>
-    <div className="train-couplers" aria-hidden="true"><i /><i /><i /></div>
-    <div className="train-wagons">
-      {words.map((word, i) => {
-        const done = i < wagonIndex || (i === wagonIndex && completed.length > i);
-        const isNow = i === wagonIndex && !done;
-        return (
-          <div key={word.vocab} className={`train-wagon${done ? " is-done" : ""}${isNow ? " is-now" : ""}`}>
-            <span className="train-wagon-box">
-              {done ? <b>{completed[i] ?? word.letter}</b> : <i>{i + 1}</i>}
-            </span>
-            <span className="train-wagon-wheel" />
-          </div>
-        );
-      })}
-    </div>
-  </div>
-);
-
 const LetterTrainGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
-  const { t, vt, lang, word } = useLang();
-  const trains = useMemo(() => getLetterTrains(lang), [lang]);
-  const [trainIndex, setTrainIndex] = useState(0);
-  const [wagonIndex, setWagonIndex] = useState(0);
-  const [completed, setCompleted] = useState<string[]>([]);
-  const [options, setOptions] = useState<string[]>(() =>
-    optionsFor(lang, getLetterTrains(lang)[0][0].letter, 0)
-  );
+  const { t, lang, word } = useLang();
+  const trains = getLetterTrains(lang);
+  const all = trains.flat();
+  const total = all.length;
+  const [roundIndex, setRoundIndex] = useState(0);
   const [wrong, setWrong] = useState<string | null>(null);
+  const [correct, setCorrect] = useState<string | null>(null);
   const [locked, setLocked] = useState(false);
   const [pause, setPause] = useState(false);
-  const [pendingTrain, setPendingTrain] = useState<number | null>(null);
-  const [promptKey, setPromptKey] = useState("letters.welcome");
   const timers = useRef<number[]>([]);
 
+  const current = all[roundIndex];
+  const trainIndex = Math.floor(roundIndex / 5);
+  const placeInTrain = roundIndex % 5;
   const train = trains[trainIndex];
-  const item = train[wagonIndex];
-  const wordText = word(item.vocab);
-  const maskedWord = `${"?"}${wordText.slice(1)}`;
-  const doneCount = completed.length;
-
-  const later = (fn: () => void, ms: number) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  };
+  const options = React.useMemo(() => {
+    const others = shuffle(LETTER_DISTRACTORS[lang].filter((l) => l !== current.letter)).slice(0, 2);
+    return shuffle([current.letter, ...others]);
+  }, [current, lang]);
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
+  const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
-  // Language is changed from the home screen, so initial options can use it safely.
+  // Only the target word is spoken, once. There is no repeated sentence or "Yes!".
   useEffect(() => {
-    setOptions(optionsFor(lang, trains[0][0].letter, 0));
-  }, [lang, trains]);
-
-  // Read the target word and ask the question when a new wagon starts.
-  useEffect(() => {
-    if (pause) return;
-    const keys = trainIndex === 0 && wagonIndex === 0
-      ? ["letters.welcome", `word.${item.vocab}`, "letters.prompt"]
-      : [`word.${item.vocab}`, "letters.prompt"];
-    const id = window.setTimeout(() => sounds.sayKeys(keys, lang, 270), 460);
+    timers.current.forEach((id) => window.clearTimeout(id));
+    timers.current = [];
+    const id = window.setTimeout(() => sounds.say(`word.${current.vocab}`, lang), 520);
     return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trainIndex, wagonIndex, lang, pause]);
+  }, [roundIndex, current.vocab, lang]);
 
-  const startTrain = (index: number) => {
-    const first = trains[index][0];
-    setTrainIndex(index);
-    setWagonIndex(0);
-    setCompleted([]);
-    setOptions(optionsFor(lang, first.letter, 1));
+  const startRound = (index: number) => {
+    setRoundIndex(index);
     setWrong(null);
+    setCorrect(null);
     setLocked(false);
-    setPendingTrain(null);
     setPause(false);
-    setPromptKey("letters.prompt");
+  };
+
+  const replayWord = () => {
+    sounds.play("tap");
+    sounds.say(`word.${current.vocab}`, lang);
   };
 
   const answer = (letter: string) => {
     if (locked || pause) return;
-    if (letter === item.letter) {
-      setLocked(true);
-      setWrong(null);
-      const nextCompleted = [...completed];
-      nextCompleted[wagonIndex] = letter;
-      setCompleted(nextCompleted);
-      setPromptKey("letters.correct");
-      sounds.play("success");
-
-      const isLastWagon = wagonIndex === train.length - 1;
-      if (isLastWagon) {
-        sounds.play("whistle");
-        sounds.say("letters.correct", lang);
-        const nextTrain = trainIndex + 1;
-        if (nextTrain >= trains.length) {
-          later(() => onComplete(3), 1450);
-          return;
-        }
-        onComplete(Math.min(2, nextTrain), { silent: true });
-        later(() => {
-          setPendingTrain(nextTrain);
-          setPause(true);
-        }, 1500);
-      } else {
-        sounds.say("letters.correct", lang);
-        later(() => {
-          const nextWagon = wagonIndex + 1;
-          setWagonIndex(nextWagon);
-          setCompleted((prev) => {
-            const copy = [...prev];
-            copy[wagonIndex] = letter;
-            return copy;
-          });
-          setOptions(optionsFor(lang, train[nextWagon].letter, nextWagon + trainIndex));
-          setLocked(false);
-          setWrong(null);
-          setPromptKey("letters.prompt");
-        }, 1200);
-      }
-    } else {
+    if (letter !== current.letter) {
       setWrong(letter);
       setLocked(true);
       sounds.play("soft");
-      setPromptKey("letters.almost");
-      sounds.say("letters.almost", lang);
       later(() => {
         setWrong(null);
         setLocked(false);
-      }, 1000);
-      later(() => {
-        if (!pause) sounds.say(`word.${item.vocab}`, lang);
-      }, 1500);
+      }, 520);
+      return;
+    }
+    setLocked(true);
+    setCorrect(letter);
+    sounds.play("success");
+    sounds.play("sparkle");
+    const nextIndex = roundIndex + 1;
+    if (nextIndex >= total) {
+      later(() => onComplete(3), 720);
+      return;
+    }
+    if (nextIndex === 5) onComplete(1, { silent: true });
+    if (nextIndex === 10) onComplete(2, { silent: true });
+    if (nextIndex === 15) onComplete(2, { silent: true });
+    if (nextIndex % 5 === 0) {
+      later(() => setPause(true), 720);
+    } else {
+      later(() => startRound(nextIndex), 720);
     }
   };
 
-  const repeat = () => {
-    sounds.play("tap");
-    if (promptKey === "letters.correct" || promptKey === "letters.almost") sounds.say(promptKey, lang);
-    else sounds.sayKeys([`word.${item.vocab}`, "letters.prompt"], lang, 270);
-  };
-
   return (
-    <GameShell mission={mission} current={wagonIndex + 1} total={train.length} onBack={onBack} wide>
-      <div className="activity letters-activity">
-        <PromptBubble text={vt(promptKey)} onRepeat={repeat} mascot="tala" tone={promptKey === "letters.correct" ? "good" : "plain"} />
-
-        <TrainStage words={train} wagonIndex={wagonIndex} completed={completed} />
-
-        <div className="letters-stage">
-          <div className="letter-word-card">
-            <span className="eyebrow">{t.games.letters.listenWord}</span>
-            <div className="letter-word-main">
-              <div className="letter-word-picture">
-                <ObjectIcon name={item.vocab as any} className="letter-word-icon" title={wordText} />
-              </div>
-              <div className="letter-word-text">
-                <strong>{wordText}</strong>
-                <span className="letter-word-mask" aria-hidden="true">{maskedWord}</span>
-              </div>
-            </div>
-            <button
-              type="button"
-              className="letter-hear-button"
-              onClick={() => {
-                sounds.play("tap");
-                sounds.sayKeys([`word.${item.vocab}`, "letters.prompt"], lang, 270);
-              }}
-            >
-              <IconSound on size={21} /> {t.common.listen}
-            </button>
+    <GameShell mission={mission} current={roundIndex + 1} total={total} onBack={onBack} introKey="game.letters">
+      <div className="train-stage">
+        <div className="train-row" aria-hidden="true">
+          <div className="train-engine">
+            <span className="train-puff train-puff--a" />
+            <span className="train-puff train-puff--b" />
+            <span className="train-engine-cabin"><b>S</b><i /></span>
+            <span className="train-engine-boiler" />
+            <span className="train-engine-chimney" />
+            <span className="train-engine-wheel" /><span className="train-engine-wheel train-engine-wheel--b" />
           </div>
-
-          <div className="letter-choice-panel">
-            <span className="eyebrow">{t.games.letters.firstLetter}</span>
-            <h2>{vt("letters.prompt")}</h2>
-            <div className="letter-options">
-              {options.map((letter, i) => (
-                <button
-                  key={letter}
-                  type="button"
-                  className={[
-                    "letter-option",
-                    wrong === letter ? "is-wrong" : "",
-                    locked && letter === item.letter ? "is-correct" : "",
-                  ].join(" ")}
-                  style={{ "--delay": `${i * 0.07}s` } as React.CSSProperties}
-                  onClick={() => answer(letter)}
-                  disabled={locked}
-                  aria-label={letter}
-                >
-                  <b>{letter}</b>
-                  <span aria-hidden="true"><IconArrow dir="right" size={18} /></span>
-                </button>
-              ))}
-            </div>
-            <div className="train-dots" aria-hidden="true">
-              {train.map((w, i) => (
-                <span key={w.vocab} className={i < doneCount || (i === wagonIndex && promptKey === "letters.correct") ? "is-done" : ""}>
-                  {i < doneCount || (i === wagonIndex && promptKey === "letters.correct") ? <IconSparkle size={17} /> : <i />}
-                </span>
-              ))}
-            </div>
+          <div className="train-wagons" data-drop="train-wagon">
+            {train.map((w, i) => (
+              <span
+                key={`${i}-${w.vocab}`}
+                className={`train-wagon${i < placeInTrain ? " is-filled" : ""}${i === placeInTrain ? " is-current" : ""}${correct && i === placeInTrain ? " is-correct" : ""}`}
+              >
+                {i < placeInTrain ? w.letter : i === placeInTrain ? (correct ?? "?") : "·"}
+              </span>
+            ))}
           </div>
         </div>
-      </div>
 
-      {pause && pendingTrain !== null && <CozyPause onDone={() => startTrain(pendingTrain)} />}
+        <button type="button" className="train-word-card" onClick={replayWord} aria-label={t.games.letterTrain.listen}>
+          <span className="train-word-art"><ObjectIcon name={current.vocab as any} /></span>
+          <span className="train-word-copy">
+            <strong>{word(current.vocab)}</strong>
+            <span className="train-word-speaker"><IconSound on size={20} /> {t.games.letterTrain.listen}</span>
+          </span>
+        </button>
+
+        <div className="letter-options">
+          {options.map((letter, i) => (
+            <button
+              key={`${roundIndex}-${letter}`}
+              type="button"
+              className={[
+                "letter-option",
+                correct === letter ? "is-correct" : "",
+                wrong === letter ? "is-wrong" : "",
+              ].join(" ")}
+              style={{ "--delay": `${i * 0.06}s` } as React.CSSProperties}
+              {...dragProps(letter, {
+                onTap: answer,
+                onDrop: (value, dropId) => {
+                  if (dropId === "train-wagon") answer(value);
+                },
+              })}
+              aria-label={letter}
+            >
+              {letter}
+              {correct === letter && <span className="letter-check"><IconCheck size={22} /></span>}
+            </button>
+          ))}
+        </div>
+      </div>
+      {pause && <CozyPause onDone={() => startRound(roundIndex + 1)} />}
     </GameShell>
   );
 };

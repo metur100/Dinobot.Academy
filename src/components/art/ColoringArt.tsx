@@ -8,6 +8,8 @@ export const COLORING_REGIONS: Record<ColoringSceneId, string[]> = {
   flower: ["backdrop", "petals", "center", "leaves", "pot"],
   cat: ["backdrop", "cat", "ears", "rug", "ball"],
   house: ["sky", "wall", "roof", "door", "windows", "tree"],
+  rainbow: ["sky", "sun", "cloudLeft", "cloudRight", "red", "orange", "yellow", "green", "purple"],
+  tree: ["sky", "sun", "grass", "trunk", "leaves", "apples"],
 };
 
 const INK = "#594A3C";
@@ -163,6 +165,34 @@ const ColoringArt: React.FC<Props> = ({ scene, fills, onPaint, title }) => {
             <rect x="279" y="195" width="37" height="48" rx="7" {...region("windows")} {...line} />
             <path d="M152 195 V243 M125 219 H180 M297 195 V243 M279 219 H316" fill="none" {...line} />
             <path d="M85 307 Q94 284 105 305 M112 307 Q118 281 127 305" fill="none" stroke="#77A96F" strokeWidth="6" strokeLinecap="round" />
+          </>
+        );
+      case "rainbow":
+        return (
+          <>
+            <rect x="10" y="10" width="400" height="310" rx="28" {...region("sky")} {...line} />
+            <circle cx="70" cy="70" r="29" {...region("sun")} {...line} />
+            <path d="M60 255 A150 150 0 0 1 360 255 L335 255 A125 125 0 0 0 85 255Z" {...region("red")} {...line} strokeWidth="5" />
+            <path d="M85 255 A125 125 0 0 1 335 255 L310 255 A100 100 0 0 0 110 255Z" {...region("orange")} {...line} strokeWidth="5" />
+            <path d="M110 255 A100 100 0 0 1 310 255 L285 255 A75 75 0 0 0 135 255Z" {...region("yellow")} {...line} strokeWidth="5" />
+            <path d="M135 255 A75 75 0 0 1 285 255 L260 255 A50 50 0 0 0 160 255Z" {...region("green")} {...line} strokeWidth="5" />
+            <path d="M160 255 A50 50 0 0 1 260 255 L235 255 A25 25 0 0 0 185 255Z" {...region("purple")} {...line} strokeWidth="5" />
+            <path d="M68 286 Q66 255 102 256 Q113 225 147 241 Q176 238 178 269 Q199 275 188 296 L77 296 Q64 297 68 286Z" {...region("cloudLeft")} {...line} />
+            <path d="M241 285 Q232 262 257 253 Q264 225 297 237 Q318 215 346 236 Q381 243 379 273 Q398 286 377 300 L253 300 Q238 297 241 285Z" {...region("cloudRight")} {...line} />
+          </>
+        );
+      case "tree":
+        return (
+          <>
+            <rect x="10" y="10" width="400" height="310" rx="28" {...region("sky")} {...line} />
+            <circle cx="339" cy="68" r="32" {...region("sun")} {...line} />
+            <path d="M10 270 Q105 248 214 270 Q320 251 410 270 V320 H10Z" {...region("grass")} {...line} />
+            <path d="M188 275 Q198 210 185 155 H238 Q226 214 233 275Z" {...region("trunk")} {...line} />
+            <path d="M170 182 Q106 172 105 120 Q106 72 166 66 Q201 18 250 52 Q307 36 322 87 Q374 106 343 160 Q328 190 274 181Z" {...region("leaves")} {...line} />
+            <circle cx="162" cy="118" r="19" {...region("apples")} {...line} />
+            <circle cx="247" cy="86" r="19" {...region("apples")} {...line} />
+            <circle cx="289" cy="142" r="19" {...region("apples")} {...line} />
+            <circle cx="208" cy="152" r="17" {...region("apples")} {...line} />
           </>
         );
     }

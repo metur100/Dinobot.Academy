@@ -104,3 +104,32 @@ export const IconCheck: React.FC<IconProps> = ({ size = 24, className }) => (
     <path d="M5 12.5l4.4 4.4L19.2 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+export const IconSettings: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg {...base(size)} className={className}>
+    <circle cx="12" cy="12" r="3.1" stroke="currentColor" strokeWidth="2.1" />
+    <circle cx="12" cy="12" r="6.6" stroke="currentColor" strokeWidth="2" />
+    <path d="M12 2.9v2.4M12 18.7v2.4M2.9 12h2.4M18.7 12h2.4M5.6 5.6l1.7 1.7M16.7 16.7l1.7 1.7M18.4 5.6l-1.7 1.7M7.3 16.7l-1.7 1.7" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
+  </svg>
+);
+
+export const IconHelp: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg {...base(size)} className={className}>
+    <circle cx="12" cy="12" r="8.6" stroke="currentColor" strokeWidth="1.9" />
+    <path d="M9.5 9.3a2.6 2.6 0 115.1.1c0 1.8-2.7 2-2.7 3.8" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+    <circle cx="12" cy="16.8" r="1.25" fill="currentColor" />
+  </svg>
+);
+
+export const IconExit: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg {...base(size)} className={className}>
+    <path d="M13 4H6.5A1.5 1.5 0 005 5.5v13A1.5 1.5 0 006.5 20H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path d="M10 12h10M16 8l4 4-4 4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export const IconTrophy: React.FC<IconProps> = ({ size = 24, className }) => (
+  <svg {...base(size)} className={className}>
+    <path d="M8 4h8v5a4 4 0 01-8 0V4zM8 6H5v2a3 3 0 003 3M16 6h3v2a3 3 0 01-3 3M12 13v4M8.5 20h7M10 17h4" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);

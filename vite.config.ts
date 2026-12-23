@@ -12,10 +12,10 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icons/*.png", "icons/icon.svg", "fonts/*.woff2"],
       manifest: {
-        name: "Tala & Tiko — Play, Say, Grow",
-        short_name: "Tala & Tiko",
+        name: "Learn & Play Kids: 100 Games",
+        short_name: "Learn & Play",
         description:
-          "Cozy speech, language and early-learning games for ages 3–6. Play, say and grow in English, German or Bosnian — no ads and no accounts.",
+          "100 speech, language and early-learning games for ages 3–6 in ten clear categories. Offline, no ads, no accounts.",
         lang: "en",
         dir: "ltr",
         theme_color: "#FFF8EE",
@@ -34,7 +34,7 @@ export default defineConfig({
           {
             name: "Picture Puzzle",
             short_name: "Picture Puzzle",
-            description: "Play today’s featured picture puzzle.",
+            description: "Play Picture Puzzle.",
             url: "./",
             icons: [{ src: "icons/icon-192.png", sizes: "192x192", type: "image/png" }],
           },

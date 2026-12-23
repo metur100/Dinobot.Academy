@@ -1,0 +1,90 @@
+{
+  "masterLanguage": "en",
+  "appName": "Learn & Play",
+  "storeTitle": "Learn & Play Kids: 100 Games",
+  "bundleId": "com.learnandplay.kids",
+  "version": "3.0.0",
+  "versionCode": 3,
+  "developerName": "Medin Turkes",
+  "supportEmail": "certidevelopment@gmail.com",
+  "supportedUiLanguages": [
+    "English",
+    "Deutsch",
+    "Bosanski"
+  ],
+  "linksToReplace": {
+    "privacyPolicyUrl": "[YOUR_PUBLIC_URL]/privacy.html",
+    "supportUrl": "[YOUR_SUPPORT_URL]",
+    "marketingUrl": "[YOUR_WEBSITE_URL]"
+  },
+  "apple": {
+    "primaryCategory": "Education",
+    "secondaryCategory": "Kids (optional — see PUBLISHING.md for the parental-gate caveat)",
+    "ageRating": "4+",
+    "kidsCategory": "Not recommended until the external privacy link sits behind a parental gate",
+    "appPrivacy": "Data Not Collected",
+    "tracking": "No",
+    "inAppPurchases": "None",
+    "ads": "None",
+    "appIcon": "store/assets/app-store-icon-1024.png",
+    "iphoneScreenshots": "store/screenshots/apple-phone/ (1290×2796, 8 images)",
+    "ipadScreenshots": "store/screenshots/apple-tablet/ (2048×2732, 8 images)",
+    "keywordsRule": "Apple keywords field: max 100 characters including commas; do not repeat title/subtitle words."
+  },
+  "google": {
+    "primaryCategory": "Education",
+    "ageRating": "Everyone / PEGI 3 (confirm questionnaire)",
+    "targetAudience": "Children 3–6; Families programme Yes",
+    "ads": "No",
+    "inAppPurchases": "No",
+    "dataSafety": "No data collected or shared; no data types; no tracking; no third-party SDKs",
+    "governmentApp": "No",
+    "appIcon": "store/assets/play-store-icon-512.png",
+    "featureGraphic": "store/assets/feature-graphic-1024x500.png",
+    "phoneScreenshots": "store/screenshots/phone/ (1080×1920, 8 images)",
+    "tabletScreenshots": "store/screenshots/tablet/ (1600×2560, 8 images)",
+    "shortDescriptionRule": "max 80 characters"
+  },
+  "locales": {
+    "en": {
+      "googlePlayTitle": "Learn & Play Kids: 100 Games",
+      "appleName": "Learn & Play Kids: 100 Games",
+      "appleSubtitle": "Calm games for ages 3–6",
+      "shortDescription": "100 calm learning games for kids 3–6. Sounds, letters, numbers. Offline.",
+      "promotionalText": "Ten categories, 100 playful games. First words, letters, numbers, shapes, memory, logic and creativity in one calm, ad-free app for ages 3–6.",
+      "keywords": "toddler,preschool,kids,learning,letters,numbers,shapes,colors,memory,phonics,count,offline",
+      "fullDescription": "Learn & Play Kids: 100 Games turns early learning into calm, playful little activities for ages 3–6.\n\nTEN CATEGORIES. TEN GAMES IN EACH. ONE HUNDRED TO EXPLORE.\n• First Words — picture words for fruits, vegetables, treats, breakfast, toys, home, clothes, vehicles, weather and pets.\n• Animals & Nature — real animal calls, animal pairs, shadows, sorting, nature words and first sounds.\n• Letters & Reading — Letter Hunts, first sounds, Animal Word Builder and Food Word Builder, plus Sound Train and Story Steps.\n• Numbers & Counting — count apples, ducks, stars, fish, balloons and cookies; compare more and fewer; find numbers 1–9; plus Number Rocket.\n• Shapes & Colors — shape and colour pictures, shadows, pairs, two-way sorting, colour words and shape patterns; plus Shape Nest.\n• Matching & Memory — Picture Puzzle, Peek-a-Boo Pairs, and themed pair cards and shadow matches for farm, ocean, fruit, toys, food, home and vehicles.\n• Logic & Patterns — odd one out, repeating patterns, land/sea/sky sorting, Pattern Path and Pip's Path.\n• Around Us — instruments, sports, playground, kitchen, tools, helpers, town, vehicles, toys-or-food sorting and Snack Time.\n• Creative Play — Coloring, Sticker Studio and eight new sticker scenes: farm, ocean, jungle, castle, winter, town, fairy tale and camp.\n• Brain & Fun — Echo Pals, Cloud Hop, a new rising Balloon Pop, Bubble Pop, Star Shower, Floating Hearts, Fruit Splash, two Find-it games and Silly Mix.\n\nEach game fits one screen with large pictures and simple symbol buttons — no endless scrolling. Tap or drag; both work.\nFresh in this version:\n• 100 games in 10 clear categories, with 8–10+ rounds or pieces in each activity.\n• Real animal recordings with animal sound only — no spoken numbers or narrator slates. Game openings are silent; a single target word is spoken only where the activity needs it.\n• Balloons float up from the bottom, pop with a sparkle and vanish completely.\n• More motion: bouncing mascots, gentle ambient shapes, card pops, success bursts and confetti. Motion is reduced automatically when the device asks for reduced motion.\n• A clean new gear button, clear sound on/off state and a smaller, symbol-first top bar.\n• Android full-screen mode hides both system bars.\n\nGROWN-UP SETTINGS\nChoose English, German or Bosnian. Switch sound on or off. Pick a comfortable voice speed (0.85×, 1× or 1.15×). Stars and settings stay on your device. Privacy contact: Medin Turkes — certidevelopment@gmail.com.\n\nCALM, PRIVATE, OFFLINE\nNo ads. No accounts. No in-app purchases. No tracking. The Android app includes everything for offline play. A one-tap “Leave game?” check protects an accidental tap.\n\nGOOD TO KNOW\nPlayful practice for ages 3–6 — not a medical service, diagnosis or speech therapy. Every child grows at their own pace; let them lead."
+    },
+    "de": {
+      "googlePlayTitle": "Learn & Play: 100 Kinderspiele",
+      "appleName": "Learn & Play: 100 Kinderspiele",
+      "appleSubtitle": "Ruhige Spiele für 3–6 Jahre",
+      "shortDescription": "100 ruhige Lernspiele für Kinder 3–6. Laute, Buchstaben, Zahlen. Offline.",
+      "promotionalText": "Zehn Kategorien, 100 Spiele: erste Wörter, Buchstaben, Zahlen, Formen, Merken, Logik und Kreativität – ruhig, werbefrei, für Kinder von 3 bis 6.",
+      "keywords": "kleinkinder,vorschule,kinder,lernen,buchstaben,zahlen,formen,farben,gedächtnis,sprache,offline",
+      "fullDescription": "Learn & Play: 100 Kinderspiele verwandelt frühes Lernen in ruhige, verspielte kleine Aktivitäten für Kinder von 3 bis 6 Jahren.\n\nZEHN KATEGORIEN. JE ZEHN SPIELE. HUNDERT ZUM ENTDECKEN.\n• Erste Wörter — Bildwörter für Obst, Gemüse, Leckereien, Frühstück, Spielzeug, Zuhause, Kleidung, Fahrzeuge, Wetter und Haustiere.\n• Tiere & Natur — echte Tierlaute, Tierpaare, Schatten, Sortieren, Naturwörter und erste Laute.\n• Buchstaben & Lesen — Buchstabenjagden, erste Laute, Tierwörter bauen und Essenswörter bauen, dazu Laut-Zug und Bildergeschichten.\n• Zahlen & Zählen — Äpfel, Enten, Sterne, Fische, Ballons und Kekse zählen; mehr und weniger vergleichen; Zahlen 1–9 finden; dazu Zahlen-Rakete.\n• Formen & Farben — Formen- und Farbbilder, Schatten, Paare, Sortieren, Farbwörter und Formenmuster; dazu Formen-Nest.\n• Zuordnen & Merken — Bild-Puzzle, Guck-Guck-Paare sowie Partnerkarten und Schattenpaare zu Bauernhof, Meer, Obst, Spielzeug, Essen, Haushalt und Fahrzeugen.\n• Logik & Muster — Was passt nicht?, Musterfolgen, Land/Meer/Himmel sortieren, Muster-Reihe und Pips Weg.\n• Welt um uns — Instrumente, Sport, Spielplatz, Küche, Werkzeuge, Helfer, Stadt, Fahrzeuge, Spielzeug-oder-Essen sortieren und Snackzeit.\n• Kreativ spielen — Ausmalen, Sticker-Studio und acht neue Sticker-Szenen: Bauernhof, Ozean, Dschungel, Burg, Winter, Stadt, Märchen und Camping.\n• Denken & Spaß — Echo-Freunde, Wolken-Hüpfer, eine neue aufsteigende Ballon-Party, Seifenblasen, Sternenschauer, schwebende Herzen, Obstspritzer, zwei Finde-spiele und Verrückter Mix.\n\nJedes Spiel passt auf einen Bildschirm mit großen Bildern und klaren Symbolknöpfen — kein endloses Scrollen. Tippen oder ziehen; beides funktioniert.\nNeu in dieser Version:\n• 100 Spiele in 10 klaren Kategorien, mit je 8–10+ Runden oder Teilen.\n• Echte Tieraufnahmen nur mit Tierlaut — keine gesprochenen Zahlen und keine Ansagen. Spiele starten still; ein Zielwort wird nur dort gesprochen, wo die Aufgabe es braucht.\n• Ballons steigen von unten auf, platzen mit einem Funkeln und verschwinden vollständig.\n• Mehr Bewegung: hüpfende Maskottchen, sanfte Hintergrundformen, Karten, Erfolgsfunken und Konfetti. Bei eingeschränkter Bewegung reduziert sich das automatisch.\n• Ein neu gezeichneter Zahnrad-Knopf, klarer Ton-an/aus-Zustand und eine kompakte Symbolleiste.\n• Der Android-Vollbildmodus blendet beide Systemleisten aus.\n\nFÜR ERWACHSENE\nDeutsch, Englisch oder Bosnisch wählen. Ton ein/aus. Drei Stimmtempi (0,85×, 1×, 1,15×). Sterne und Einstellungen bleiben auf dem Gerät. Datenschutz-Kontakt: Medin Turkes — certidevelopment@gmail.com.\n\nRUHIG, PRIVAT, OFFLINE\nKeine Werbung. Keine Konten. Keine In-App-Käufe. Kein Tracking. Die Android-App enthält alles für das Offline-Spielen. Ein kurzes „Spiel verlassen?“ schützt vor versehentlichen Tipps.\n\nGUT ZU WISSEN\nSpielerische Übung für Kinder von 3 bis 6 — kein medizinisches Angebot, keine Diagnose und keine Sprachtherapie. Jedes Kind lernt in seinem eigenen Tempo."
+    },
+    "bs": {
+      "googlePlayTitle": "Learn & Play Djeca: 100 igara",
+      "appleName": "Learn & Play Djeca: 100 igara",
+      "appleSubtitle": "Mirne igre za djecu 3–6",
+      "shortDescription": "100 mirnih igara za djecu 3–6. Slova, brojevi, oblici. Bez interneta.",
+      "promotionalText": "Deset kategorija, 100 igara: prve riječi, slova, brojevi, oblici, pamćenje, logika i kreativnost — mirno, bez reklama, za uzrast 3–6.",
+      "keywords": "djeca,predškolsko,učenje,slova,brojevi,oblici,boje,pamćenje,jezik,igre,offline",
+      "fullDescription": "Learn & Play Djeca: 100 igara pretvara rano učenje u mirne, igrive male aktivnosti za uzrast 3–6 godina.\n\nDESET KATEGORIJA. PO DESET IGARA. STO ZA OTKRIVANJE.\n• Prve riječi — slike za riječi o voću, povrću, slatkišima, doručku, igračkama, domu, odjeći, vozilima, vremenu i ljubimcima.\n• Životinje i priroda — pravi glasovi životinja, parovi, sjene, sortiranje, riječi prirode i prvi glasovi.\n• Slova i čitanje — lov na slova, prvi glasovi, sastavljanje životinjskih i kuhinjskih riječi, te Voz glasova i Priča u slikama.\n• Brojevi i brojanje — prebroj jabuke, patke, zvjezdice, ribice, balone i keksiće; uporedi više i manje; pronađi brojeve 1–9; te Raketa brojeva.\n• Oblici i boje — slike oblika i boja, sjene, parovi, sortiranje, riječi boja i nizovi oblika; te Gnijezdo oblika.\n• Spajanje i pamćenje — Puzzle sa slikama, Kukavica parovi, tematski parovi i sjene za farmu, more, voće, igračke, hranu, dom i vozila.\n• Logika i nizovi — šta ne pripada, nizovi, kopno/more/nebo, Nizovi i Pipov put.\n• Svijet oko nas — instrumenti, sport, igralište, kuhinja, alati, zanimanja, grad, vozila, igračke ili hrana i Vrijeme užine.\n• Kreativna igra — Bojenje, Studio naljepnica i osam novih scena: farma, okean, džungla, dvorac, zima, grad, bajka i kampovanje.\n• Mozgalice i zabava — Eho družina, Skok kroz oblake, novi Balon družina koji se diže odozdo, Mjehurići, Zvjezdani pljusak, Leteća srca, Voćni pljusak, dvije igre pronalaženja i Šašavi mix.\n\nSvaka igra stane na jedan ekran, s velikim slikama i jasnim simbolima — bez beskrajnog skrolanja. Dodir ili prevlačenje; radi oboje.\nNovo u ovoj verziji:\n• 100 igara u 10 jasnih kategorija, sa 8–10+ rundi ili dijelova u svakoj aktivnosti.\n• Prave snimke životinja samo sa životinjskim glasom — bez izgovorenih brojeva i naratorskih najava. Igre počinju tiho; ciljna riječ se izgovara samo gdje zadatak to traži.\n• Baloni lete odozdo prema gore, pucaju uz iskrice i potpuno nestanu.\n• Više pokreta: poskakujući maskoti, nježni oblici u pozadini, iskakanje kartica, zvjezdice uspjeha i konfeti. Kod uključenog smanjenja pokreta ovo se automatski smanjuje.\n• Novi čist zupčanik za postavke, jasan prikaz zvuka uključeno/isključeno i manja traka sa simbolima.\n• Android cijeli ekran skriva obje sistemske trake.\n\nZA ODRASLE\nIzaberi bosanski, njemački ili engleski. Uključi ili isključi zvuk. Odaberi brzinu glasa (0,85×, 1× ili 1,15×). Zvjezdice i postavke ostaju na uređaju. Kontakt za privatnost: Medin Turkes — certidevelopment@gmail.com.\n\nMIRNO, PRIVATNO, OFFLINE\nBez reklama. Bez naloga. Bez kupovina u aplikaciji. Bez praćenja. Android aplikacija sadrži sve za igru bez interneta. Kratko „Napustiti igru?“ štiti od slučajnog dodira.\n\nDOBRO JE ZNATI\nIgriva vježba za uzrast 3–6 — nije medicinska usluga, dijagnoza ni govorna terapija. Svako dijete napreduje svojim tempom."
+    }
+  },
+  "releaseNotes": {
+    "en": "New 3.0: a fresh name and design — 10 categories, 100 games, real animal-only recordings, no automatic spoken intros, rising balloons that pop, more animation, clearer sound and settings buttons, full-screen Android, and fixed privacy back navigation.",
+    "de": "Neu in 3.0: neuer Name und neues Design — 10 Kategorien, 100 Spiele, echte Tierlaute ohne Ansagen, keine automatischen Sprach-Intros, aufsteigende Ballons, mehr Animation, klarere Ton- und Einstellungsknöpfe, Android-Vollbild und reparierte Zurück-Navigation im Datenschutz.",
+    "bs": "Novo u 3.0: novo ime i dizajn — 10 kategorija, 100 igara, pravi glasovi životinja bez najava, bez automatskih govornih uvoda, baloni koji lete odozdo i pucaju, više animacija, jasniji zvuk i postavke, Android cijeli ekran i popravljen povratak iz privatnosti."
+  },
+  "whatToAddBeforeSubmitting": [
+    "Public HTTPS URL for privacy.html loaded from your own domain/host; the page already names Medin Turkes and certidevelopment@gmail.com.",
+    "Support URL and optional marketing URL for the store forms (email is already supplied).",
+    "Apple Developer Program account, App Store Connect app record and distribution signing credentials.",
+    "Google Play Console account, app record, production upload key / Play App Signing and an AAB.",
+    "EAS projectId and your production bundle ID — com.learnandplay.kids is a placeholder you must own.",
+    "Legal/trademark clearance for the Learn & Play name (many similar apps exist) and a licence check for the neural voice clips before commercial release."
+  ]
+}

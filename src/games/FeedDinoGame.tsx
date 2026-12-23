@@ -1,169 +1,132 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
+import ObjectIcon from "../components/art/ObjectIcon";
 import CozyPause from "../components/CozyPause";
 import GameShell from "../components/GameShell";
-import PromptBubble from "../components/PromptBubble";
-import ObjectIcon from "../components/art/ObjectIcon";
+import { IconCheck } from "../components/Icons";
 import { MunchMascot } from "../components/art/Mascots";
-import { IconCheck, IconSparkle } from "../components/Icons";
-import { FEED_ROUNDS, MISSIONS, type FoodId } from "../data/content";
+import { DINO_FRIENDS, FEED_ROUNDS, FOODS, MISSIONS, type FoodId } from "../data/content";
 import { useLang } from "../data/LangContext";
 import type { GameProps } from "../App";
+import { dragProps } from "../utils/drag";
 import { shuffle } from "../utils/shuffle";
 
 const mission = MISSIONS.find((m) => m.id === "feedDino")!;
-const MEALS = ["breakfast", "lunch", "dinner"] as const;
 
 const FeedDinoGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
-  const { t, vt, lang, word } = useLang();
+  const { t, lang, word } = useLang();
   const [roundIndex, setRoundIndex] = useState(0);
+  const round = FEED_ROUNDS[roundIndex];
+  const friend = DINO_FRIENDS.find((f) => f.id === round.friend)!;
   const [wrong, setWrong] = useState<FoodId | null>(null);
-  const [chomp, setChomp] = useState(false);
+  const [correct, setCorrect] = useState<FoodId | null>(null);
   const [locked, setLocked] = useState(false);
+  const [chomping, setChomping] = useState(false);
   const [pause, setPause] = useState(false);
-  const [pendingNext, setPendingNext] = useState<number | null>(null);
   const timers = useRef<number[]>([]);
 
-  const round = FEED_ROUNDS[roundIndex];
-  const mealIndex = Math.floor(roundIndex / 4);
-  const wantKey = `feed.want.${round.food}`;
-  const options = useMemo(() => shuffle([round.food, ...round.distractors]), [round]);
+  const options = useMemo(() => {
+    const others = shuffle(FOODS.filter((f) => f !== round.food)).slice(0, 2);
+    return shuffle([round.food, ...others]);
+  }, [round.food]);
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
+  const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
-  const later = (fn: () => void, ms: number) => {
-    timers.current.push(window.setTimeout(fn, ms));
-  };
-
+  // A single target word is the only speech in each round.
   useEffect(() => {
-    if (pause) return;
-    const keys = roundIndex === 0 ? ["feed.welcome", wantKey] : [wantKey];
-    const id = window.setTimeout(() => sounds.sayKeys(keys, lang, 260), 450);
+    const id = window.setTimeout(() => sounds.say(`word.${round.food}`, lang), 560);
     return () => window.clearTimeout(id);
-  }, [roundIndex, lang, pause, wantKey]);
+  }, [round.food, lang]);
 
-  const nextRound = (index: number) => {
+  const startRound = (index: number) => {
     setRoundIndex(index);
     setWrong(null);
-    setChomp(false);
+    setCorrect(null);
     setLocked(false);
-    setPendingNext(null);
+    setChomping(false);
     setPause(false);
   };
 
-  const choose = (food: FoodId) => {
+  const answer = (food: FoodId) => {
     if (locked || pause) return;
-    if (food === round.food) {
-      setLocked(true);
-      setWrong(null);
-      setChomp(true);
-      sounds.play("chomp");
-      later(() => {
-        sounds.play("success");
-        sounds.play("sparkle");
-        sounds.say("feed.yum", lang);
-      }, 240);
-
-      const nextIndex = roundIndex + 1;
-      if (nextIndex >= FEED_ROUNDS.length) {
-        later(() => onComplete(3), 1250);
-        return;
-      }
-      if (nextIndex === 4) onComplete(1, { silent: true });
-      if (nextIndex === 8) onComplete(2, { silent: true });
-      if (nextIndex === 4 || nextIndex === 8) {
-        later(() => {
-          setPendingNext(nextIndex);
-          setPause(true);
-        }, 1250);
-      } else {
-        later(() => nextRound(nextIndex), 1250);
-      }
-    } else {
-      setWrong(food);
+    if (food !== round.food) {
       sounds.play("soft");
-      later(() => sounds.say("tryAgain", lang), 100);
-      later(() => setWrong(null), 700);
+      setWrong(food);
+      setLocked(true);
+      later(() => {
+        setWrong(null);
+        setLocked(false);
+      }, 560);
+      return;
+    }
+    setLocked(true);
+    setCorrect(food);
+    setChomping(true);
+    sounds.play("success");
+    sounds.play("sparkle");
+    later(() => sounds.play("pop"), 380);
+    const nextIndex = roundIndex + 1;
+    if (nextIndex >= FEED_ROUNDS.length) {
+      later(() => onComplete(3), 920);
+      return;
+    }
+    if (nextIndex === 5) onComplete(1, { silent: true });
+    if (nextIndex === 10) onComplete(2, { silent: true });
+    if (nextIndex === 15) onComplete(2, { silent: true });
+    if (nextIndex % 5 === 0) {
+      later(() => setPause(true), 920);
+    } else {
+      later(() => startRound(nextIndex), 920);
     }
   };
 
   return (
-    <GameShell mission={mission} current={roundIndex + 1} total={FEED_ROUNDS.length} onBack={onBack} wide>
-      <div className="activity feed-activity">
-        <PromptBubble
-          text={vt(wantKey)}
-          onRepeat={() => {
-            sounds.play("tap");
-            sounds.say(wantKey, lang);
-          }}
-          mascot="tala"
-        />
+    <GameShell mission={mission} current={roundIndex + 1} total={FEED_ROUNDS.length} onBack={onBack} introKey="game.feed">
+      <div className="feed-stage">
+        <div className="feed-friend-zone" data-drop="feed-friend">
+          <div className="feed-thought" aria-label={word(round.food)}>
+            <ObjectIcon name={round.food as any} />
+            <span aria-hidden="true"><i /><i /><i /></span>
+          </div>
+          <div className="feed-friend-art">
+            <MunchMascot
+              className="feed-munch"
+              chomp={chomping}
+              bodyColor={friend.color}
+              bellyColor={friend.belly}
+              spikeColor={friend.accent}
+            />
+          </div>
+        </div>
 
-        <div className="meal-tabs" aria-label={t.games.feedDino.meal}>
-          {MEALS.map((meal, i) => (
-            <span key={meal} className={`meal-tab${i === mealIndex ? " is-now" : ""}${i < mealIndex ? " is-done" : ""}`}>
-              {i < mealIndex && <IconCheck size={16} />}
-              {t.games.feedDino[meal]}
-            </span>
+        <div className="feed-options">
+          {options.map((food, i) => (
+            <button
+              key={`${roundIndex}-${food}`}
+              type="button"
+              className={[
+                "feed-option",
+                correct === food ? "is-correct" : "",
+                wrong === food ? "is-wrong" : "",
+              ].join(" ")}
+              style={{ "--delay": `${i * 0.06}s` } as React.CSSProperties}
+              {...dragProps(food, {
+                onTap: answer,
+                onDrop: (value, dropId) => {
+                  if (dropId === "feed-friend") answer(value);
+                },
+              })}
+              aria-label={word(food)}
+            >
+              <span className="feed-option-icon"><ObjectIcon name={food as any} /></span>
+              <span className="feed-option-name">{word(food)}</span>
+              {correct === food && <span className="feed-check"><IconCheck size={21} /></span>}
+            </button>
           ))}
         </div>
-
-        <div className="feed-stage">
-          <div className={`munch-card${chomp ? " is-eating" : ""}`}>
-            <span className="munch-name">Munch</span>
-            <div className="munch-thought" aria-hidden="true">
-              <ObjectIcon name={round.food} />
-              <i /><i />
-            </div>
-            <MunchMascot className="munch-art" chomp={chomp} />
-            <div className="munch-plate" aria-hidden="true"><span /></div>
-            {chomp && (
-              <div className="munch-yum">
-                <IconSparkle size={20} /> {vt("feed.yum")}
-              </div>
-            )}
-          </div>
-
-          <div className="feed-choices">
-            <div className="feed-choices-head">
-              <span className="eyebrow">{t.games.feedDino.snack}</span>
-              <h2>{t.games.feedDino.pick}</h2>
-            </div>
-            <div className="feed-options">
-              {options.map((food, i) => (
-                <button
-                  key={food}
-                  type="button"
-                  className={[
-                    "food-option",
-                    wrong === food ? "is-wrong" : "",
-                    chomp && food === round.food ? "is-correct" : "",
-                    options.length === 2 ? "food-option--wide" : "",
-                  ].join(" ")}
-                  style={{ "--delay": `${i * 0.07}s` } as React.CSSProperties}
-                  onClick={() => choose(food)}
-                  disabled={locked}
-                  aria-label={word(food)}
-                >
-                  <span className="food-plate">
-                    <ObjectIcon name={food} />
-                    <i className="food-plate-shadow" aria-hidden="true" />
-                  </span>
-                  <span className="food-name">{word(food)}</span>
-                  {chomp && food === round.food && <b className="food-check"><IconCheck size={20} /></b>}
-                </button>
-              ))}
-            </div>
-            <div className="meal-progress" aria-hidden="true">
-              {Array.from({ length: 4 }, (_, i) => (
-                <i key={i} className={i < roundIndex % 4 || (chomp && i === roundIndex % 4) ? "is-done" : ""} />
-              ))}
-            </div>
-          </div>
-        </div>
       </div>
-
-      {pause && pendingNext !== null && <CozyPause onDone={() => nextRound(pendingNext)} />}
+      {pause && <CozyPause onDone={() => startRound(roundIndex + 1)} />}
     </GameShell>
   );
 };
