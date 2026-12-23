@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="snailBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1BC"/><stop offset="1" stop-color="#FAD3A4"/></linearGradient>
+    <linearGradient id="snailShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9D064"/><stop offset="1" stop-color="#EE9A58"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#snailBg)"/>
+  <circle cx="492" cy="110" r="62" fill="#F8CA64" stroke="#584B43" stroke-width="12"/>
+  <g stroke="#F8CA64" stroke-width="11" stroke-linecap="round"><path d="M492 26V12M567 76l13-10M565 153l13 8M416 73l-12-10"/></g>
+  <g fill="#FFFDF4" opacity=".8"><ellipse cx="126" cy="118" rx="67" ry="28"/><circle cx="91" cy="101" r="29"/><circle cx="148" cy="93" r="36"/></g>
+  <path d="M0 421 Q144 357 299 413 T600 407 V600 H0Z" fill="#B4D890"/>
+  <path d="M0 476 Q165 421 317 469 T600 469" fill="none" stroke="#D5E9AD" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#5E985F" stroke-width="13" stroke-linecap="round">
+    <path d="M64 460 Q70 366 61 297"/><path d="M542 468 Q526 357 541 274"/><path d="M229 508 Q237 430 230 389"/>
+  </g>
+  <g fill="#86BE7F" stroke="#584B43" stroke-width="10" stroke-linejoin="round">
+    <path d="M62 386 Q-2 339 -25 379 Q15 416 62 401Z"/><path d="M62 339 Q112 287 133 323 Q99 356 62 352Z"/>
+    <path d="M540 360 Q595 310 600 350 Q569 378 540 372Z"/><path d="M538 309 Q487 264 469 299 Q498 329 538 323Z"/>
+    <path d="M231 448 Q186 406 166 439 Q197 467 231 459Z"/>
+  </g>
+  <g transform="translate(275 358)">
+    <path d="M-150 120 Q-203 107 -191 149 Q-150 183 -67 157 Q42 195 162 151 Q238 142 229 88 Q188 76 130 111 Q15 85 -69 123 Q-116 135 -150 120Z" fill="#B595D7" stroke="#51475A" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M201 106 Q241 67 259 97 Q270 135 220 139 Q190 141 201 106Z" fill="#B595D7" stroke="#51475A" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M226 77 Q221 42 203 22 M239 73 Q260 41 286 35" fill="none" stroke="#51475A" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="199" cy="19" r="14" fill="#FFFDF6" stroke="#51475A" stroke-width="9"/>
+    <circle cx="289" cy="33" r="14" fill="#FFFDF6" stroke="#51475A" stroke-width="9"/>
+    <circle cx="201" cy="20" r="6" fill="#3E3848"/><circle cx="288" cy="34" r="6" fill="#3E3848"/>
+    <path d="M237 96 Q247 111 263 98" fill="none" stroke="#51475A" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="231" cy="98" r="9" fill="#F199AA" opacity=".6"/>
+    <circle cx="-21" cy="-16" r="142" fill="url(#snailShell)" stroke="#51475A" stroke-width="15"/>
+    <path d="M-21 -16 C112 -26 127 74 49 110 C-21 137 -115 103 -115 26 C-115 -45 -35 -86 35 -55 C84 -33 88 32 41 51 C5 65 -36 39 -29 -1 C-23 -31 12 -42 35 -19" fill="none" stroke="#51475A" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-21 -16 C112 -26 127 74 49 110" fill="none" stroke="#FFE49B" stroke-width="8" stroke-linecap="round" opacity=".8" transform="translate(-9 -12)"/>
+    <circle cx="-84" cy="-74" r="13" fill="#EE8E7F"/><circle cx="68" cy="-91" r="10" fill="#EE8E7F"/><circle cx="93" cy="65" r="12" fill="#EE8E7F"/>
+  </g>
+  <g stroke="#5E985F" stroke-width="9" stroke-linecap="round"><path d="M60 303 Q60 288 60 281"/><path d="M541 280 Q541 264 540 254"/><path d="M230 393 Q230 375 231 364"/></g>
+  <g transform="translate(60 265)"><circle cx="0" cy="-18" r="20" fill="#F29BAA" stroke="#584B43" stroke-width="8"/><circle cx="-26" cy="4" r="19" fill="#F29BAA" stroke="#584B43" stroke-width="8"/><circle cx="26" cy="4" r="19" fill="#F29BAA" stroke="#584B43" stroke-width="8"/><circle cx="0" cy="0" r="17" fill="#F7CE63" stroke="#584B43" stroke-width="7"/></g>
+  <g transform="translate(540 242)"><circle cx="0" cy="-18" r="20" fill="#F5CE68" stroke="#584B43" stroke-width="8"/><circle cx="-26" cy="4" r="19" fill="#F5CE68" stroke="#584B43" stroke-width="8"/><circle cx="26" cy="4" r="19" fill="#F5CE68" stroke="#584B43" stroke-width="8"/><circle cx="0" cy="0" r="17" fill="#F29BAA" stroke="#584B43" stroke-width="7"/></g>
+  <g fill="#FFF8E7"><circle cx="467" cy="558" r="6"/><circle cx="489" cy="542" r="4"/><circle cx="129" cy="562" r="5"/></g>
+  <g transform="translate(492 249) rotate(16)"><ellipse cx="-16" cy="-6" rx="19" ry="17" fill="#F29AA5" stroke="#584B43" stroke-width="6"/><ellipse cx="16" cy="-6" rx="19" ry="17" fill="#F29AA5" stroke="#584B43" stroke-width="6"/><ellipse cx="0" cy="4" rx="6" ry="17" fill="#6B5B53"/></g>
+</svg>

@@ -1,0 +1,318 @@
+{
+  "lines": {
+    "hello": {
+      "en": "Hi friend! I'm Tala. Let's play and say together!",
+      "de": "Hallo, Freund! Ich bin Tala. Lass uns zusammen spielen und sprechen!",
+      "bs": "Zdravo, prijatelju! Ja sam Tala. Igrajmo se i vježbajmo govor zajedno!"
+    },
+    "home.prompt": {
+      "en": "What shall we play today?",
+      "de": "Was möchtest du heute spielen?",
+      "bs": "Šta ćemo danas igrati?"
+    },
+    "praise.wonderful": { "en": "Wonderful!", "de": "Wunderbar!", "bs": "Divno!" },
+    "praise.great": { "en": "Great job!", "de": "Toll gemacht!", "bs": "Odlično!" },
+    "praise.super": { "en": "Super!", "de": "Super!", "bs": "Super!" },
+    "praise.nice": { "en": "So nice!", "de": "Wie schön!", "bs": "Kako lijepo!" },
+    "tryAgain": { "en": "Almost! Let's try again.", "de": "Fast! Probieren wir es noch mal.", "bs": "Skoro! Pokušajmo ponovo." },
+    "celebrate": {
+      "en": "Hooray! All done! Here are your shiny stars.",
+      "de": "Hurra! Geschafft! Hier sind deine funkelnden Sterne.",
+      "bs": "Ura! Gotovo! Evo tvojih sjajnih zvjezdica."
+    },
+    "pause.body": {
+      "en": "Breathe in slowly... and let it out. Now stretch up high like a star!",
+      "de": "Atme langsam ein... und wieder aus. Streck dich jetzt hoch wie ein Stern!",
+      "bs": "Udahni polako... i izdahni. Sada se istegni visoko kao zvjezdica!"
+    },
+    "ready": { "en": "I'm ready!", "de": "Weiter geht's!", "bs": "Možemo dalje!" },
+    "memory.welcome": {
+      "en": "Find the two friends who look the same. Tap two cards!",
+      "de": "Finde die zwei Freunde, die gleich aussehen. Tippe auf zwei Karten!",
+      "bs": "Pronađi dva ista prijatelja. Tapni dvije kartice!"
+    },
+    "memory.match": { "en": "A match!", "de": "Ein Paar!", "bs": "Par!" },
+    "memory.round": { "en": "New cards, new friends! Look carefully.", "de": "Neue Karten, neue Freunde! Schau genau hin.", "bs": "Nove kartice, novi prijatelji! Pogledaj pažljivo." },
+    "memory.finish": { "en": "You found every pair!", "de": "Du hast jedes Paar gefunden!", "bs": "Pronašao si svaki par!" },
+    "puzzle.welcome": {
+      "en": "Look at the picture. Tap a piece, then tap where it belongs.",
+      "de": "Schau dir das Bild an. Tippe auf ein Teil und dann auf seinen Platz.",
+      "bs": "Pogledaj sliku. Tapni dio, a zatim mjesto gdje pripada."
+    },
+    "puzzle.correct": { "en": "Perfect fit!", "de": "Passt genau!", "bs": "Savršeno se uklapa!" },
+    "puzzle.almost": { "en": "Almost! Look at the picture and try another spot.", "de": "Fast! Schau auf das Bild und probiere einen anderen Platz.", "bs": "Skoro! Pogledaj sliku i probaj drugo mjesto." },
+    "puzzle.next": { "en": "Lovely! Here comes another picture.", "de": "Wunderschön! Hier kommt ein neues Bild.", "bs": "Krasno! Evo nove slike." },
+    "puzzle.finish": { "en": "You finished all three pictures!", "de": "Du hast alle drei Bilder fertig!", "bs": "Završio si sve tri slike!" },
+    "feed.welcome": {
+      "en": "Munch is hungry! Find the snack he asks for.",
+      "de": "Munch hat Hunger! Finde den Snack, nach dem er fragt.",
+      "bs": "Munch je gladan! Pronađi užinu koju traži."
+    },
+    "feed.want.apple": { "en": "Munch would like an apple.", "de": "Munch möchte einen Apfel.", "bs": "Munch želi jabuku." },
+    "feed.want.banana": { "en": "Munch would like a banana.", "de": "Munch möchte eine Banane.", "bs": "Munch želi bananu." },
+    "feed.want.carrot": { "en": "Munch would like a carrot.", "de": "Munch möchte eine Karotte.", "bs": "Munch želi šargarepu." },
+    "feed.want.berry": { "en": "Munch would like a berry.", "de": "Munch möchte eine Beere.", "bs": "Munch želi bobicu." },
+    "feed.want.pear": { "en": "Munch would like a pear.", "de": "Munch möchte eine Birne.", "bs": "Munch želi krušku." },
+    "feed.want.cookie": { "en": "Munch would like a cookie.", "de": "Munch möchte einen Keks.", "bs": "Munch želi keks." },
+    "feed.yum": { "en": "Yum! Thank you!", "de": "Lecker! Danke!", "bs": "Njami! Hvala!" },
+    "feed.next": { "en": "Munch is still a little hungry.", "de": "Munch hat noch ein bisschen Hunger.", "bs": "Munch je još malo gladan." },
+    "feed.full": { "en": "Munch is happy and full!", "de": "Munch ist glücklich und satt!", "bs": "Munch je sretan i sit!" },
+    "balloon.welcome": {
+      "en": "Let's pop the balloons! Count them out loud with me.",
+      "de": "Lass uns die Ballons platzen! Zähl laut mit.",
+      "bs": "Hajde da pucamo balone! Broj naglas zajedno sa mnom."
+    },
+    "balloon.all": { "en": "All popped! How many balloons were there?", "de": "Alle geplatzt! Wie viele Ballons waren es?", "bs": "Svi su pukli! Koliko je bilo balona?" },
+    "balloon.round": { "en": "More balloons! Let's count and pop.", "de": "Mehr Ballons! Zählen und platzen lassen.", "bs": "Još balona! Brojimo i pucamo." },
+    "balloon.almost": { "en": "Let's count them again, slowly.", "de": "Zählen wir sie noch einmal, ganz langsam.", "bs": "Prebrojmo ih ponovo, polako." },
+    "balloon.finish": { "en": "You counted every balloon!", "de": "Du hast jeden Ballon gezählt!", "bs": "Izbrojao si svaki balon!" },
+    "coloring.welcome": {
+      "en": "Choose a color, then tap a part of the picture to paint it.",
+      "de": "Wähle eine Farbe und tippe dann auf einen Teil des Bildes.",
+      "bs": "Izaberi boju, pa tapni dio slike da ga obojiš."
+    },
+    "coloring.next": { "en": "Here is a new picture to color.", "de": "Hier ist ein neues Bild zum Ausmalen.", "bs": "Evo nove slike za bojenje." },
+    "coloring.done": { "en": "What a lovely picture!", "de": "Was für ein schönes Bild!", "bs": "Kako lijepa slika!" },
+    "coloring.finish": { "en": "Your little gallery is full of color!", "de": "Deine kleine Galerie ist voller Farbe!", "bs": "Tvoja mala galerija je puna boja!" },
+    "robo.welcome": {
+      "en": "Help Pip reach the star. Tap arrows to build a path, then press Go.",
+      "de": "Hilf Pip, den Stern zu erreichen. Tippe Pfeile für einen Weg und drücke dann Los.",
+      "bs": "Pomozi Pipu da stigne do zvjezdice. Tapni strelice za put, pa pritisni Kreni."
+    },
+    "robo.ready": { "en": "Press Go and watch Pip!", "de": "Drücke Los und schau Pip zu!", "bs": "Pritisni Kreni i gledaj Pipa!" },
+    "robo.success": { "en": "Pip made it! What a clever path.", "de": "Pip ist angekommen! Was für ein kluger Weg.", "bs": "Pip je stigao! Kako pametan put." },
+    "robo.bump": { "en": "Oops! Pip needs a different path. Let's try again.", "de": "Hoppla! Pip braucht einen anderen Weg. Probieren wir noch mal.", "bs": "Ups! Pip treba drugi put. Pokušajmo ponovo." },
+    "robo.hint": { "en": "Here is a little hint. Watch the path!", "de": "Hier ist ein kleiner Tipp. Schau dir den Weg an!", "bs": "Evo malog savjeta. Pogledaj put!" },
+    "robo.next": { "en": "A new path for Pip!", "de": "Ein neuer Weg für Pip!", "bs": "Novi put za Pipa!" },
+    "robo.finish": { "en": "Pip is home safe. You are a path planner!", "de": "Pip ist sicher zu Hause. Du bist ein Wegeplaner!", "bs": "Pip je sigurno stigao. Ti si planer puteva!" },
+    "animals.welcome": { "en": "Listen, look and say hello to the animals.", "de": "Hör zu, schau hin und sag Hallo zu den Tieren.", "bs": "Slušaj, gledaj i pozdravi životinje." },
+    "animals.learn": { "en": "Tap an animal to hear its sound.", "de": "Tippe auf ein Tier, um seinen Laut zu hören.", "bs": "Tapni životinju da čuješ njen glas." },
+    "animals.quiz": { "en": "Who makes this sound?", "de": "Wer macht diesen Laut?", "bs": "Ko se ovako glasa?" },
+    "animals.say": { "en": "Can you say it too?", "de": "Kannst du es auch sagen?", "bs": "Možeš li i ti to reći?" },
+    "animals.correct": { "en": "Yes! Well listened!", "de": "Ja! Gut zugehört!", "bs": "Da! Dobro si slušao!" },
+    "animals.almost": { "en": "Listen again. Who makes that sound?", "de": "Hör noch einmal. Wer macht diesen Laut?", "bs": "Poslušaj ponovo. Ko se ovako glasa?" },
+    "animals.finish": { "en": "You know all the animal voices!", "de": "Du kennst alle Tierstimmen!", "bs": "Znaš sve glasove životinja!" },
+    "shapes.welcome": {
+      "en": "Find the hole that matches each shape. Tap a shape, then tap its home.",
+      "de": "Finde das Loch, das zu jeder Form passt. Tippe auf eine Form und dann auf ihr Zuhause.",
+      "bs": "Pronađi rupu koja odgovara obliku. Tapni oblik, pa njegov dom."
+    },
+    "shapes.correct": { "en": "It fits!", "de": "Es passt!", "bs": "Uklapa se!" },
+    "shapes.almost": { "en": "Almost! Try another hole.", "de": "Fast! Probier ein anderes Loch.", "bs": "Skoro! Probaj drugu rupu." },
+    "shapes.next": { "en": "New shapes are here!", "de": "Neue Formen sind da!", "bs": "Evo novih oblika!" },
+    "shapes.finish": { "en": "Every shape found its cozy home!", "de": "Jede Form hat ihr gemütliches Zuhause gefunden!", "bs": "Svaki oblik je našao svoj dom!" },
+    "letters.welcome": { "en": "Listen to the word, then choose its first letter.", "de": "Hör das Wort und wähle dann seinen ersten Buchstaben.", "bs": "Slušaj riječ, pa izaberi njeno prvo slovo." },
+    "letters.prompt": { "en": "Which letter does it start with?", "de": "Mit welchem Buchstaben beginnt es?", "bs": "Kojim slovom počinje?" },
+    "letters.correct": { "en": "Yes! The train grew!", "de": "Ja! Der Zug wird länger!", "bs": "Da! Voz je duži!" },
+    "letters.almost": { "en": "Listen again to the first sound.", "de": "Hör noch einmal auf den ersten Laut.", "bs": "Poslušaj ponovo prvi glas." },
+    "letters.next": { "en": "A new word is coming!", "de": "Ein neues Wort kommt!", "bs": "Stiže nova riječ!" },
+    "letters.finish": { "en": "All aboard! You finished the sound train!", "de": "Alle einsteigen! Der Laut-Zug ist fertig!", "bs": "Svi na voz! Završio si voz glasova!" },
+    "math.welcome": {
+      "en": "Look at the little problem. Choose the right answer and fill the rocket's fuel.",
+      "de": "Schau dir die kleine Aufgabe an. Wähle die richtige Antwort und tanke die Rakete auf.",
+      "bs": "Pogledaj mali zadatak. Izaberi tačan odgovor i napuni raketu."
+    },
+    "math.plus": { "en": "plus", "de": "plus", "bs": "plus" },
+    "math.minus": { "en": "minus", "de": "minus", "bs": "minus" },
+    "math.howMany": { "en": "How many?", "de": "Wie viele sind es?", "bs": "Koliko je to?" },
+    "math.correct": { "en": "Correct! Fuel is filling up!", "de": "Richtig! Der Tank füllt sich!", "bs": "Tačno! Raketa se puni!" },
+    "math.almost": { "en": "Let's count together and try again.", "de": "Zählen wir zusammen und probieren noch mal.", "bs": "Prebrojmo zajedno i pokušajmo ponovo." },
+    "math.readyToLaunch": { "en": "Full tank! Ready for blast off?", "de": "Vollgetankt! Bereit zum Abheben?", "bs": "Pun rezervoar! Spremni za poletanje?" },
+    "math.blastoff": { "en": "Blast off!", "de": "Abheben!", "bs": "Polijećemo!" },
+    "math.nextPlanet": { "en": "Welcome to the next planet!", "de": "Willkommen auf dem nächsten Planeten!", "bs": "Dobro došao na sljedeću planetu!" },
+    "math.finish": { "en": "You are a number astronaut!", "de": "Du bist ein Zahlen-Astronaut!", "bs": "Ti si astronaut brojeva!" },
+    "syllable.welcome": {
+      "en": "Listen to the word. Clap each beat, then choose how many beats you heard.",
+      "de": "Hör das Wort. Klatsche jeden Takt und wähle dann, wie viele Takte du gehört hast.",
+      "bs": "Slušaj riječ. Pljesni za svaki slog, pa izaberi koliko slogova čuješ."
+    },
+    "syllable.howMany": { "en": "How many beats?", "de": "Wie viele Takte?", "bs": "Koliko slogova?" },
+    "syllable.clap": { "en": "Clap!", "de": "Klatschen!", "bs": "Pljesni!" },
+    "syllable.correct": { "en": "Yes! You heard every beat!", "de": "Ja! Du hast jeden Takt gehört!", "bs": "Da! Čuo si svaki slog!" },
+    "syllable.almost": { "en": "Let's clap it together, slowly.", "de": "Klatschen wir es zusammen, ganz langsam.", "bs": "Pljesnimo zajedno, polako." },
+    "syllable.next": { "en": "Here comes the next word!", "de": "Hier kommt das nächste Wort!", "bs": "Evo sljedeće riječi!" },
+    "syllable.finish": { "en": "Your syllable garden is in full bloom!", "de": "Dein Silben-Garten blüht wunderschön!", "bs": "Tvoja bašta slogova je u punom cvijetu!" },
+    "hop.welcome": {
+      "en": "Guide Tiko with the left and right buttons. Collect stars and enjoy the sky!",
+      "de": "Führe Tiko mit den Links- und Rechts-Tasten. Sammle Sterne und genieße den Himmel!",
+      "bs": "Pomjeraj Tika lijevo i desno. Skupljaj zvjezdice i uživaj u nebu!"
+    },
+    "hop.ready": { "en": "Ready, set, glide!", "de": "Fertig, los, gleiten!", "bs": "Spremni, pažnja, klizimo!" },
+    "hop.bump": { "en": "Splash! A sleepy cloud. No worries, keep gliding!", "de": "Platsch! Eine schläfrige Wolke. Kein Problem, weiter gleiten!", "bs": "Plic! Pospana oblačna grudva. Nema brige, klizi dalje!" },
+    "hop.next": { "en": "A new sky! Keep gliding.", "de": "Ein neuer Himmel! Weiter gleiten.", "bs": "Novo nebo! Nastavi kliziti." },
+    "hop.finish": { "en": "You reached the rainbow gate! What a wonderful ride.", "de": "Du hast das Regenbogentor erreicht! Was für eine schöne Fahrt.", "bs": "Stigao si do duginih vrata! Kako lijepa vožnja." }
+  },
+  "vocab": {
+    "apple": { "en": "apple", "de": "Apfel", "bs": "jabuka" },
+    "ball": { "en": "ball", "de": "Ball", "bs": "lopta" },
+    "balloon": { "en": "balloon", "de": "Ballon", "bs": "balon" },
+    "banana": { "en": "banana", "de": "Banane", "bs": "banana" },
+    "bear": { "en": "bear", "de": "Bär", "bs": "medvjed" },
+    "berry": { "en": "berry", "de": "Beere", "bs": "bobica" },
+    "bird": { "en": "bird", "de": "Vogel", "bs": "ptica" },
+    "blue": { "en": "blue", "de": "Blau", "bs": "plavo" },
+    "boat": { "en": "boat", "de": "Boot", "bs": "brod" },
+    "book": { "en": "book", "de": "Buch", "bs": "knjiga" },
+    "butterfly": { "en": "butterfly", "de": "Schmetterling", "bs": "leptir" },
+    "cake": { "en": "cake", "de": "Kuchen", "bs": "kolač" },
+    "car": { "en": "car", "de": "Auto", "bs": "auto" },
+    "carrot": { "en": "carrot", "de": "Karotte", "bs": "šargarepa" },
+    "cat": { "en": "cat", "de": "Katze", "bs": "mačka" },
+    "circle": { "en": "circle", "de": "Kreis", "bs": "krug" },
+    "cloud": { "en": "cloud", "de": "Wolke", "bs": "oblak" },
+    "cookie": { "en": "cookie", "de": "Keks", "bs": "keks" },
+    "cow": { "en": "cow", "de": "Kuh", "bs": "krava" },
+    "diamond": { "en": "diamond", "de": "Raute", "bs": "romb" },
+    "dog": { "en": "dog", "de": "Hund", "bs": "pas" },
+    "duck": { "en": "duck", "de": "Ente", "bs": "patka" },
+    "elephant": { "en": "elephant", "de": "Elefant", "bs": "slon" },
+    "fish": { "en": "fish", "de": "Fisch", "bs": "riba" },
+    "flower": { "en": "flower", "de": "Blume", "bs": "cvijet" },
+    "frog": { "en": "frog", "de": "Frosch", "bs": "žaba" },
+    "green": { "en": "green", "de": "Grün", "bs": "zeleno" },
+    "hat": { "en": "hat", "de": "Hut", "bs": "šešir" },
+    "heart": { "en": "heart", "de": "Herz", "bs": "srce" },
+    "horse": { "en": "horse", "de": "Pferd", "bs": "konj" },
+    "house": { "en": "house", "de": "Haus", "bs": "kuća" },
+    "leaf": { "en": "leaf", "de": "Blatt", "bs": "list" },
+    "moon": { "en": "moon", "de": "Mond", "bs": "mjesec" },
+    "nest": { "en": "nest", "de": "Nest", "bs": "gnijezdo" },
+    "orange": { "en": "orange", "de": "Orange", "bs": "narandžasto" },
+    "owl": { "en": "owl", "de": "Eule", "bs": "sova" },
+    "pear": { "en": "pear", "de": "Birne", "bs": "kruška" },
+    "pig": { "en": "pig", "de": "Schwein", "bs": "svinja" },
+    "pink": { "en": "pink", "de": "Rosa", "bs": "roza" },
+    "purple": { "en": "purple", "de": "Lila", "bs": "ljubičasto" },
+    "rabbit": { "en": "rabbit", "de": "Hase", "bs": "zec" },
+    "rainbow": { "en": "rainbow", "de": "Regenbogen", "bs": "duga" },
+    "red": { "en": "red", "de": "Rot", "bs": "crveno" },
+    "rocket": { "en": "rocket", "de": "Rakete", "bs": "raketa" },
+    "sheep": { "en": "sheep", "de": "Schaf", "bs": "ovca" },
+    "square": { "en": "square", "de": "Quadrat", "bs": "kvadrat" },
+    "star": { "en": "star", "de": "Stern", "bs": "zvijezda" },
+    "sun": { "en": "sun", "de": "Sonne", "bs": "sunce" },
+    "teal": { "en": "teal", "de": "Türkis", "bs": "tirkizno" },
+    "tree": { "en": "tree", "de": "Baum", "bs": "drvo" },
+    "triangle": { "en": "triangle", "de": "Dreieck", "bs": "trougao" },
+    "umbrella": { "en": "umbrella", "de": "Regenschirm", "bs": "kišobran" },
+    "whale": { "en": "whale", "de": "Wal", "bs": "kit" },
+    "yellow": { "en": "yellow", "de": "Gelb", "bs": "žuto" }
+  },
+  "numbers": {
+    "en": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    "de": ["eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"],
+    "bs": ["jedan", "dva", "tri", "četiri", "pet", "šest", "sedam", "osam", "devet", "deset"]
+  },
+  "animalCalls": {
+    "en": {
+      "cow": "Moo! Moo!",
+      "dog": "Woof! Woof!",
+      "cat": "Meow! Meow!",
+      "sheep": "Baa! Baa!",
+      "duck": "Quack! Quack!",
+      "pig": "Oink! Oink!",
+      "owl": "Hoo! Hoo!",
+      "horse": "Neigh! Neigh!"
+    },
+    "de": {
+      "cow": "Muh! Muh!",
+      "dog": "Wau! Wau!",
+      "cat": "Miau! Miau!",
+      "sheep": "Mäh! Mäh!",
+      "duck": "Quak! Quak!",
+      "pig": "Oink! Oink!",
+      "owl": "Hu! Hu!",
+      "horse": "Wieher! Wieher!"
+    },
+    "bs": {
+      "cow": "Muu! Muu!",
+      "dog": "Av! Av!",
+      "cat": "Mijau! Mijau!",
+      "sheep": "Bee! Bee!",
+      "duck": "Kva! Kva!",
+      "pig": "Njuh! Njuh!",
+      "owl": "Hu! Hu!",
+      "horse": "Njih! Njih!"
+    }
+  },
+  "animalSentences": {
+    "cow": {
+      "en": "The cow says moo! Can you say moo?",
+      "de": "Die Kuh macht muh! Kannst du auch muh sagen?",
+      "bs": "Krava kaže muu! Možeš li i ti reći muu?"
+    },
+    "dog": {
+      "en": "The dog says woof! Can you say woof?",
+      "de": "Der Hund macht wau! Kannst du auch wau sagen?",
+      "bs": "Pas kaže av! Možeš li i ti reći av?"
+    },
+    "cat": {
+      "en": "The cat says meow! Can you say meow?",
+      "de": "Die Katze macht miau! Kannst du auch miau sagen?",
+      "bs": "Mačka kaže mijau! Možeš li i ti reći mijau?"
+    },
+    "sheep": {
+      "en": "The sheep says baa! Can you say baa?",
+      "de": "Das Schaf macht mäh! Kannst du auch mäh sagen?",
+      "bs": "Ovca kaže bee! Možeš li i ti reći bee?"
+    },
+    "duck": {
+      "en": "The duck says quack! Can you say quack?",
+      "de": "Die Ente macht quak! Kannst du auch quak sagen?",
+      "bs": "Patka kaže kva! Možeš li i ti reći kva?"
+    },
+    "pig": {
+      "en": "The pig says oink! Can you say oink?",
+      "de": "Das Schwein macht oink! Kannst du auch oink sagen?",
+      "bs": "Svinja kaže njuh! Možeš li i ti reći njuh?"
+    },
+    "owl": {
+      "en": "The owl says hoo! Can you say hoo?",
+      "de": "Die Eule macht hu! Kannst du auch hu sagen?",
+      "bs": "Sova kaže hu! Možeš li i ti reći hu?"
+    },
+    "horse": {
+      "en": "The horse says neigh! Can you say neigh?",
+      "de": "Das Pferd macht wieher! Kannst du auch wieher sagen?",
+      "bs": "Konj kaže njih! Možeš li i ti reći njih?"
+    }
+  },
+  "syllables": {
+    "en": [
+      { "id": "sun", "vocab": "sun", "parts": ["sun"] },
+      { "id": "fish", "vocab": "fish", "parts": ["fish"] },
+      { "id": "cat", "vocab": "cat", "parts": ["cat"] },
+      { "id": "apple", "vocab": "apple", "parts": ["ap", "ple"] },
+      { "id": "rabbit", "vocab": "rabbit", "parts": ["rab", "bit"] },
+      { "id": "flower", "vocab": "flower", "parts": ["flow", "er"] },
+      { "id": "rainbow", "vocab": "rainbow", "parts": ["rain", "bow"] },
+      { "id": "butterfly", "vocab": "butterfly", "parts": ["but", "ter", "fly"] },
+      { "id": "elephant", "vocab": "elephant", "parts": ["el", "e", "phant"] },
+      { "id": "banana", "vocab": "banana", "parts": ["ba", "na", "na"] }
+    ],
+    "de": [
+      { "id": "tree", "vocab": "tree", "parts": ["Baum"] },
+      { "id": "fish", "vocab": "fish", "parts": ["Fisch"] },
+      { "id": "sun", "vocab": "sun", "parts": ["Son", "ne"] },
+      { "id": "apple", "vocab": "apple", "parts": ["Ap", "fel"] },
+      { "id": "rabbit", "vocab": "rabbit", "parts": ["Ha", "se"] },
+      { "id": "flower", "vocab": "flower", "parts": ["Blu", "me"] },
+      { "id": "butterfly", "vocab": "butterfly", "parts": ["Schmet", "ter", "ling"] },
+      { "id": "elephant", "vocab": "elephant", "parts": ["E", "le", "fant"] },
+      { "id": "banana", "vocab": "banana", "parts": ["Ba", "na", "ne"] },
+      { "id": "rainbow", "vocab": "rainbow", "parts": ["Re", "gen", "bo", "gen"] }
+    ],
+    "bs": [
+      { "id": "rabbit", "vocab": "rabbit", "parts": ["zec"] },
+      { "id": "elephant", "vocab": "elephant", "parts": ["slon"] },
+      { "id": "cat", "vocab": "cat", "parts": ["mač", "ka"] },
+      { "id": "fish", "vocab": "fish", "parts": ["ri", "ba"] },
+      { "id": "sun", "vocab": "sun", "parts": ["sun", "ce"] },
+      { "id": "apple", "vocab": "apple", "parts": ["ja", "bu", "ka"] },
+      { "id": "banana", "vocab": "banana", "parts": ["ba", "na", "na"] },
+      { "id": "butterfly", "vocab": "butterfly", "parts": ["lep", "tir"] },
+      { "id": "umbrella", "vocab": "umbrella", "parts": ["ki", "šo", "bran"] },
+      { "id": "car", "vocab": "car", "parts": ["a", "u", "to"] }
+    ]
+  }
+}

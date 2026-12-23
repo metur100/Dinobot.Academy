@@ -1,198 +1,161 @@
-import React, { useMemo, useState, useEffect, useRef } from "react";
-import GameShell from "../components/GameShell";
-import { Burst, Confetti } from "../components/Effects";
-import { MEMORY_POOL } from "../assets/images";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
+import BuddyFace from "../components/art/BuddyFace";
+import CozyPause from "../components/CozyPause";
+import GameShell from "../components/GameShell";
+import PromptBubble from "../components/PromptBubble";
+import { IconStar } from "../components/Icons";
+import { MEMORY_BUDDIES, MEMORY_ROUNDS, MISSIONS, type BuddyId } from "../data/content";
 import { useLang } from "../data/LangContext";
-import { useViewport } from "../utils/viewport";
-import { shuffle } from "../utils/shuffle";
 import type { GameProps } from "../App";
+import { useNarrate } from "../hooks/useNarrate";
+import { shuffle } from "../utils/shuffle";
 
-// Gentle difficulty curve for 2-5 year olds (max 16 cards)
-const ROUNDS = [
-  { pairs: 2, poolShift: 0 },
-  { pairs: 3, poolShift: 4 },
-  { pairs: 6, poolShift: 8 },
-  { pairs: 8, poolShift: 0 },
-] as const;
-const TOTAL_PAIRS = ROUNDS.reduce((a, r) => a + r.pairs, 0);
-const GAP = 12;
+const mission = MISSIONS.find((m) => m.id === "memory")!;
 
-/** pick the column count that gives the biggest cards for this screen */
-const bestGrid = (n: number, w: number, h: number) => {
-  let best = { cols: 2, size: 0 };
-  for (let cols = 2; cols <= Math.min(8, n); cols++) {
-    const rows = Math.ceil(n / cols);
-    const size = Math.min((w - GAP * (cols - 1)) / cols, (h - GAP * (rows - 1)) / rows);
-    if (size > best.size) best = { cols, size };
-  }
-  return { cols: best.cols, size: Math.floor(Math.min(best.size, 200)) };
+interface Card {
+  uid: string;
+  buddy: BuddyId;
+}
+
+const makeCards = (roundIndex: number): Card[] => {
+  const pairs = MEMORY_ROUNDS[roundIndex].pairs;
+  const start = (roundIndex * 3) % MEMORY_BUDDIES.length;
+  const pool = Array.from({ length: MEMORY_BUDDIES.length }, (_, i) => MEMORY_BUDDIES[(start + i) % MEMORY_BUDDIES.length]);
+  const picked = shuffle(pool).slice(0, pairs);
+  const cards = [...picked, ...picked].map((buddy, i) => ({ uid: `${roundIndex}-${i}-${buddy}`, buddy }));
+  return shuffle(cards);
 };
 
 const MemoryGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
-  const { lang } = useLang();
-  const vp = useViewport();
+  const { t, vt, lang } = useLang();
   const [roundIndex, setRoundIndex] = useState(0);
-  const [finished, setFinished] = useState(false);
   const [seed, setSeed] = useState(0);
-
+  const [cards, setCards] = useState<Card[]>(() => makeCards(0));
   const [flipped, setFlipped] = useState<number[]>([]);
   const [matched, setMatched] = useState<number[]>([]);
-  const [moves, setMoves] = useState(0);
-  const [totalMoves, setTotalMoves] = useState(0);
-  const [sparks, setSparks] = useState<{ id: number; x: number; y: number }[]>([]);
-  const [confetti, setConfetti] = useState(0);
-  const gridRef = useRef<HTMLDivElement | null>(null);
+  const [locked, setLocked] = useState(false);
+  const [pause, setPause] = useState(false);
+  const [promptKey, setPromptKey] = useState("memory.welcome");
+  const timers = useRef<number[]>([]);
 
-  const pairs = ROUNDS[roundIndex].pairs;
+  const pairs = MEMORY_ROUNDS[roundIndex].pairs;
+  const cols = pairs <= 2 ? 2 : pairs <= 4 ? pairs : 4;
+  const matchedPairs = matched.length / 2;
 
-  const cards = useMemo(() => {
-    if (MEMORY_POOL.length === 0) return [];
-    const start = (ROUNDS[roundIndex].poolShift + roundIndex * pairs) % MEMORY_POOL.length;
-    const rotated = [...MEMORY_POOL.slice(start), ...MEMORY_POOL.slice(0, start)];
-    const pool = shuffle(rotated);
-    const picked = Array.from({ length: pairs }, (_, i) => pool[i % pool.length]);
-    return shuffle([...picked, ...picked]);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roundIndex, pairs, seed]);
+  useNarrate([promptKey], `${roundIndex}-${promptKey}-${seed}`);
 
-  const resetRoundState = () => {
-    setFlipped([]);
-    setMatched([]);
-    setMoves(0);
+  useEffect(() => {
+    return () => timers.current.forEach((id) => window.clearTimeout(id));
+  }, []);
+
+  const later = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(fn, ms);
+    timers.current.push(id);
   };
 
-  // round completed
-  useEffect(() => {
-    if (cards.length === 0 || matched.length !== cards.length) return;
-    setTotalMoves((tm) => tm + moves);
-    const isLast = roundIndex >= ROUNDS.length - 1;
+  const startRound = (nextIndex: number) => {
+    setRoundIndex(nextIndex);
+    setCards(makeCards(nextIndex));
+    setFlipped([]);
+    setMatched([]);
+    setLocked(false);
+    setPause(false);
+    setPromptKey("memory.round");
+    setSeed((s) => s + 1);
+  };
 
-    const t1 = window.setTimeout(() => {
-      sounds.play("fanfare");
-      setConfetti(Date.now());
-    }, 300);
-    const t2 = window.setTimeout(() => {
-      if (isLast) {
-        // perfect play = 1 move per pair; small kids get plenty of slack
-        const ratio = (totalMoves + moves) / TOTAL_PAIRS;
-        const stars = ratio <= 2 ? 3 : ratio <= 3 ? 2 : 1;
-        setFinished(true);
-        onComplete(stars, `Total moves: ${totalMoves + moves}`);
-      } else {
-        setRoundIndex((ri) => ri + 1);
-        resetRoundState();
-        sounds.play("whoosh");
-      }
-    }, 1500);
-    return () => {
-      window.clearTimeout(t1);
-      window.clearTimeout(t2);
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [matched.length, cards.length]);
-
-  const handleFlip = (idx: number, el: HTMLElement) => {
-    if (flipped.includes(idx) || matched.includes(idx) || flipped.length === 2) return;
-    sounds.play("flip");
-    const next = [...flipped, idx];
+  const handleCard = (index: number) => {
+    if (locked || pause || flipped.includes(index) || matched.includes(index)) return;
+    if (flipped.length === 0) sounds.play("flip");
+    const next = [...flipped, index];
     setFlipped(next);
     if (next.length < 2) return;
 
-    setMoves((m) => m + 1);
+    setLocked(true);
     const [a, b] = next;
-    if (cards[a] === cards[b]) {
-      window.setTimeout(() => {
+    if (cards[a].buddy === cards[b].buddy) {
+      later(() => {
+        const nextMatched = [...matched, a, b];
+        setMatched(nextMatched);
+        setFlipped([]);
+        setLocked(false);
         sounds.play("success");
         sounds.play("sparkle");
-        setMatched((mm) => [...mm, a, b]);
-        setFlipped([]);
-        const g = gridRef.current?.getBoundingClientRect();
-        const r = el.getBoundingClientRect();
-        if (g) {
-          const id = Date.now();
-          setSparks((s) => [...s, { id, x: r.left - g.left + r.width / 2, y: r.top - g.top + r.height / 2 }]);
-          window.setTimeout(() => setSparks((s) => s.filter((x) => x.id !== id)), 800);
+        setPromptKey("memory.match");
+
+        if (nextMatched.length === cards.length) {
+          const isFinal = roundIndex === MEMORY_ROUNDS.length - 1;
+          if (isFinal) {
+            later(() => onComplete(3), 900);
+            return;
+          }
+          // Keep progress safe at every round, then offer a tiny breathing pause.
+          onComplete(Math.min(2, roundIndex + 1), { silent: true });
+          later(() => {
+            sounds.play("whoosh");
+            setPause(true);
+          }, 900);
         }
       }, 450);
     } else {
-      window.setTimeout(() => {
-        sounds.play("error");
+      later(() => {
         setFlipped([]);
+        setLocked(false);
+        sounds.play("soft");
+        setPromptKey("tryAgain");
       }, 1000);
     }
   };
 
-  const { cols, size } = bestGrid(cards.length, Math.min(vp.w - 32, 1100), vp.h - 150);
-
   return (
-    <GameShell onBack={onBack} current={roundIndex + 1} total={ROUNDS.length} score={0}>
-      <Confetti seed={confetti} count={40} />
-      <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-        <div style={{ fontSize: "1.3rem", textAlign: "center", letterSpacing: 2 }}>
-          {Array.from({ length: pairs }, (_, i) => (
-            <span key={i} className={i < matched.length / 2 ? "pop" : undefined} style={{ display: "inline-block" }}>
-              {i < matched.length / 2 ? "⭐" : "⚪"}
-            </span>
-          ))}
+    <GameShell mission={mission} current={roundIndex + 1} total={MEMORY_ROUNDS.length} onBack={onBack} wide>
+      <div className="activity">
+        <PromptBubble text={vt(promptKey)} onRepeat={() => sounds.say(promptKey, lang)} mascot="tiko" />
+        <div className="memory-roundline">
+          <div className="memory-pairs">
+            {Array.from({ length: pairs }, (_, i) => (
+              <span key={i} className={`pair-dot${i < matchedPairs ? " is-on" : ""}`}>
+                {i < matchedPairs ? <IconStar size={20} /> : <i />}
+              </span>
+            ))}
+          </div>
+          <span className="memory-count">{matchedPairs} / {pairs} {t.games.memory.pairs}</span>
         </div>
 
-        {finished && (
-          <button
-            className="btn btn-yellow pop"
-            style={{ fontSize: "1.3rem" }}
-            onClick={() => {
-              setFinished(false);
-              setTotalMoves(0);
-              resetRoundState();
-              setRoundIndex(0);
-              setSeed((s) => s + 1);
-            }}
-          >
-            🔄 {lang === "de" ? "Nochmal spielen" : "Igraj opet"}
-          </button>
-        )}
-
         <div
-          ref={gridRef}
-          style={{
-            position: "relative",
-            display: "grid",
-            gridTemplateColumns: `repeat(${cols}, ${size}px)`,
-            gap: GAP,
-            justifyContent: "center",
-          }}
+          className="memory-board"
+          style={{ "--cols": cols, maxWidth: pairs <= 2 ? 380 : pairs <= 3 ? 520 : 620 } as React.CSSProperties}
         >
-          {cards.map((src, idx) => {
-            const open = flipped.includes(idx) || matched.includes(idx);
-            const isMatched = matched.includes(idx);
+          {cards.map((card, i) => {
+            const open = flipped.includes(i) || matched.includes(i);
+            const isMatched = matched.includes(i);
             return (
               <button
-                key={`${roundIndex}-${seed}-${idx}`}
+                key={`${card.uid}-${seed}`}
                 type="button"
-                onClick={(e) => handleFlip(idx, e.currentTarget)}
-                className="flipCard zoomIn"
-                style={{ width: size, height: size, animationDelay: `${idx * 0.04}s` }}
+                data-buddy={card.buddy}
+                className={`memory-card${open ? " is-open" : ""}${isMatched ? " is-matched" : ""}`}
+                onClick={() => handleCard(i)}
+                aria-label={`${t.games.memory.round}: ${i + 1}`}
+                aria-pressed={open}
               >
-                <div className={`flipInner${open ? " open" : ""}`}>
-                  <div className="flipFace flipBack" style={{ fontSize: size * 0.4 }}>
-                    ⭐
-                  </div>
-                  <div
-                    className="flipFace flipFront"
-                    style={{ boxShadow: isMatched ? "0 0 0 4px #22c55e, 0 0 18px rgba(34,197,94,0.6)" : undefined }}
-                  >
-                    <img src={src} alt="card" draggable={false} />
-                  </div>
-                </div>
+                <span className="memory-card-inner">
+                  <span className="memory-face memory-face--back" aria-hidden="true">
+                    <i>✦</i>
+                  </span>
+                  <span className="memory-face memory-face--front" aria-hidden="true">
+                    <BuddyFace type={card.buddy} />
+                    {isMatched && <b className="memory-check">✓</b>}
+                  </span>
+                </span>
               </button>
             );
           })}
-          {sparks.map((s) => (
-            <Burst key={s.id} x={s.x} y={s.y} emoji="⭐" count={8} radius={size * 0.7} />
-          ))}
         </div>
       </div>
+
+      {pause && <CozyPause onDone={() => startRound(roundIndex + 1)} />}
     </GameShell>
   );
 };

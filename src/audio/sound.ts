@@ -1,64 +1,60 @@
-// All sounds are synthesized with the Web Audio API => no audio files, no background music.
+// Gentle sounds are synthesized locally with Web Audio; spoken prompts use the
+// bundled original voice pack (public/audio/voice) with a device-voice fallback.
+
+import type { Lang } from "../data/i18n";
+import voiceData from "../data/voice-source.json";
+import voiceManifest from "../data/voiceManifest.json";
 
 export type SfxName =
   | "tap"
   | "success"
-  | "error"
-  | "fanfare"
-  | "tada"
-  | "sparkle"
-  | "star"
+  | "soft"
   | "pop"
-  | "bigPop"
-  | "squeak"
-  | "inflate"
-  | "chomp"
-  | "yum"
-  | "burp"
+  | "sparkle"
   | "whoosh"
-  | "crash"
-  | "coin"
-  | "horn"
-  | "heart"
-  | "paint"
-  | "magic"
   | "flip"
-  | "snap"
-  | "robotStep"
-  | "bump"
-  | "powerup"
-  | "beepboop"
-  | "blip"
-  | "chug"
+  | "chomp"
+  | "clap"
+  | "paint"
+  | "star"
+  | "finish"
   | "whistle"
-  | "countdown"
-  | "liftoff"
-  | "plop"
-  | "fuel";
+  | "rocket"
+  | "lift"
+  | "bump"
+  | "snap"
+  | "hint";
 
-export type AnimalName =
-  | "cow" | "dog" | "cat" | "sheep" | "pig" | "duck" | "horse" | "rooster"
-  | "frog" | "lion" | "elephant" | "monkey" | "owl" | "bee" | "snake" | "mouse";
-
-const MUTE_KEY = "dinobot-muted";
+const MUTE_KEY = "tala-sound";
+const SLOW_KEY = "tala-slow-voice";
+const BASE = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
 let noiseBuf: AudioBuffer | null = null;
 let enabled = (() => {
   try {
-    return localStorage.getItem(MUTE_KEY) !== "1";
+    return localStorage.getItem(MUTE_KEY) !== "0";
   } catch {
     return true;
   }
 })();
+let slowVoice = (() => {
+  try {
+    return localStorage.getItem(SLOW_KEY) === "1";
+  } catch {
+    return false;
+  }
+})();
 
-const getCtx = () => {
+/* ------------------------------- Synth helpers ------------------------------ */
+
+const getCtx = (): AudioContext => {
   if (!ctx) {
     const AC = window.AudioContext || (window as any).webkitAudioContext;
     ctx = new AC() as AudioContext;
     master = ctx.createGain();
-    master.gain.value = 0.9;
+    master.gain.value = 0.65;
     master.connect(ctx.destination);
   }
   if (ctx.state === "suspended") void ctx.resume();
@@ -68,49 +64,38 @@ const getCtx = () => {
 const getNoise = (c: AudioContext) => {
   if (!noiseBuf) {
     noiseBuf = c.createBuffer(1, c.sampleRate, c.sampleRate);
-    const d = noiseBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const data = noiseBuf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
   }
   return noiseBuf;
 };
 
 type ToneOpts = {
   freq: number;
-  to?: number; // glide target
-  dur: number; // ms
+  to?: number;
+  dur: number;
   type?: OscillatorType;
   gain?: number;
-  delay?: number; // ms
-  attack?: number; // ms
-  vibrato?: number; // Hz depth
+  delay?: number;
+  attack?: number;
 };
 
-const tone = ({ freq, to, dur, type = "sine", gain = 0.08, delay = 0, attack = 8, vibrato }: ToneOpts) => {
+const tone = ({ freq, to, dur, type = "sine", gain = 0.06, delay = 0, attack = 8 }: ToneOpts) => {
   const c = getCtx();
   const t0 = c.currentTime + delay / 1000;
   const t1 = t0 + dur / 1000;
-  const o = c.createOscillator();
+  const osc = c.createOscillator();
   const g = c.createGain();
-  o.type = type;
-  o.frequency.setValueAtTime(freq, t0);
-  if (to) o.frequency.exponentialRampToValueAtTime(to, t1);
-  if (vibrato) {
-    const lfo = c.createOscillator();
-    const lg = c.createGain();
-    lfo.frequency.value = 7;
-    lg.gain.value = vibrato;
-    lfo.connect(lg);
-    lg.connect(o.frequency);
-    lfo.start(t0);
-    lfo.stop(t1 + 0.05);
-  }
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, t0);
+  if (to) osc.frequency.exponentialRampToValueAtTime(Math.max(30, to), t1);
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain, t0 + attack / 1000);
   g.gain.exponentialRampToValueAtTime(0.0001, t1);
-  o.connect(g);
+  osc.connect(g);
   g.connect(master!);
-  o.start(t0);
-  o.stop(t1 + 0.05);
+  osc.start(t0);
+  osc.stop(t1 + 0.05);
 };
 
 type NoiseOpts = {
@@ -123,7 +108,7 @@ type NoiseOpts = {
   delay?: number;
 };
 
-const noise = ({ dur, gain = 0.1, filter = "bandpass", freq = 1200, to, q = 1, delay = 0 }: NoiseOpts) => {
+const noise = ({ dur, gain = 0.08, filter = "bandpass", freq = 1200, to, q = 1, delay = 0 }: NoiseOpts) => {
   const c = getCtx();
   const t0 = c.currentTime + delay / 1000;
   const t1 = t0 + dur / 1000;
@@ -133,228 +118,359 @@ const noise = ({ dur, gain = 0.1, filter = "bandpass", freq = 1200, to, q = 1, d
   f.type = filter;
   f.Q.value = q;
   f.frequency.setValueAtTime(freq, t0);
-  if (to) f.frequency.exponentialRampToValueAtTime(to, t1);
+  if (to) f.frequency.exponentialRampToValueAtTime(Math.max(40, to), t1);
   const g = c.createGain();
   g.gain.setValueAtTime(gain, t0);
   g.gain.exponentialRampToValueAtTime(0.0001, t1);
   src.connect(f);
   f.connect(g);
   g.connect(master!);
-  src.start(t0, Math.random() * 0.5);
+  src.start(t0, Math.random() * 0.4);
   src.stop(t1 + 0.05);
 };
 
-// C-major pentatonic: any combination sounds nice
-const NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98, 1760.0, 2093.0, 2349.3];
-const noteAt = (i: number) => NOTES[((i % NOTES.length) + NOTES.length) % NOTES.length];
+// C-major pentatonic: any combination sounds friendly.
+const NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
+const NOTE = (i: number) => NOTES[((i % NOTES.length) + NOTES.length) % NOTES.length];
 
 const SFX: Record<SfxName, () => void> = {
-  tap: () => tone({ freq: 700, to: 520, dur: 50, gain: 0.04 }),
+  tap: () => tone({ freq: 620, to: 520, dur: 55, gain: 0.035 }),
   success: () => {
-    tone({ freq: 784, dur: 110, type: "triangle", gain: 0.08 });
-    tone({ freq: 1175, dur: 160, type: "triangle", gain: 0.08, delay: 90 });
+    tone({ freq: 659, dur: 120, type: "triangle", gain: 0.065 });
+    tone({ freq: 988, dur: 190, type: "triangle", gain: 0.06, delay: 95 });
   },
-  error: () => tone({ freq: 330, to: 170, dur: 260, gain: 0.07, vibrato: 18 }), // soft "boing"
-  fanfare: () => {
-    [0, 2, 4, 5].forEach((n, i) => tone({ freq: noteAt(n), dur: 190, type: "triangle", gain: 0.08, delay: i * 120 }));
-    [0, 2, 4].forEach((n) => tone({ freq: noteAt(n + 5), dur: 520, type: "triangle", gain: 0.05, delay: 500 }));
+  soft: () => {
+    tone({ freq: 392, to: 330, dur: 220, type: "sine", gain: 0.045 });
+    tone({ freq: 262, to: 247, dur: 250, type: "sine", gain: 0.022, delay: 130 });
   },
-  tada: () => {
-    tone({ freq: 523, dur: 140, type: "square", gain: 0.04 });
-    tone({ freq: 659, dur: 140, type: "square", gain: 0.04, delay: 110 });
-    [523, 659, 784, 1047].forEach((f) => tone({ freq: f, dur: 700, type: "triangle", gain: 0.05, delay: 240 }));
-    SFX.sparkle();
+  pop: () => {
+    noise({ dur: 80, gain: 0.2, filter: "bandpass", freq: 1700, to: 600, q: 0.9 });
+    tone({ freq: 540, to: 140, dur: 90, gain: 0.06 });
   },
   sparkle: () => {
-    for (let i = 0; i < 7; i++) tone({ freq: noteAt(5 + Math.floor(Math.random() * 7)), dur: 160, gain: 0.035, delay: i * 55 });
+    for (let i = 0; i < 5; i++) tone({ freq: NOTE(5 + i), dur: 160, gain: 0.022, delay: i * 55 });
   },
-  star: () => [0, 2, 4, 7].forEach((n, i) => tone({ freq: noteAt(n + 3), dur: 200, type: "triangle", gain: 0.07, delay: i * 90 })),
-  pop: () => {
-    noise({ dur: 90, gain: 0.35, filter: "bandpass", freq: 1800, to: 500, q: 0.8 });
-    tone({ freq: 620, to: 110, dur: 80, gain: 0.08 });
-  },
-  bigPop: () => {
-    noise({ dur: 420, gain: 0.45, filter: "lowpass", freq: 3000, to: 150 });
-    tone({ freq: 160, to: 40, dur: 300, gain: 0.18 });
-    SFX.sparkle();
-  },
-  squeak: () => tone({ freq: 900, to: 1500, dur: 120, gain: 0.05, vibrato: 60 }), // rubbery wobble
-  inflate: () => noise({ dur: 180, gain: 0.12, filter: "bandpass", freq: 500, to: 1400, q: 2 }),
+  whoosh: () => noise({ dur: 380, gain: 0.13, filter: "bandpass", freq: 320, to: 2400, q: 1.1 }),
+  flip: () => noise({ dur: 90, gain: 0.12, filter: "highpass", freq: 1800, to: 3800 }),
   chomp: () => {
-    noise({ dur: 70, gain: 0.25, filter: "lowpass", freq: 1400 });
-    noise({ dur: 70, gain: 0.22, filter: "lowpass", freq: 1100, delay: 120 });
-    noise({ dur: 60, gain: 0.18, filter: "lowpass", freq: 900, delay: 240 });
-    tone({ freq: 140, to: 90, dur: 80, type: "square", gain: 0.03, delay: 120 });
+    noise({ dur: 65, gain: 0.16, filter: "lowpass", freq: 1200 });
+    noise({ dur: 65, gain: 0.13, filter: "lowpass", freq: 900, delay: 130 });
+    tone({ freq: 160, to: 100, dur: 90, gain: 0.045, delay: 80 });
   },
-  yum: () => tone({ freq: 330, to: 520, dur: 380, gain: 0.07, vibrato: 12 }),
-  burp: () => {
-    tone({ freq: 110, to: 70, dur: 420, type: "sawtooth", gain: 0.06, vibrato: 14 });
-    noise({ dur: 380, gain: 0.08, filter: "lowpass", freq: 400 });
+  clap: () => {
+    noise({ dur: 85, gain: 0.18, filter: "bandpass", freq: 1300, q: 0.8 });
+    noise({ dur: 70, gain: 0.08, filter: "highpass", freq: 2600, delay: 35 });
   },
-  whoosh: () => noise({ dur: 450, gain: 0.25, filter: "bandpass", freq: 300, to: 3000, q: 1.2 }),
-  crash: () => {
-    noise({ dur: 450, gain: 0.4, filter: "lowpass", freq: 4000, to: 200 });
-    tone({ freq: 120, to: 40, dur: 350, gain: 0.2 });
-    noise({ dur: 160, gain: 0.15, filter: "highpass", freq: 5000, delay: 60 }); // tinkle
-  },
-  coin: () => {
-    tone({ freq: 988, dur: 70, type: "square", gain: 0.035 });
-    tone({ freq: 1319, dur: 180, type: "square", gain: 0.035, delay: 70 });
-  },
-  horn: () => {
-    // two detuned saws => big truck "HONK HONK"
-    [0, 300].forEach((d) => {
-      tone({ freq: 233, dur: 240, type: "sawtooth", gain: 0.05, delay: d, attack: 20 });
-      tone({ freq: 294, dur: 240, type: "sawtooth", gain: 0.04, delay: d, attack: 20 });
-    });
-  },
-  heart: () => [0, 4, 7].forEach((n, i) => tone({ freq: noteAt(n), to: noteAt(n) * 1.02, dur: 180, gain: 0.07, delay: i * 80 })),
   paint: () => {
-    noise({ dur: 120, gain: 0.18, filter: "bandpass", freq: 900, to: 400, q: 1.5 });
-    tone({ freq: 260 + Math.random() * 120, to: 900, dur: 150, gain: 0.07, delay: 30 }); // "bloop"
+    noise({ dur: 105, gain: 0.1, filter: "bandpass", freq: 900, to: 420, q: 1.4 });
+    tone({ freq: 300, to: 680, dur: 130, gain: 0.045, delay: 25 });
   },
-  magic: () => {
-    for (let i = 0; i < 12; i++) tone({ freq: noteAt(i), dur: 260, gain: 0.03, delay: i * 45 });
-    tone({ freq: 1047, dur: 900, type: "triangle", gain: 0.04, delay: 520, vibrato: 8 });
+  star: () => {
+    tone({ freq: NOTE(3), dur: 180, type: "triangle", gain: 0.055 });
+    tone({ freq: NOTE(5), dur: 240, type: "triangle", gain: 0.045, delay: 85 });
   },
-  flip: () => noise({ dur: 90, gain: 0.2, filter: "highpass", freq: 1800, to: 4000 }),
-  snap: () => {
-    noise({ dur: 30, gain: 0.3, filter: "bandpass", freq: 2500, q: 3 });
-    tone({ freq: 1400, to: 900, dur: 50, type: "square", gain: 0.03 });
-  },
-  robotStep: () => {
-    tone({ freq: 440, dur: 60, type: "square", gain: 0.03 });
-    tone({ freq: 660, dur: 60, type: "square", gain: 0.03, delay: 70 });
-  },
-  bump: () => {
-    tone({ freq: 140, to: 55, dur: 220, gain: 0.16 });
-    noise({ dur: 120, gain: 0.2, filter: "lowpass", freq: 600 });
-  },
-  powerup: () => tone({ freq: 300, to: 1500, dur: 500, type: "square", gain: 0.035, vibrato: 30 }),
-  beepboop: () => {
-    for (let i = 0; i < 5; i++) tone({ freq: 400 + Math.random() * 700, dur: 70, type: "square", gain: 0.03, delay: i * 85 });
-  },
-  blip: () => tone({ freq: 880, dur: 60, type: "square", gain: 0.03 }),
-  chug: () => {
-    // "tschu-tschu": 4 steam puffs
-    for (let i = 0; i < 4; i++) noise({ dur: 110, gain: 0.3 - i * 0.04, filter: "lowpass", freq: 700, to: 300, delay: i * 190 });
+  finish: () => {
+    [0, 2, 4, 5].forEach((n, i) => tone({ freq: NOTE(n), dur: 170, type: "triangle", gain: 0.06, delay: i * 115 }));
+    [0, 2, 4, 7].forEach((n) => tone({ freq: NOTE(n + 3), dur: 550, type: "triangle", gain: 0.035, delay: 520 }));
   },
   whistle: () => {
-    [0, 520].forEach((d) => {
-      tone({ freq: 880, dur: 420, type: "triangle", gain: 0.05, delay: d, attack: 40, vibrato: 6 });
-      tone({ freq: 1108, dur: 420, type: "triangle", gain: 0.04, delay: d, attack: 40, vibrato: 6 });
+    [0, 420].forEach((d) => {
+      tone({ freq: 880, to: 1040, dur: 340, type: "sine", gain: 0.035, delay: d, attack: 35 });
+      tone({ freq: 1108, to: 1280, dur: 340, type: "sine", gain: 0.025, delay: d, attack: 35 });
     });
   },
-  countdown: () => tone({ freq: 660, dur: 160, type: "square", gain: 0.04 }),
-  liftoff: () => {
-    noise({ dur: 2200, gain: 0.35, filter: "lowpass", freq: 180, to: 2400 });
-    tone({ freq: 55, to: 220, dur: 2200, type: "sawtooth", gain: 0.05 });
+  rocket: () => {
+    noise({ dur: 1500, gain: 0.22, filter: "lowpass", freq: 160, to: 2000 });
+    tone({ freq: 70, to: 240, dur: 1500, type: "triangle", gain: 0.045 });
   },
-  plop: () => {
-    tone({ freq: 320, to: 110, dur: 160, gain: 0.14 });
-    noise({ dur: 60, gain: 0.15, filter: "lowpass", freq: 500 });
+  lift: () => noise({ dur: 520, gain: 0.12, filter: "bandpass", freq: 300, to: 1800, q: 1.2 }),
+  bump: () => {
+    tone({ freq: 150, to: 95, dur: 200, gain: 0.09 });
+    noise({ dur: 180, gain: 0.09, filter: "lowpass", freq: 500, to: 220 });
   },
-  fuel: () => {
-    for (let i = 0; i < 5; i++) tone({ freq: 380 + i * 120 + Math.random() * 60, to: 700 + i * 150, dur: 90, gain: 0.05, delay: i * 55 });
+  snap: () => {
+    noise({ dur: 35, gain: 0.18, filter: "bandpass", freq: 2400, q: 2.5 });
+    tone({ freq: 1100, to: 800, dur: 55, gain: 0.025 });
   },
+  hint: () => [0, 2, 4].forEach((n, i) => tone({ freq: NOTE(n + 4), dur: 160, gain: 0.035, delay: i * 90 })),
 };
 
-// ---------------- animal voices (cartoon-style synth) ----------------
-const ANIMALS: Record<AnimalName, () => void> = {
-  cow: () => {
-    tone({ freq: 150, to: 118, dur: 1000, type: "sawtooth", gain: 0.045, attack: 160, vibrato: 3 });
-    tone({ freq: 300, to: 236, dur: 1000, type: "triangle", gain: 0.03, attack: 160 });
-  },
-  dog: () =>
-    [0, 300].forEach((d) => {
-      noise({ dur: 120, gain: 0.3, filter: "bandpass", freq: 900, q: 1.5, delay: d });
-      tone({ freq: 340, to: 170, dur: 150, type: "square", gain: 0.05, delay: d });
-    }),
-  cat: () => {
-    tone({ freq: 520, to: 920, dur: 260, type: "triangle", gain: 0.06, attack: 30 });
-    tone({ freq: 920, to: 460, dur: 480, type: "triangle", gain: 0.06, delay: 250, vibrato: 12 });
-  },
-  sheep: () => {
-    tone({ freq: 330, to: 300, dur: 800, type: "sawtooth", gain: 0.045, attack: 40, vibrato: 30 });
-    tone({ freq: 660, to: 600, dur: 800, type: "triangle", gain: 0.02, attack: 40, vibrato: 30 });
-  },
-  pig: () =>
-    [0, 170, 340].forEach((d) => {
-      tone({ freq: 230, to: 150, dur: 120, type: "square", gain: 0.045, delay: d });
-      noise({ dur: 120, gain: 0.15, filter: "bandpass", freq: 650, q: 4, delay: d });
-    }),
-  duck: () =>
-    [0, 260].forEach((d) => {
-      tone({ freq: 500, to: 380, dur: 150, type: "sawtooth", gain: 0.05, delay: d });
-      noise({ dur: 150, gain: 0.18, filter: "bandpass", freq: 1300, q: 5, delay: d });
-    }),
-  horse: () => tone({ freq: 760, to: 380, dur: 900, type: "sawtooth", gain: 0.04, attack: 30, vibrato: 70 }),
-  rooster: () => {
-    const steps: [number, number, number][] = [
-      [500, 720, 150],
-      [700, 640, 150],
-      [650, 950, 220],
-      [950, 560, 480],
-    ];
-    let d = 0;
-    steps.forEach(([f, to, dur]) => {
-      tone({ freq: f, to, dur, type: "sawtooth", gain: 0.04, delay: d, vibrato: 10 });
-      d += dur;
+/* --------------------------------- Voice pack -------------------------------- */
+
+type VoiceLineMap = Record<string, Record<Lang, string>>;
+type VoiceDict = Record<string, Record<Lang, string>>;
+const lines = voiceData.lines as VoiceLineMap;
+const vocab = voiceData.vocab as VoiceDict;
+const countWords = voiceData.numbers as Record<Lang, string[]>;
+const callWords = voiceData.animalCalls as Record<Lang, Record<string, string>>;
+const sentenceWords = voiceData.animalSentences as Record<string, Record<Lang, string>>;
+const syllableItems = voiceData.syllables as Record<Lang, { id: string; vocab: string; parts: string[] }[]>;
+const manifest = voiceManifest as Record<Lang, Record<string, string>>;
+
+const spoken = new Map<string, string>();
+for (const [key, values] of Object.entries(lines)) spoken.set(key, values.en);
+for (const [id, values] of Object.entries(vocab)) spoken.set(`word.${id}`, values.en);
+for (const [lang, words] of Object.entries(countWords)) {
+  words.forEach((word, i) => {
+    const key = `number.${i + 1}`;
+    if (lang === "en") spoken.set(key, word);
+  });
+}
+for (const [animal, values] of Object.entries(sentenceWords)) spoken.set(`animal.${animal}.sentence`, values.en);
+for (const [animal, call] of Object.entries(callWords.en)) spoken.set(`animal.${animal}.call`, call);
+
+function fallbackText(key: string, lang: Lang): string {
+  if (lines[key]) return lines[key][lang];
+  if (key.startsWith("word.")) {
+    const id = key.slice(5);
+    return vocab[id]?.[lang] ?? id;
+  }
+  if (key.startsWith("number.")) {
+    const i = Number(key.slice(7)) - 1;
+    return countWords[lang]?.[i] ?? String(i + 1);
+  }
+  if (key.startsWith("animal.")) {
+    const [, animal, kind] = key.split(".");
+    if (kind === "call") return callWords[lang]?.[animal] ?? "";
+    if (kind === "sentence") return sentenceWords[animal]?.[lang] ?? "";
+  }
+  if (key.startsWith("syllable.word.") || key.startsWith("syllable.parts.")) {
+    const id = key.split(".").slice(2).join(".");
+    const item = syllableItems[lang]?.find((s) => s.id === id);
+    if (item) return key.startsWith("syllable.parts.") ? item.parts.join(", ") : vocab[item.vocab]?.[lang] ?? id;
+  }
+  return key;
+}
+
+function voicePrefix(lang: Lang) {
+  return lang === "de" ? ["de"] : lang === "bs" ? ["bs", "hr", "sr"] : ["en"];
+}
+
+function pickDeviceVoice(lang: Lang): SpeechSynthesisVoice | undefined {
+  if (!("speechSynthesis" in window)) return undefined;
+  const voices = window.speechSynthesis.getVoices();
+  const prefixes = voicePrefix(lang);
+  const matching = voices.filter((v) => prefixes.some((p) => v.lang.toLowerCase().startsWith(p)));
+  const preferred =
+    matching.find((v) => /google|samantha|ava|katja|seraphina|vesna|gabrijela/i.test(v.name)) ?? matching[0];
+  return preferred;
+}
+
+function speakWithDevice(text: string, lang: Lang): Promise<void> {
+  return new Promise((resolve) => {
+    try {
+      const synth = window.speechSynthesis;
+      if (!synth) return resolve();
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickDeviceVoice(lang);
+      u.lang = voice?.lang ?? (lang === "de" ? "de-DE" : lang === "bs" ? "bs-BA" : "en-US");
+      if (voice) u.voice = voice;
+      u.rate = slowVoice ? 0.7 : 0.86;
+      u.pitch = 1.12;
+      const safety = window.setTimeout(resolve, 9000);
+      u.onend = () => {
+        window.clearTimeout(safety);
+        resolve();
+      };
+      u.onerror = () => {
+        window.clearTimeout(safety);
+        resolve();
+      };
+      synth.speak(u);
+    } catch {
+      resolve();
+    }
+  });
+}
+
+let voiceAudio: HTMLAudioElement | null = null;
+let voiceSource: AudioBufferSourceNode | null = null;
+let voiceBufferGain: GainNode | null = null;
+const voiceBuffers = new Map<string, AudioBuffer>();
+let voiceRun = 0;
+let voiceTimers: number[] = [];
+
+function cancelVoice() {
+  voiceRun++;
+  voiceTimers.forEach((t) => window.clearTimeout(t));
+  voiceTimers = [];
+  if (voiceAudio) {
+    try {
+      voiceAudio.pause();
+      voiceAudio.currentTime = 0;
+    } catch {
+      // ignore
+    }
+    voiceAudio = null;
+  }
+  if (voiceSource) {
+    try {
+      voiceSource.stop();
+    } catch {
+      // A source that has already finished cannot always be stopped again.
+    }
+    voiceSource = null;
+  }
+  if (voiceBufferGain) {
+    try {
+      voiceBufferGain.disconnect();
+    } catch {
+      // ignore
+    }
+    voiceBufferGain = null;
+  }
+  try {
+    window.speechSynthesis?.cancel();
+  } catch {
+    // ignore
+  }
+}
+
+function wait(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    const timer = window.setTimeout(resolve, ms);
+    voiceTimers.push(timer);
+  });
+}
+
+/**
+ * Prefer Web Audio for the bundled clips. The AudioContext is unlocked by the
+ * first tap, so later prompts still work on iOS where delayed HTMLAudio.play()
+ * calls can be blocked by autoplay policy. HTMLAudio remains the fallback.
+ */
+async function playBuffer(rel: string, run: number): Promise<boolean> {
+  try {
+    const c = getCtx();
+    if (c.state === "suspended") {
+      try {
+        await c.resume();
+      } catch {
+        // Fall through to the HTMLAudio fallback below.
+      }
+    }
+    if (c.state !== "running" || run !== voiceRun) return c.state === "running";
+
+    const url = `${BASE}audio/voice/${rel}`;
+    let buffer = voiceBuffers.get(url);
+    if (!buffer) {
+      const response = await fetch(url);
+      if (!response.ok) return false;
+      buffer = await c.decodeAudioData(await response.arrayBuffer());
+      voiceBuffers.set(url, buffer);
+    }
+    if (run !== voiceRun || !enabled) return true;
+
+    await new Promise<void>((resolve) => {
+      const source = c.createBufferSource();
+      const gain = c.createGain();
+      source.buffer = buffer!;
+      source.playbackRate.value = slowVoice ? 0.84 : 1;
+      gain.gain.value = 0.95;
+      source.connect(gain);
+      gain.connect(c.destination);
+      voiceSource = source;
+      voiceBufferGain = gain;
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        window.clearTimeout(safety);
+        if (voiceSource === source) voiceSource = null;
+        if (voiceBufferGain === gain) voiceBufferGain = null;
+        try {
+          gain.disconnect();
+        } catch {
+          // ignore
+        }
+        resolve();
+      };
+      source.onended = finish;
+      const safety = window.setTimeout(() => {
+        try {
+          source.stop();
+        } catch {
+          // ignore
+        }
+        finish();
+      }, 15000);
+      source.start();
     });
-  },
-  frog: () =>
-    [0, 350].forEach((d) => {
-      tone({ freq: 170, dur: 60, type: "square", gain: 0.06, delay: d });
-      tone({ freq: 210, dur: 110, type: "square", gain: 0.06, delay: d + 80 });
-    }),
-  lion: () => {
-    noise({ dur: 1200, gain: 0.35, filter: "lowpass", freq: 900, to: 250 });
-    tone({ freq: 95, to: 60, dur: 1200, type: "sawtooth", gain: 0.08, attack: 120, vibrato: 9 });
-  },
-  elephant: () => {
-    tone({ freq: 420, to: 640, dur: 360, type: "sawtooth", gain: 0.05, vibrato: 30 });
-    tone({ freq: 640, to: 480, dur: 650, type: "sawtooth", gain: 0.05, delay: 340, vibrato: 40 });
-  },
-  monkey: () =>
-    [0, 180, 380, 560].forEach((d, i) => tone({ freq: i < 2 ? 420 : 720, to: i < 2 ? 620 : 980, dur: 150, gain: 0.06, delay: d })),
-  owl: () => [0, 480].forEach((d) => tone({ freq: 390, to: 350, dur: 360, gain: 0.08, delay: d, attack: 70 })),
-  bee: () => {
-    tone({ freq: 210, dur: 1000, type: "sawtooth", gain: 0.025, attack: 80, vibrato: 18 });
-    tone({ freq: 216, dur: 1000, type: "sawtooth", gain: 0.02, attack: 80 });
-  },
-  snake: () => noise({ dur: 1000, gain: 0.16, filter: "highpass", freq: 4200 }),
-  mouse: () => [0, 130, 260].forEach((d) => tone({ freq: 2400, to: 2900, dur: 80, gain: 0.04, delay: d })),
-};
+    return true;
+  } catch {
+    return false;
+  }
+}
 
-// ---------------- engine loop (runner) ----------------
-let engine: { osc: OscillatorNode; osc2: OscillatorNode; gain: GainNode; filter: BiquadFilterNode } | null = null;
+async function playOne(key: string, lang: Lang, run: number): Promise<void> {
+  if (!enabled || run !== voiceRun) return;
+  const rel = manifest[lang]?.[key];
+  if (rel) {
+    if (await playBuffer(rel, run)) return;
+    if (!enabled || run !== voiceRun) return;
+    await new Promise<void>((resolve) => {
+      const audio = new Audio(`${BASE}audio/voice/${rel}`);
+      audio.preload = "auto";
+      audio.playbackRate = slowVoice ? 0.84 : 1;
+      voiceAudio = audio;
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(safety);
+        if (voiceAudio === audio) voiceAudio = null;
+        resolve();
+      };
+      audio.onended = done;
+      audio.onerror = done;
+      const safety = window.setTimeout(done, 15000);
+      audio.play().catch(() => {
+        done();
+        if (run === voiceRun) void speakWithDevice(fallbackText(key, lang), lang);
+      });
+    });
+    return;
+  }
+  await speakWithDevice(fallbackText(key, lang), lang);
+}
 
-/** set by the Android app via webView.addJavascriptInterface(..., "AndroidTTS") */
-type NativeTts = { speak(text: string, lang: string): void; stop(): void };
-const nativeTts = (): NativeTts | undefined => (window as unknown as { AndroidTTS?: NativeTts }).AndroidTTS;
+async function sayKeys(keys: string[], lang: Lang, gap = 170): Promise<void> {
+  cancelVoice();
+  if (!enabled || keys.length === 0) return;
+  const run = voiceRun;
+  for (let i = 0; i < keys.length; i++) {
+    if (!enabled || run !== voiceRun) return;
+    await playOne(keys[i], lang, run);
+    if (i < keys.length - 1) await wait(gap);
+  }
+}
+
+/* --------------------------------- Public API -------------------------------- */
 
 export const sounds = {
   isEnabled: () => enabled,
+  isSlowVoice: () => slowVoice,
 
   setEnabled(v: boolean) {
     enabled = v;
     try {
-      localStorage.setItem(MUTE_KEY, v ? "0" : "1");
+      localStorage.setItem(MUTE_KEY, v ? "1" : "0");
     } catch {
       // ignore
     }
-    if (!v) {
-      sounds.stopEngine();
-      try {
-        nativeTts()?.stop();
-        window.speechSynthesis?.cancel();
-      } catch {
-        // ignore
-      }
-    }
+    if (!v) cancelVoice();
   },
 
-  /** call inside a user gesture once (mobile browsers start audio suspended) */
+  setSlowVoice(v: boolean) {
+    slowVoice = v;
+    try {
+      localStorage.setItem(SLOW_KEY, v ? "1" : "0");
+    } catch {
+      // ignore
+    }
+    if (voiceAudio) voiceAudio.playbackRate = v ? 0.84 : 1;
+    if (voiceSource) voiceSource.playbackRate.value = v ? 0.84 : 1;
+  },
+
   unlock() {
     try {
       getCtx();
@@ -368,118 +484,23 @@ export const sounds = {
     try {
       SFX[name]();
     } catch {
-      // ignore
+      // Audio is optional; never interrupt play.
     }
   },
 
-  animal(name: AnimalName) {
+  say(key: string, lang: Lang) {
+    void sayKeys([key], lang);
+  },
+
+  sayKeys(keys: string[], lang: Lang, gap = 170) {
+    void sayKeys(keys, lang, gap);
+  },
+
+  speak(text: string, lang: Lang) {
+    cancelVoice();
     if (!enabled) return;
-    try {
-      ANIMALS[name]();
-    } catch {
-      // ignore
-    }
+    void speakWithDevice(text, lang);
   },
 
-  /** xylophone-like note i of a pentatonic scale (wraps around) */
-  note(i: number) {
-    if (!enabled) return;
-    try {
-      const f = noteAt(i);
-      tone({ freq: f, dur: 420, type: "triangle", gain: 0.08, attack: 4 });
-      tone({ freq: f * 2, dur: 180, gain: 0.03, attack: 2 });
-    } catch {
-      // ignore
-    }
-  },
-
-  /** paint-pot color pick: every color has its own pitch */
-  colorNote(i: number) {
-    if (!enabled) return;
-    try {
-      tone({ freq: noteAt(i + 2), dur: 220, gain: 0.06, vibrato: 6 });
-    } catch {
-      // ignore
-    }
-  },
-
-  startEngine() {
-    if (!enabled || engine) return;
-    try {
-      const c = getCtx();
-      const osc = c.createOscillator();
-      const osc2 = c.createOscillator();
-      const filter = c.createBiquadFilter();
-      const gain = c.createGain();
-      osc.type = "sawtooth";
-      osc2.type = "square";
-      osc.frequency.value = 55;
-      osc2.frequency.value = 27.5;
-      filter.type = "lowpass";
-      filter.frequency.value = 380;
-      gain.gain.value = 0.0001;
-      gain.gain.exponentialRampToValueAtTime(0.035, c.currentTime + 0.4);
-      osc.connect(filter);
-      osc2.connect(filter);
-      filter.connect(gain);
-      gain.connect(master!);
-      osc.start();
-      osc2.start();
-      engine = { osc, osc2, gain, filter };
-    } catch {
-      engine = null;
-    }
-  },
-
-  /** 0..1 => engine pitch */
-  setEngine(level: number) {
-    if (!engine || !ctx) return;
-    const f = 50 + level * 45;
-    engine.osc.frequency.setTargetAtTime(f, ctx.currentTime, 0.15);
-    engine.osc2.frequency.setTargetAtTime(f / 2, ctx.currentTime, 0.15);
-    engine.filter.frequency.setTargetAtTime(320 + level * 500, ctx.currentTime, 0.15);
-  },
-
-  stopEngine() {
-    if (!engine || !ctx) return;
-    const e = engine;
-    engine = null;
-    try {
-      e.gain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.08);
-      e.osc.stop(ctx.currentTime + 0.4);
-      e.osc2.stop(ctx.currentTime + 0.4);
-    } catch {
-      // ignore
-    }
-  },
-
-  /** read a short prompt aloud (small kids can't read yet) */
-  speak(text: string, lang: "de" | "bs") {
-    if (!enabled) return;
-    try {
-      // Android WebView has no speechSynthesis: the app injects a native TextToSpeech bridge instead
-      const native = nativeTts();
-      if (native) {
-        native.speak(text, lang);
-        return;
-      }
-      const synth = window.speechSynthesis;
-      if (!synth) return;
-      const prefixes = lang === "de" ? ["de"] : ["bs", "hr", "sr"];
-      const voices = synth.getVoices();
-      const voice = prefixes.map((p) => voices.find((v) => v.lang.toLowerCase().startsWith(p))).find(Boolean);
-      // voices loaded but none fits => stay silent instead of reading with a wrong accent
-      if (voices.length > 0 && !voice) return;
-
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = voice?.lang ?? (lang === "de" ? "de-DE" : "hr-HR");
-      if (voice) u.voice = voice;
-      u.rate = 0.9;
-      u.pitch = 1.25;
-      synth.cancel();
-      synth.speak(u);
-    } catch {
-      // ignore
-    }
-  },
+  stopVoice: cancelVoice,
 };

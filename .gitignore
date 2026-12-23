@@ -29,6 +29,11 @@ dist-ssr
 # Icon must end with two \r
 Icon
 
+# Local tooling and build output
+.tools/
+dist/
+.env.local
+mobile/.env
 
 # Thumbnails
 ._*

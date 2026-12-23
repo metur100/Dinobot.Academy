@@ -1,168 +1,169 @@
-import React, { useState, useCallback, useEffect } from "react";
-import { LangProvider, useLang } from "./data/LangContext";
-import { Mission } from "./data/gameData";
+import React, { useCallback, useEffect, useState } from "react";
+import { sounds } from "./audio/sound";
+import Celebration from "./components/Celebration";
 import HomeScreen from "./components/HomeScreen";
+import type { GameId, Mission } from "./data/content";
+import { LangProvider, useLang } from "./data/LangContext";
 import MemoryGame from "./games/MemoryGame";
-import PuzzleGame from "./games/PuzzleGame";
-import PhotoPuzzleGame from "./games/PhotoPuzzleGame";
-import RunnerGame from "./games/RunnerGame";
+import PicturePuzzleGame from "./games/PicturePuzzleGame";
+import AnimalSoundsGame from "./games/AnimalSoundsGame";
+import SyllableGardenGame from "./games/SyllableGardenGame";
+import CloudHopGame from "./games/CloudHopGame";
+import ColoringGame from "./games/ColoringGame";
 import FeedDinoGame from "./games/FeedDinoGame";
 import BalloonGame from "./games/BalloonGame";
-import ColoringGame from "./games/ColoringGame";
-import RoboCodeGame from "./games/RoboCodeGame";
-import AnimalSoundsGame from "./games/AnimalSoundsGame";
 import ShapeSorterGame from "./games/ShapeSorterGame";
 import LetterTrainGame from "./games/LetterTrainGame";
+import RoboCodeGame from "./games/RoboCodeGame";
 import MathRocketGame from "./games/MathRocketGame";
-import { sounds } from "./audio/sound";
-import StarRating from "./components/StarRating";
-import { Confetti } from "./components/Effects";
 
-const STORAGE_KEY = "dinobot-stars-v2";
-const load = (): Record<string, number> => {
+const STORAGE_KEY = "tala-stars-v1";
+
+const loadStars = (): Record<string, number> => {
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    if (!raw || typeof raw !== "object") return {};
+    return Object.fromEntries(
+      Object.entries(raw).filter(
+        (entry): entry is [string, number] => typeof entry[1] === "number" && Number.isFinite(entry[1])
+      )
+    );
   } catch {
     return {};
   }
 };
-const save = (data: Record<string, number>) => {
+
+const saveStars = (data: Record<string, number>) => {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch {}
+  } catch {
+    // Progress simply remains in memory if storage is unavailable.
+  }
 };
 
-/**
- * Every game gets this callback.
- * silent: true => only save the stars (milestone in a long game, the game shows its own effect)
- */
-export type CompleteFn = (stars: number, detail?: string, opts?: { silent?: boolean }) => void;
+export type CompleteFn = (stars: number, opts?: { silent?: boolean }) => void;
 export type GameProps = { onComplete: CompleteFn; onBack: () => void };
 
-type View = "home" | Mission["game"];
+type View = "home" | GameId;
 
 const Inner: React.FC = () => {
-  const { t } = useLang();
+  const { lang } = useLang();
   const [view, setView] = useState<View>("home");
-  const [missionId, setMissionId] = useState("");
-  const [stars, setStars] = useState<Record<string, number>>(load);
-  const [celebration, setCelebration] = useState(false);
-  const [confetti, setConfetti] = useState(0);
-  const [lastEarned, setLastEarned] = useState(0);
+  const [missionId, setMissionId] = useState<GameId>("memory");
+  const [stars, setStars] = useState<Record<string, number>>(loadStars);
+  const [celebration, setCelebration] = useState<{ game: GameId; stars: number } | null>(null);
+  const [playKey, setPlayKey] = useState(0);
+  const [soundOn, setSoundOn] = useState(sounds.isEnabled());
+  const [slowVoice, setSlowVoice] = useState(sounds.isSlowVoice());
+
+  const scrollTop = () => {
+    const root = document.getElementById("root");
+    if (root) root.scrollTo({ top: 0, behavior: "auto" });
+  };
+
+  useEffect(() => {
+    scrollTop();
+    if (view === "home") sounds.stopVoice();
+  }, [view]);
 
   const handleSelect = useCallback((m: Mission) => {
+    sounds.stopVoice();
     sounds.play("tap");
+    setCelebration(null);
     setMissionId(m.id);
-    setView(m.game);
+    setPlayKey((k) => k + 1);
+    setView(m.id);
   }, []);
 
   const handleComplete = useCallback<CompleteFn>(
-    (earned, _detail, opts) => {
-      setStars((prev) => {
-        if ((prev[missionId] ?? 0) >= earned) return prev;
-        const updated = { ...prev, [missionId]: earned };
-        save(updated);
-        return updated;
-      });
-
-      if (earned > 0 && !opts?.silent) {
-        setLastEarned(earned);
-        sounds.play("tada");
-        setConfetti(Date.now());
-        setCelebration(true);
+    (earned, opts) => {
+      const safe = Math.max(0, Math.min(3, Math.round(earned)));
+      if (safe > 0) {
+        setStars((prev) => {
+          if ((prev[missionId] ?? 0) >= safe) return prev;
+          const next = { ...prev, [missionId]: safe };
+          saveStars(next);
+          return next;
+        });
+      }
+      if (safe > 0 && !opts?.silent) {
+        setCelebration({ game: missionId, stars: safe });
       }
     },
     [missionId]
   );
 
-  // opening a game from further down the home list must not start scrolled down
-  useEffect(() => {
-    document.getElementById("root")?.scrollTo(0, 0);
-    if (view === "home") sounds.stopEngine();
-  }, [view]);
-
   const handleBack = useCallback(() => {
+    sounds.stopVoice();
     sounds.play("tap");
-    setCelebration(false);
+    setCelebration(null);
     setView("home");
   }, []);
+
+  const handleAgain = useCallback(() => {
+    sounds.stopVoice();
+    sounds.play("tap");
+    setCelebration(null);
+    setPlayKey((k) => k + 1);
+    scrollTop();
+  }, []);
+
+  const handleToggleSound = useCallback(() => {
+    const next = !soundOn;
+    if (!next) sounds.stopVoice();
+    sounds.setEnabled(next);
+    setSoundOn(next);
+    if (next) sounds.play("success");
+  }, [soundOn]);
+
+  const handleToggleSlowVoice = useCallback(() => {
+    const next = !slowVoice;
+    sounds.setSlowVoice(next);
+    setSlowVoice(next);
+    sounds.play("tap");
+    sounds.say("hello", lang);
+  }, [slowVoice, lang]);
+
   const gp: GameProps = { onComplete: handleComplete, onBack: handleBack };
 
   return (
     <>
-      <Confetti seed={confetti} emojis={["⭐", "🦖", "🎈"]} />
+      {view === "home" && (
+        <HomeScreen
+          missionStars={stars}
+          onSelect={handleSelect}
+          soundOn={soundOn}
+          onToggleSound={handleToggleSound}
+          slowVoice={slowVoice}
+          onToggleSlowVoice={handleToggleSlowVoice}
+        />
+      )}
+      {view === "memory" && <MemoryGame key={playKey} {...gp} />}
+      {view === "picturePuzzle" && <PicturePuzzleGame key={playKey} {...gp} />}
+      {view === "animals" && <AnimalSoundsGame key={playKey} {...gp} />}
+      {view === "syllable" && <SyllableGardenGame key={playKey} {...gp} />}
+      {view === "cloudHop" && <CloudHopGame key={playKey} {...gp} />}
+      {view === "coloring" && <ColoringGame key={playKey} {...gp} />}
+      {view === "feedDino" && <FeedDinoGame key={playKey} {...gp} />}
+      {view === "balloons" && <BalloonGame key={playKey} {...gp} />}
+      {view === "shapeSorter" && <ShapeSorterGame key={playKey} {...gp} />}
+      {view === "letterTrain" && <LetterTrainGame key={playKey} {...gp} />}
+      {view === "roboCode" && <RoboCodeGame key={playKey} {...gp} />}
+      {view === "mathRocket" && <MathRocketGame key={playKey} {...gp} />}
 
       {celebration && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 9999,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "rgba(0,0,0,0.75)",
-            backdropFilter: "blur(4px)",
-            padding: 16,
+        <Celebration
+          stars={celebration.stars}
+          game={celebration.game}
+          onAgain={handleAgain}
+          onHome={() => {
+            sounds.stopVoice();
+            sounds.play("tap");
+            setCelebration(null);
+            setView("home");
           }}
-        >
-          <div className="pop" style={{ textAlign: "center", width: "min(420px, 100%)" }}>
-            <div className="bounce" style={{ fontSize: "clamp(3.5rem, 12vw, 5rem)", marginBottom: 8 }}>
-              🎉
-            </div>
-
-            <h2
-              style={{
-                fontFamily: "Fredoka One,cursive",
-                fontSize: "clamp(1.8rem, 7vw, 2.4rem)",
-                background: "linear-gradient(135deg,#ff6b35,#ffe66d)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-                margin: 0,
-              }}
-            >
-              {t.claimStars}
-            </h2>
-
-            <div style={{ marginTop: 18, display: "flex", justifyContent: "center", transform: "scale(1.9)" }}>
-              <StarRating stars={lastEarned} />
-            </div>
-
-            <div style={{ height: 32 }} />
-
-            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-              <button className="btn btn-muted" style={{ minWidth: 120 }} onClick={() => setCelebration(false)}>
-                👍 OK
-              </button>
-              <button
-                className="btn btn-yellow"
-                style={{ minWidth: 120 }}
-                onClick={() => {
-                  setCelebration(false);
-                  setView("home");
-                }}
-              >
-                🏠 {t.academy}
-              </button>
-            </div>
-          </div>
-        </div>
+        />
       )}
-
-      {view === "home" && <HomeScreen missionStars={stars} onSelect={handleSelect} />}
-      {view === "memory" && <MemoryGame {...gp} />}
-      {view === "puzzle" && <PuzzleGame {...gp} />}
-      {view === "photoPuzzle" && <PhotoPuzzleGame {...gp} />}
-      {view === "runner" && <RunnerGame {...gp} />}
-      {view === "feedDino" && <FeedDinoGame {...gp} />}
-      {view === "balloons" && <BalloonGame {...gp} />}
-      {view === "coloring" && <ColoringGame {...gp} />}
-      {view === "roboCode" && <RoboCodeGame {...gp} />}
-      {view === "animals" && <AnimalSoundsGame {...gp} />}
-      {view === "shapeSorter" && <ShapeSorterGame {...gp} />}
-      {view === "letterTrain" && <LetterTrainGame {...gp} />}
-      {view === "mathRocket" && <MathRocketGame {...gp} />}
     </>
   );
 };
