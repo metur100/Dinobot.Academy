@@ -1,6 +1,6 @@
 # Fluent Emoji picture icons — credits and licence
 
-The 3.0 picture-word activities use **209 icons from Fluent Emoji (flat style)**. They turn the small SVG pictures into a consistent, readable visual vocabulary across 233 picture entries (including the existing shape and colour glyphs).
+The 3.0 picture-word activities use **209 icons from Fluent Emoji (flat style)**. They turn the small SVG pictures into a consistent, readable visual vocabulary across 233 picture entries (including the existing shape and colour glyphs). The Playroom redesign adds **26 further Fluent glyphs** in `public/icons/play/` for the big interface buttons and world-collage art (gear, speaker/mute, speaking head, arrows, play, restart, star, sparkles, home, pencil, letters and numbers); some arrow/play glyphs were stripped of their square tile and recoloured white for coloured buttons.
 
 - Upstream project: Microsoft Fluent Emoji — <https://github.com/microsoft/fluentui-emoji> (MIT).
 - npm package used for the source SVGs: `fluentui-emoji` **1.3.0** by Mohammad Abu Mattar — <https://www.npmjs.com/package/fluentui-emoji> (MIT).

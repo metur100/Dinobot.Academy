@@ -12,10 +12,10 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icons/*.png", "icons/icon.svg", "fonts/*.woff2"],
       manifest: {
-        name: "Learn & Play Kids: 100 Games",
-        short_name: "Learn & Play",
+        name: "Babblebee: Kids Speech Games",
+        short_name: "Babblebee",
         description:
-          "100 speech, language and early-learning games for ages 3–6 in ten clear categories. Offline, no ads, no accounts.",
+          "Speech therapy games for ages 3–6: speech sounds, mouth gym, listening, rhymes and words. Daily practice, offline, no ads, no accounts.",
         lang: "en",
         dir: "ltr",
         theme_color: "#FFF8EE",

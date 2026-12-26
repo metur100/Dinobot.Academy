@@ -4,7 +4,8 @@ import BuddyFace, { type BuddyId } from "../components/art/BuddyFace";
 import ObjectIcon from "../components/art/ObjectIcon";
 import CozyPause from "../components/CozyPause";
 import GameShell from "../components/GameShell";
-import { IconCheck, IconPlay, IconSound } from "../components/Icons";
+import { IconCheck, IconPlay } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import { ANIMALS, ANIMAL_QUIZ_LENGTH, MISSIONS, type AnimalId } from "../data/content";
 import { useLang } from "../data/LangContext";
 import type { GameProps } from "../App";
@@ -139,7 +140,7 @@ const AnimalSoundsGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
               aria-label={t.games.animals.play}
             >
               <span className="animal-call-ring" aria-hidden="true"><i /><i /><i /></span>
-              <IconSound on size={52} />
+              <PlayIcon name="speaker-high-volume" size={52} />
             </button>
             <div className="animal-quiz-grid">
               {current.options.map((id, i) => {

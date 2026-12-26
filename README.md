@@ -2,6 +2,8 @@
 
 **100 calm, one-screen learning games for ages 3–6**, in ten categories of ten, in English, German and Bosnian. Learn & Play is an original, ad-free, account-free app for little voices: listen, remember, match, sort, count, imagine and create.
 
+> **Playroom redesign (current):** the home screen is now a horizontal shelf of ten big illustrated worlds, each world opens a horizontal shelf of huge picture cards, and the games use large picture answers instead of small tiles. Thin line chrome was replaced with bold, colourful Fluent glyphs. Read the reference notes and measurements in [docs/PLAYROOM-REDESIGN.md](docs/PLAYROOM-REDESIGN.md).
+
 > **Brand note:** this project began as *Dinobot Academy*, then *Tala & Tiko*, then *Pippity*. The Tala & Tiko characters and original art remain. The store title is now **Learn & Play Kids: 100 Games**, chosen to match the way parents search for “learn and play kids games”. The name is not trademark-cleared; check availability before publishing.
 
 ![Learn & Play feature graphic](store/assets/feature-graphic-1024x500.png)
@@ -20,8 +22,8 @@ More store screenshots, icons and validated copy are in [store/](store). Android
 - **Clean animal voices.** The 12 real animal recordings now come from later, speech-free source sections; narrator numbers (“sixteen”, “eleven”, “twenty one”) are removed. Animal Voices plays only a real animal call on tap, never a spoken intro. See [docs/ANIMAL-SOUNDS.md](docs/ANIMAL-SOUNDS.md).
 - **Sound Train fixed:** no GameShell intro speech, so there is no broken/overlapping voice. The target word plays once, after 520 ms, with the normal voice clip.
 - **Balloon Pop redesigned:** balloons rise from the bottom; tapping pops one with a sparkle burst; the popped balloon and all old “surprise friend” remains disappear immediately. No ghost balloon is left behind.
-- **100% more motion/effects:** ambient floating shapes, animated icons and mascots, page/card entrances, hover/tap lift, correct/wrong pops and shakes, popping bursts, confetti on wins, a cheering mascot reaction, and reduced-motion support.
-- **Redesigned dense home:** 10 category cards on one screen (2×5) and 10 games per category on one screen (4 columns ×3 rows on phones, 5×2 on tablets). No scrolling.
+- **More motion/effects:** ambient floating shapes, animated icons and mascots, page/card entrances, hover/tap lift, correct/wrong pops and shakes, popping bursts, confetti on wins, a cheering mascot reaction, and reduced-motion support.
+- **Playroom layout:** a horizontal snap carousel of 10 big illustrated world cards; each world opens horizontally paged shelves of 4 huge game cards (the last page shows 2 even taller cards). Within games, quiz answers are now large 2×2-grid cards, count panels are big, Find-it is a 3×4 board of large pictures, memory fills the stage, and many more illustrations fill the available screen. No vertical page scrolling.
 - **Cleaner settings button:** a crisp line gear on a rounded pale square; new Help icon; sound state has distinct colour/icon.
 - **Android full-screen:** both the status bar and gesture/navigation bar are hidden on Android via `expo-status-bar` + `expo-navigation-bar`; bars are re-hidden after resume. A tiny cutout safety margin remains.
 - **Privacy fixed:** policy page links back to `./index.html` instead of a directory URL; hardware back on the policy page returns to the working app, so there is no “Couldn’t load”/Try again screen.
@@ -59,11 +61,12 @@ Data for all missions is in [src/data/expanded.ts](src/data/expanded.ts) and com
 ## One-screen design and motion
 
 - `#root`, home, category and game shells are **height-locked and non-scrolling**. Each game uses flex/grid sizing and `min-height: 0` so its board, controls and options fit the viewport.
-- Automated layout sweeps covered **all 100 games** at **390×688, 432×768, 360×640 and 768×1024**: root scroll height equals viewport height and no interactive control falls outside the viewport. (A 100-game sweep at each size.)
-- **Top bar in games:** home arrow, title + progress bar, restart, question-mark help (only where there is an intro to hear), settings. A deliberate tap on home opens the “Leave game?” card with Keep playing / Leave.
+- **Home and category screens use horizontal snap shelves**, so ten worlds and ten game cards stay big without a vertical wall of tiny tiles. Automated layout sweeps covered **all 100 games** at **390×688, 432×768, 360×640 and 768×1024**: root scroll height equals viewport height and no interactive control falls outside the viewport; horizontal carousel cards are allowed to sit off-screen inside their rail.
+- **Top bar in games:** back arrow, title + progress bar, restart, speaking-head help (only where there is an intro to hear), settings. A deliberate tap on back opens the “Leave game?” card with Keep playing / Leave.
 - **Motion layer:** ambient floating blobs/bubbles/hearts, icon bobs, mascot bounces, card pop-ins, burst particles on pops, success confetti, and a cheering Tiko reaction. `prefers-reduced-motion: reduce` hides the ambient and effects layers; CSS animations are lightweight.
 - **Sound toggle:** home top-bar speaker shows waves in green when on, a muted X on grey when off; it updates the stored preference and actual audio state. Settings has the same switch; generic game header has restart/help/settings, not a fake mute button.
 - All text and settings are in EN/DE/BS.
+- **Bold Fluent interface glyphs:** `public/icons/play/` holds 26 UI/category glyphs (gear, speaker, mute, speaking head, arrows, play, restart, star, sparkles, home, pencil, letters, numbers). Primary controls are large filled buttons with white arrows on colour; only tiny inline check marks and the original mascot/game art keep their drawn style.
 
 ## Voices, sounds and art
 
@@ -72,7 +75,7 @@ Data for all missions is in [src/data/expanded.ts](src/data/expanded.ts) and com
 - **Voice speed:** 0.85× slow / 1× normal / 1.15× fast from Settings.
 - **No praise-audio after taps.** Correct answers get a chime/sparkle; mistakes get a soft sound and another try. No automatic spoken intros; only target words where needed.
 - **No background music.** Sound effects are synthesised locally with Web Audio; animal calls and voices are short local MP3s.
-- Art: original SVG characters, puzzle scenes, mascots and colouring pictures, plus **209 MIT-licensed Fluent Emoji icons** for the new picture vocabulary. See [docs/FLUENT-EMOJI.md](docs/FLUENT-EMOJI.md). Fonts: Fredoka & Nunito under the SIL Open Font License.
+- Art: original SVG characters, puzzle scenes, mascots and colouring pictures, plus **209 MIT-licensed Fluent Emoji vocabulary pictures** and **26 Fluent interface/category glyphs**. See [docs/FLUENT-EMOJI.md](docs/FLUENT-EMOJI.md) and [docs/PLAYROOM-REDESIGN.md](docs/PLAYROOM-REDESIGN.md). Fonts: Fredoka & Nunito under the SIL Open Font License.
 
 **Voice licensing before a commercial store release:** the TTS clips were generated with `edge-tts` voices. Confirm your provider’s terms allow redistribution, or regenerate the pack with your own licensed voices. Instructions: edit `src/data/voice-source.json` (and `src/data/picto.json` for the picture map), then:
 
@@ -120,7 +123,7 @@ powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1
 ## Verification for this rework
 
 - `npx tsc --noEmit` root and mobile pass; `npm run build` passes; Expo Doctor results in the release notes.
-- Browser QA: **all 100 games open at 390×688, 432×768, 360×640 and 768×1024 with zero layout or console errors** in the sweep; 16/17 then 17/17 interaction scenarios complete to a 3-star celebration after fixing the sort final-piece lock. The tested engines include every quiz mode, themed memory, sorting, counting & comparing, spelling, find-it, rising pop (balloons, items, bubbles) and stickers.
+- Browser QA after the Playroom redesign: **all 100 games opened at 390×688, 432×768, 360×640 and 768×1024 with 0 layout problems and 0 console/page errors**; **17/17 engine playthroughs** reached a 3-star finish, covering every quiz mode, themed memory, sorting, counting & comparing, spelling, find-it, rising pop (balloons, items, bubbles) and stickers. A first pass caught and fixed wrapped compare prompts, tiny sort/sticker tray art, a blank pattern row and animal quiz cards that were too narrow. Store capture at all four viewports reported 0 errors.
 - Audio QA: animal opening makes no voice request; tapping an animal requests only its `/audio/animals/…mp3`; Sound Train makes exactly one `/audio/voice/en/word.apple.mp3` request in its first 2.4 s (no intro clip); sound toggle class and stored preference switch; privacy link/hardware back both land on the working home page.
 - Animal clips rebuilt from clean sections; Vosk ASR checked that the four reported clips no longer contain number slates. `docs/ANIMAL-SOUNDS.md` records the windows.
 - Android emulator and final APK results: see [release/README.md](release/README.md).
@@ -153,8 +156,8 @@ public/
   privacy.html             trilingual privacy policy (contact filled)
 src/
   App.tsx                  category/game routing, stars, settings, celebration, effects
-  index.css, game-styles.css, expansion.css   design system + generic engines + motion layer
-  components/              GameShell (exit confirm/settings/back), HomeScreen, SettingsPanel, Picto, EffectsLayer, art
+  index.css, game-styles.css, expansion.css, playroom.css   design system + generic engines + motion layer + Playroom redesign
+  components/              GameShell (exit confirm/settings/back), HomeScreen world/game shelves, SettingsPanel, Picto, PlayIcon, EffectsLayer, art
   games/                   original game components + QuizGame, MemoryThemeGame, SortGame, CountGame, SpellGame, FindGame, RisingPopGame, StickerSceneGame
   data/                    content, expanded catalogue, i18n (EN/DE/BS), picto.json, voice source + manifest
   audio/sound.ts           voice, real animal audio, instruments, Web Audio SFX + feedback events
@@ -162,7 +165,7 @@ src/
 scripts/                   web + voice + APK + store asset generation
 mobile/                    Expo WebView shell + Android config plugin
 store/                     store copy, screenshots, icons, publishing guide
-docs/                      launch notes, content redesign, animal and icon credits
+docs/                      launch notes, content redesign, Playroom redesign notes, animal and icon credits
 release/                   built APK + release README
 ```
 

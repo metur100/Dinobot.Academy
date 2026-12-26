@@ -3,7 +3,7 @@ import { sounds } from "../audio/sound";
 import BuddyFace from "../components/art/BuddyFace";
 import CozyPause from "../components/CozyPause";
 import GameShell from "../components/GameShell";
-import { IconSound } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import { ECHO_PADS, ECHO_ROUNDS, MISSIONS } from "../data/content";
 import { useLang } from "../data/LangContext";
 import type { GameProps } from "../App";
@@ -158,7 +158,7 @@ const EchoPalsGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
             if (!pause) playSequence(sequence);
           }}
         >
-          <IconSound on size={21} /> {t.games.echo.again}
+          <PlayIcon name="speaker-high-volume" /> {t.games.echo.again}
         </button>
       </div>
       {pause && (

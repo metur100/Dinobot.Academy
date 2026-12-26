@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
 import GameShell from "../components/GameShell";
 import Picto from "../components/Picto";
-import { IconCheck, IconSound } from "../components/Icons";
+import { IconCheck } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import type { GameProps } from "../App";
 import type { Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
@@ -66,7 +67,7 @@ const FindGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
     <GameShell mission={mission} current={roundIndex + 1} total={roundsCount} onBack={onBack}>
       <div className="find-stage">
         <button type="button" className="find-prompt" onClick={() => { sounds.play("tap"); sounds.say(`word.${round.target}`, lang); }} aria-label={t.generic.listen}>
-          <span className="find-prompt-icon"><IconSound on size={26} /></span>
+          <span className="find-prompt-icon"><PlayIcon name="speaker-high-volume" size={26} /></span>
           <span>{t.generic.find}</span>
           <strong>{word(round.target)}</strong>
         </button>

@@ -2,19 +2,19 @@
 
 ## LearnAndPlay-3.0.0.apk
 
-Store upload kit: `release/LearnAndPlay-store-package-3.0.0.zip` (24.5 MB, contents of `store/`: listing copy, 32 screenshots, icons, feature graphic and publishing guide).
+Store upload kit: `release/LearnAndPlay-store-package-3.0.0.zip` (34.6 MB, contents of `store/`: listing copy, 32 new Playroom screenshots, icons, feature graphic and publishing guide).
 
 | | |
 |---|---|
 | File | `release/LearnAndPlay-3.0.0.apk` |
-| Size | **52.0 MiB** (54,526,912 bytes) |
-| SHA-256 | `637366F9650EE7A122CA14B328198ABE6949F5F273267BDECBE61FFBF0EE79E4` |
+| Size | **52.0 MiB** (54,548,237 bytes) |
+| SHA-256 | `85565CEC83310C9B92E058D4E3A3D2D2CD253A15F21A91E84962F8C365054664` |
 | Package | `com.learnandplay.kids` (placeholder — own it before publishing) |
 | App label | Learn & Play |
 | Version | **3.0.0** (versionCode **3**) |
 | Android | minSdk **24** (Android 7.0) · targetSdk 36 · compileSdk 37 |
 | Native ABIs | `arm64-v8a`, `armeabi-v7a`, `x86_64` |
-| Embedded web files | **1,055**, including **801** voice clips, **12** real animal recordings and **209** Fluent Emoji icons |
+| Embedded web files | **1,081**, including **801** voice clips, **12** real animal recordings, **209** Fluent vocabulary icons and **26** Playroom interface/category glyphs |
 | Permissions | **None for users.** Only the auto-generated signature-level `com.learnandplay.kids.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` exists; there is **no INTERNET, storage, microphone, location, overlay or vibration permission**. |
 | Signature | APK Signature Scheme **v2 valid** — `CN=Android Debug` local debug keystore (cert SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c`) |
 
@@ -37,6 +37,7 @@ The package (`com.learnandplay.kids`) is new in 3.0. The older 2.0 test package 
 - Offline mode by default on Android: `file:///android_asset/web/index.html` (no server, no network). The full web app and audio are bundled — no first-launch download.
 - Dense 10-category home and 10-game category grid, new generic quiz/memory/sort/count/spell/find/pop/sticker engines, and all 14 original custom games.
 - **Full-screen Android:** `expo-navigation-bar` hides the gesture/navigation bar, `expo-status-bar` hides the status bar, and both are re-hidden after resume. Only a small cutout safety margin is kept.
+- **Playroom redesign (current bytes):** home is a horizontal snap carousel of ten large illustrated world cards with pager dots/arrows; each world opens a horizontal shelf of huge picture-led game cards (4 per page, 2 taller cards on the last page); quiz answers, count panels, Find-it boards, memory cards, sort trays, stickers and Animal Voices faces are much larger. Thin line chrome was replaced with bold colourful Fluent buttons; full-page colours follow each category.
 - **Quiet openings:** no automatic spoken game intros. Animal Voices opens silently and uses real animal-only recordings; Sound Train plays only its target word once.
 - **Rising Balloon Pop:** balloons float upward from the bottom and pop with a sparkle burst; popped balloons leave no ghost/surprise behind.
 - **More effects:** ambient shapes, animated mascots/icons, card pops, correct/wrong feedback, success bursts, confetti, reduced-motion support.
@@ -46,22 +47,28 @@ The package (`com.learnandplay.kids`) is new in 3.0. The older 2.0 test package 
 
 Test device: **Android 17 x86_64 emulator** (`Pixel_10_Pro_XL`, 1080×1920, Android WebView 149), **airplane mode ON**, default Android animation scales (the temporary animation-scale=0 used during setup was restored before the balloon test). Installed the APK above and launched `com.learnandplay.kids/.MainActivity` on the primary display. The emulator was woken/unlocked before the final capture.
 
-- App launches to the new **full-screen home** with all 10 categories and 10 games each visible; no status bar, gesture bar or page scroll. The home screenshot fills the full 1080×1920 frame down to the rounded corners.
-- Opened **Animals & Nature**: 10 game tiles visible in a 4/4/2 grid, 10 accessibility labels with “0 / 3 Stars”, all images loaded after the first frame.
-- Opened **Animal Voices**: all 12 animals and the Find button fit one screen with fullscreen layout, title/progress and Help (question-mark) + Settings icons. Opens on the meet grid (no person speaking in the audio QA; see web tests).
+- App launches to the new **full-screen Playroom home**: a huge illustrated world card with a peek of the next world, ten pager dots, pager arrows and no status/gesture bars. The screenshot fills 1080×1920.
+- A native horizontal **swipe** on the world card shelf centred the **Animals & Nature** card (accessibility bounds confirmed it); tapping the pager dot and card also works. Tapping that card opens the game shelf with the title, 10 Games, stars, pager and 10 accessibility labels ending “0 / 3 Stars”. A native horizontal swipe on the game shelf moved to page 2 with **Birds & Critters, Animal Shadows, Animal Pairs, Farm or Ocean?** visible. First Words and Brain & Fun shelves were also opened.
+- Opened **Animal Voices**: 12 larger animal faces in a 3×4 grid + the Find button fit one screen with the new chrome. Opens on the meet grid (no person speaking in the audio QA; see web tests).
 - Hardware **Back** in Animal Voices opened the “Leave game?” dialog with Keep playing / Leave. Choosing Leave returned to the Animals & Nature category; Back again returned to the root 10-category home.
-- Opened **Settings** from home: EN/DE/BS language cards, Sound On switch, Slow/Normal/Fast, For grown-ups, Privacy policy; all fit one panel with the clean new gear button.
+- Opened **First Words → Fruits** on Android: the new two-column big picture cards fill the screen, with the star-struck listening buddy and large speaker button. The 3-option layout and two-line title rendering fit 1080×1920.
+- Opened **Settings** from home: EN/DE/BS language cards, Sound On switch, Slow/Normal/Fast, For grown-ups, Privacy policy; all fit one panel with the new gear/speaker glyphs.
 - Opened **Privacy policy** from Settings: page shows `certidevelopment@gmail.com` and “Back to the app”. Android hardware Back returned to the working home (no couldn’t-load/error/Try again screen).
-- Opened **Brain & Fun → Balloon Pop**: balloons rise from the bottom (screenshot), a tap on the moving field produced sparkle bursts and visible progress dots, and multiple balloons disappeared as they were popped. The pop screenshot shows burst particles and remaining balloons; no old balloon-surprise icons are left behind.
+- Opened **Brain & Fun → Balloon Pop**: balloons rise from the bottom (screenshot), and after tapping across the moving field several balloons disappeared and the bottom progress dots filled. No old balloon-surprise icons are left behind.
 - `apksigner verify --print-certs` → v2 valid; `aapt dump badging` → package `com.learnandplay.kids`, versionCode 3, versionName 3.0.0, minSdk 24, targetSdk 36, native-code arm64-v8a/armeabi-v7a/x86_64, label “Learn & Play”; permission dump → no user/Internet permissions.
-- ZIP inspection → **1,055** embedded web files, **801** voice MP3s, **12** animal MP3s, **209** Fluent icons; embedded `privacy.html` contains the new contact, `./index.html` back link and hardware-back script; embedded index title contains “Learn & Play”.
+- ZIP inspection → **1,081** embedded web files, **801** voice MP3s, **12** animal MP3s, **209** Fluent vocabulary icons, **26** Playroom glyphs and the `world-card` UI bundle; embedded `privacy.html` contains the new contact, `./index.html` back link and hardware-back script; embedded index title contains “Learn & Play”.
 
 Evidence screenshots (captured from this APK on the emulator, airplane mode):
 
-- [Home — offline fullscreen](../docs/android/home-offline.png)
+- [Home — Playroom world shelf, offline fullscreen](../docs/android/home-offline.png)
+- [An illustrated world card](../docs/android/home-worlds.png)
+- [A world's big-card game shelf](../docs/android/category-animals.png)
+- [Second page of the game shelf after a horizontal swipe](../docs/android/category-animals-page2.png)
+- [First Words game shelf](../docs/android/category-words.png)
+- [Big picture quiz on Android](../docs/android/quiz-fruits.png)
 - [Animal Voices](../docs/android/animal-voices.png)
 - [Rising Balloon Pop](../docs/android/rising-balloons.png)
-- [Balloon pop burst / progress](../docs/android/balloon-pop-burst.png)
+- [Balloon Pop progress after pops](../docs/android/balloon-pop-progress.png)
 - [Settings](../docs/android/settings.png)
 - [Leave game confirmation](../docs/android/leave-game.png)
 - [Privacy policy](../docs/android/privacy.png)
@@ -69,9 +76,9 @@ Evidence screenshots (captured from this APK on the emulator, airplane mode):
 
 Web-side verification (the same bundle was then embedded by the build script; see below):
 
-- `npx tsc --noEmit` root and mobile pass; `npm run build` passes; **Expo Doctor 20/20**; the final APK build log reports BUILD SUCCESSFUL in 5m15s.
-- **100-game layout sweep at 390×688, 432×768, 360×640 and 768×1024:** each sweep opened every category and all 100 games; **0 layout problems, 0 console/page errors**; root scroll height always equals the viewport.
-- Automated interactions: 16/17 scenarios initially passed; the one failure exposed a sort-game lock before the final piece. After removing that lock, sort passed (3/3 stars) and the complete set is **17/17**. Covered: every quiz mode (word, initial, letter, shadow, odd, pattern), themed memory, sorting, count, compare-more/less, spell, find, pop-balloons/items/bubbles, and stickers.
+- `npx tsc --noEmit` root and mobile pass; `npm run build` passes; **Expo Doctor 20/20**; the final Playroom APK build log reports BUILD SUCCESSFUL in 6m9s.
+- **100-game layout sweep at 390×688, 432×768, 360×640 and 768×1024 after the redesign:** each sweep opened every world and all 100 games through the new shelves; **0 layout problems, 0 console/page errors**; root scroll height always equals the viewport. Horizontal shelf cards intentionally sit off-screen inside their scroll rail.
+- **17/17 engine playthroughs** reached a 3-star finish on the redesigned UI: every quiz mode (word, initial, letter, shadow, odd, pattern), themed memory, sorting, count, compare-more/less, spell, find, pop-balloons/items/bubbles, and stickers.
 - Audio QA: Sound toggle changes class, accessible label and stored preference; opening Animal Voices makes **no voice or animal request**; tapping an animal requests `/audio/animals/cow.mp3` only; Sound Train requests exactly **one** `/audio/voice/en/word.apple.mp3` in its first 2.4 s (no intro clip); Privacy link and hardware-back bridge both land on the working home.
 - Voice pack: 801 clips (267 per language = 21 lines + 10 numbers + 236 vocab, all present); 12 CC0 animal recordings rebuilt from clean source sections; local Vosk ASR scan confirmed the reported number slates are gone.
 - New picture vocabulary: 227 picto mappings / 209 Fluent SVGs, all referenced vocab, icons and configs validated.

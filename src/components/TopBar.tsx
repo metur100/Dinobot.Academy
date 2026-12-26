@@ -1,27 +1,39 @@
 import React from "react";
 import { sounds } from "../audio/sound";
 import { useLang } from "../data/LangContext";
-import { BrandMark } from "./art/Mascots";
-import { IconSettings, IconSound } from "./Icons";
+import { APP_TEXT } from "../data/appText";
+import PlayIcon from "./PlayIcon";
+import Picto from "./Picto";
 
 interface Props {
   soundOn: boolean;
   onToggleSound: () => void;
   onOpenSettings: () => void;
+  streak?: number;
 }
 
-const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings }) => {
-  const { t } = useLang();
+export const BrandBee: React.FC<{ className?: string }> = ({ className }) => (
+  <span className={`bb-brand-mark ${className ?? ""}`} aria-hidden="true"><Picto token="f:honeybee" /></span>
+);
+
+const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings, streak }) => {
+  const { t, lang } = useLang();
+  const a = APP_TEXT[lang];
   return (
-    <header className="topbar">
-      <div className="brand" aria-label={`${t.brand.name} — ${t.brand.tagline}`}>
-        <BrandMark className="brand-mark" />
+    <header className="topbar bb-topbar">
+      <div className="brand" aria-label={`${a.brand.name} — ${a.brand.tagline}`}>
+        <BrandBee />
         <div className="brand-copy">
-          <span className="brand-name">{t.brand.name}</span>
-          <span className="brand-tagline">{t.brand.tagline}</span>
+          <span className="brand-name">{a.brand.name}</span>
+          <span className="brand-tagline">{a.brand.tagline}</span>
         </div>
       </div>
       <div className="topbar-actions">
+        {streak !== undefined && (
+          <span className={`bb-streak${streak > 0 ? " is-on" : ""}`} aria-label={streak > 0 ? `${streak} ${a.home.streak}` : a.home.streakStart} title={streak > 0 ? `${streak} ${a.home.streak}` : a.home.streakStart}>
+            <Picto token="fire" /> <b>{streak}</b>
+          </span>
+        )}
         <button
           type="button"
           className={`icon-button sound-toggle ${soundOn ? "is-on" : "is-off"}`}
@@ -30,7 +42,7 @@ const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings }) => 
           aria-pressed={soundOn}
           title={soundOn ? t.topbar.soundOn : t.topbar.soundOff}
         >
-          <IconSound on={soundOn} size={23} />
+          <PlayIcon name={soundOn ? "speaker-high-volume" : "muted-speaker"} />
         </button>
         <button
           type="button"
@@ -39,7 +51,7 @@ const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings }) => 
           aria-label={t.topbar.settings}
           title={t.topbar.settings}
         >
-          <IconSettings size={24} />
+          <PlayIcon name="gear" />
         </button>
       </div>
     </header>

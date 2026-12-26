@@ -2,13 +2,17 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
 import GameShell from "../components/GameShell";
 import Picto from "../components/Picto";
-import { IconCheck, IconSound } from "../components/Icons";
+import { IconCheck } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import type { GameProps } from "../App";
 import type { Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
 import { shuffle } from "../utils/shuffle";
+import { ListenBuddy } from "../components/GameBits";
+import { APP_TEXT } from "../data/appText";
+import { RHYME_PAIRS } from "../data/speech";
 
-type Mode = "word" | "shadow" | "initial" | "letter" | "odd" | "pattern";
+type Mode = "word" | "shadow" | "initial" | "letter" | "odd" | "pattern" | "pair" | "rhyme";
 interface Config { mode: Mode; items?: string[]; symbols?: string[]; groups?: string[][]; rounds?: number; options?: number; }
 interface Round { target?: string; correct: string; options: string[]; seq?: string[]; }
 
@@ -19,6 +23,20 @@ function buildRounds(config: Config, lang: "en" | "de" | "bs", vocab: Record<str
   const optionCount = config.options ?? 3;
   const out: Round[] = [];
 
+  if (config.mode === "pair" || config.mode === "rhyme") {
+    const pairs = shuffle([...RHYME_PAIRS[lang]]);
+    const count = Math.min(requested, pairs.length);
+    for (let r = 0; r < count; r++) {
+      const [x, y] = Math.random() < 0.5 ? pairs[r] : [pairs[r][1], pairs[r][0]];
+      if (config.mode === "pair") {
+        out.push({ target: x, correct: x, options: shuffle([x, y]) });
+      } else {
+        const others = shuffle(pairs.filter((_, i) => i !== r).flat()).slice(0, 2);
+        out.push({ target: x, correct: y, options: shuffle([y, ...others]) });
+      }
+    }
+    return out;
+  }
   if (config.mode === "letter") {
     const symbols = config.symbols ?? ["A", "B", "C", "D", "E", "F", "G", "H"];
     const order = shuffle([...symbols]);
@@ -87,6 +105,7 @@ function buildRounds(config: Config, lang: "en" | "de" | "bs", vocab: Record<str
 
 const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComplete, onBack }) => {
   const { t, lang } = useLang();
+  const a = APP_TEXT[lang];
   const config = mission.config as Config;
   const vocab = useLangVocab();
   const rounds = useMemo(() => buildRounds(config, lang, vocab), [config, lang, vocab]);
@@ -104,7 +123,7 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
   useEffect(() => {
-    if (!round || (mode !== "word" && mode !== "initial") || !round.target) return;
+    if (!round || (mode !== "word" && mode !== "initial" && mode !== "pair" && mode !== "rhyme") || !round.target) return;
     const id = window.setTimeout(() => sounds.say(`word.${round.target}`, lang), 470);
     return () => window.clearTimeout(id);
   }, [roundIndex, mode, lang, round]);
@@ -127,6 +146,7 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
     setLocked(true);
     setCorrect(option);
     sounds.play("success");
+    if (mode === "rhyme") later(() => sounds.sayKeys([`word.${round.target}`, `word.${option}`], lang, 250), 250);
     sounds.play("sparkle");
     const nextIndex = roundIndex + 1;
     if (nextIndex >= rounds.length) {
@@ -141,14 +161,30 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
   };
 
   const renderPrompt = () => {
-    if (mode === "word") {
-      return <button type="button" className="quiz-listen" onClick={replay} aria-label={t.generic.listen}><span className="quiz-listen-ring" /><IconSound on size={46} /></button>;
+    if (mode === "word" || mode === "pair") {
+      return (
+        <div className="bb-quiz-ask">
+          <ListenBuddy onClick={replay} label={t.generic.listen} />
+          {mode === "pair" && <span className="bb-quiz-ask-text">{a.game.whichHeard}</span>}
+        </div>
+      );
+    }
+    if (mode === "rhyme") {
+      return (
+        <div className="bb-quiz-ask bb-quiz-ask--rhyme">
+          <span className="quiz-target-picture"><Picto id={round.target} /></span>
+          <div className="bb-quiz-ask-side">
+            <ListenBuddy onClick={replay} label={t.generic.listen} small />
+            <span className="bb-quiz-ask-text">{a.game.whichRhymes}</span>
+          </div>
+        </div>
+      );
     }
     if (mode === "initial") {
       return (
         <div className="quiz-initial-prompt">
           <span className="quiz-target-picture"><Picto id={round.target} /></span>
-          <button type="button" className="quiz-listen quiz-listen--small" onClick={replay} aria-label={t.generic.listen}><IconSound on size={28} /></button>
+          <button type="button" className="quiz-listen quiz-listen--small" onClick={replay} aria-label={t.generic.listen}><PlayIcon name="speaker-high-volume" /></button>
         </div>
       );
     }
@@ -164,7 +200,7 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
   };
 
   return (
-    <GameShell mission={mission} current={roundIndex + 1} total={rounds.length} onBack={onBack}>
+    <GameShell mission={mission} current={roundIndex + 1} total={rounds.length} onBack={onBack} introKey={mode === "pair" ? "ins.pair" : mode === "rhyme" ? "ins.rhyme" : undefined}>
       <div className={`quiz-stage quiz-stage--${mode}`}>
         <div className="quiz-prompt">{renderPrompt()}</div>
         <div className={`quiz-options quiz-options--${textOptions ? "text" : "picture"} quiz-options--count-${round.options.length}`}>

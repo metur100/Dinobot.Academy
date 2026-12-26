@@ -3,7 +3,8 @@ import { sounds } from "../audio/sound";
 import ObjectIcon from "../components/art/ObjectIcon";
 import CozyPause from "../components/CozyPause";
 import GameShell from "../components/GameShell";
-import { IconCheck, IconSound } from "../components/Icons";
+import { IconCheck } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import { LETTER_DISTRACTORS, MISSIONS, getLetterTrains } from "../data/content";
 import { useLang } from "../data/LangContext";
 import type { GameProps } from "../App";
@@ -116,7 +117,7 @@ const LetterTrainGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
           <span className="train-word-art"><ObjectIcon name={current.vocab as any} /></span>
           <span className="train-word-copy">
             <strong>{word(current.vocab)}</strong>
-            <span className="train-word-speaker"><IconSound on size={20} /> {t.games.letterTrain.listen}</span>
+            <span className="train-word-speaker"><PlayIcon name="speaker-high-volume" size={20} /> {t.games.letterTrain.listen}</span>
           </span>
         </button>
 

@@ -17,9 +17,9 @@ This is the **Learn & Play 3.0** store package: **Learn & Play Kids: 100 Games**
 | `screenshots/apple-phone/` | App Store — iPhone 6.7-inch | 8 | 1290 × 2796 |
 | `screenshots/apple-tablet/` | App Store — iPad 12.9-inch | 8 | 2048 × 2732 |
 
-Order: `01-home`, `02-categories`, `03-animal-voices`, `04-first-words`, `05-numbers`, `06-letters`, `07-balloon-pop`, `08-settings`.
+Order: `01-home`, `02-categories`, `03-animal-voices`, `04-first-words`, `05-numbers`, `06-find-it`, `07-balloon-pop`, `08-settings`.
 
-All frames use real screenshots of the current 100-game build (English UI, with example stars for a friendly preview). They show the 10-category home screen, ten games in a category, real animal calls, First Words, counting, word building, the new rising Balloon Pop and grown-up settings.
+All frames use real screenshots of the current 100-game build (English UI, with example stars for a friendly preview). They show the new illustrated world carousel, a big-card game shelf, Animal Voices, First Words, counting, Find It, the rising Balloon Pop and grown-up settings.
 
 ## Assets
 

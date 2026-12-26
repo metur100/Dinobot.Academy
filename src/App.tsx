@@ -1,10 +1,16 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "./audio/sound";
+import { releaseMic } from "./audio/mic";
 import Celebration from "./components/Celebration";
 import { GameChromeContext, type GameChrome } from "./components/GameShell";
 import HomeScreen from "./components/HomeScreen";
 import SettingsPanel from "./components/SettingsPanel";
 import EffectsLayer, { AmbientLayer } from "./components/EffectsLayer";
+import BottomNav, { type Tab } from "./components/BottomNav";
+import StickerAlbum from "./components/StickerAlbum";
+import BadgesScreen from "./components/BadgesScreen";
+import ParentsCorner from "./components/ParentsCorner";
+import GiftModal from "./components/GiftModal";
 import QuizGame from "./games/QuizGame";
 import MemoryThemeGame from "./games/MemoryThemeGame";
 import SortGame from "./games/SortGame";
@@ -13,8 +19,20 @@ import SpellGame from "./games/SpellGame";
 import FindGame from "./games/FindGame";
 import RisingPopGame from "./games/RisingPopGame";
 import StickerSceneGame from "./games/StickerSceneGame";
-import { MISSIONS, type GameId, type GroupId, type Mission } from "./data/content";
+import SayItGame from "./games/SayItGame";
+import SoundSpotGame from "./games/SoundSpotGame";
+import SoundHuntGame from "./games/SoundHuntGame";
+import MouthGymGame from "./games/MouthGymGame";
+import BlowGame from "./games/BlowGame";
+import SyllableDrumGame from "./games/SyllableDrumGame";
+import ShoppingListGame from "./games/ShoppingListGame";
+import WhereIsGame from "./games/WhereIsGame";
+import { findMission, type GameId, type GroupId, type Mission } from "./data/content";
 import { LangProvider, useLang } from "./data/LangContext";
+import {
+  claimDaily, completeGame, loadProgress, resetProgress, saveProgress, dailyPlan,
+  type Practice, type Progress, type Reward,
+} from "./data/progress";
 import MemoryGame from "./games/MemoryGame";
 import PicturePuzzleGame from "./games/PicturePuzzleGame";
 import AnimalSoundsGame from "./games/AnimalSoundsGame";
@@ -30,69 +48,50 @@ import MathRocketGame from "./games/MathRocketGame";
 import CloudHopGame from "./games/CloudHopGame";
 import StickerStudioGame from "./games/StickerStudioGame";
 
-const STORAGE_KEY = "learnplay-stars-v3";
-
-const loadStars = (): Record<string, number> => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-    if (!raw || typeof raw !== "object") return {};
-    return Object.fromEntries(
-      Object.entries(raw).filter(
-        (entry): entry is [string, number] => typeof entry[1] === "number" && Number.isFinite(entry[1])
-      )
-    );
-  } catch {
-    return {};
-  }
-};
-
-const saveStars = (data: Record<string, number>) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    // Progress remains in memory when storage is unavailable.
-  }
-};
-
-export type CompleteFn = (stars: number, opts?: { silent?: boolean }) => void;
+export type CompleteFn = (stars: number, opts?: { silent?: boolean; practice?: Practice }) => void;
 export type GameProps = { onComplete: CompleteFn; onBack: () => void };
 
-type View = "home" | GameId;
+type View = "tabs" | "game";
 
 const Inner: React.FC = () => {
   const { lang } = useLang();
-  const [view, setView] = useState<View>("home");
+  const [view, setView] = useState<View>("tabs");
+  const [tab, setTab] = useState<Tab>("play");
   const [missionId, setMissionId] = useState<GameId>("memory");
   const [category, setCategory] = useState<GroupId | null>(null);
-  const [stars, setStars] = useState<Record<string, number>>(loadStars);
-  const [celebration, setCelebration] = useState<{ game: GameId; stars: number } | null>(null);
+  const [soundId, setSoundId] = useState<string | null>(null);
+  const [progress, setProgressState] = useState<Progress>(loadProgress);
+  const [celebration, setCelebration] = useState<{ game: GameId; reward: Reward } | null>(null);
+  const [gift, setGift] = useState<{ sticker: string | null; badges: string[] } | null>(null);
   const [playKey, setPlayKey] = useState(0);
   const [soundOn, setSoundOn] = useState(sounds.isEnabled());
   const [voiceSpeed, setVoiceSpeed] = useState(sounds.getVoiceSpeed());
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [backSignal, setBackSignal] = useState(0);
+  const progressRef = useRef(progress);
 
-  const scrollTop = () => document.getElementById("root")?.scrollTo({ top: 0, behavior: "auto" });
+  const setProgress = useCallback((next: Progress) => {
+    progressRef.current = next;
+    setProgressState(next);
+    saveProgress(next);
+  }, []);
 
   useEffect(() => {
-    scrollTop();
-    if (view === "home") sounds.stopVoice();
+    if (view !== "game") { sounds.stopVoice(); releaseMic(); }
   }, [view]);
 
   // Android hardware-back bridge and Escape-like return from any view.
   useEffect(() => {
     const onRequestBack = () => {
-      if (settingsOpen) {
-        setSettingsOpen(false);
-      } else if (view !== "home") {
-        setBackSignal((n) => n + 1);
-      } else {
-        window.dispatchEvent(new Event("tala-home-back"));
-      }
+      if (settingsOpen) setSettingsOpen(false);
+      else if (gift) setGift(null);
+      else if (view === "game") setBackSignal((n) => n + 1);
+      else if (tab !== "play") setTab("play");
+      else window.dispatchEvent(new Event("tala-home-back"));
     };
     window.addEventListener("tala-request-back", onRequestBack);
     return () => window.removeEventListener("tala-request-back", onRequestBack);
-  }, [view, settingsOpen]);
+  }, [view, settingsOpen, tab, gift]);
 
   const handleSelect = useCallback((m: Mission) => {
     sounds.stopVoice();
@@ -100,30 +99,29 @@ const Inner: React.FC = () => {
     setSettingsOpen(false);
     setMissionId(m.id);
     setPlayKey((k) => k + 1);
-    setView(m.id);
-    scrollTop();
+    setView("game");
   }, []);
 
   const handleComplete = useCallback<CompleteFn>(
     (earned, opts) => {
       const safe = Math.max(0, Math.min(3, Math.round(earned)));
-      if (safe > 0) {
-        setStars((prev) => {
-          if ((prev[missionId] ?? 0) >= safe) return prev;
-          const next = { ...prev, [missionId]: safe };
-          saveStars(next);
-          return next;
-        });
+      const current = progressRef.current;
+      if (opts?.silent) {
+        // Mid-game milestones only keep the best stars; the real finish counts the play.
+        if (safe > (current.stars[missionId] ?? 0)) setProgress({ ...current, stars: { ...current.stars, [missionId]: safe } });
+        return;
       }
-      if (safe > 0 && !opts?.silent) setCelebration({ game: missionId, stars: safe });
+      const { next, reward } = completeGame(current, missionId, Math.max(1, safe), lang, opts?.practice);
+      setProgress(next);
+      setCelebration({ game: missionId, reward });
     },
-    [missionId]
+    [missionId, lang, setProgress]
   );
 
   const handleBack = useCallback(() => {
     sounds.stopVoice();
     setCelebration(null);
-    setView("home");
+    setView("tabs");
   }, []);
 
   const handleAgain = useCallback(() => {
@@ -131,7 +129,6 @@ const Inner: React.FC = () => {
     sounds.play("tap");
     setCelebration(null);
     setPlayKey((k) => k + 1);
-    scrollTop();
   }, []);
 
   const handleToggleSound = useCallback(() => {
@@ -157,29 +154,54 @@ const Inner: React.FC = () => {
     sounds.play("tap");
     setCelebration(null);
     setPlayKey((k) => k + 1);
-    scrollTop();
   }, []);
 
   const openSettings = useCallback(() => setSettingsOpen(true), []);
+
+  const openGift = useCallback(() => {
+    const { next, sticker, badges } = claimDaily(progressRef.current, lang);
+    if (next === progressRef.current) return;
+    setProgress(next);
+    sounds.play("finish");
+    setGift({ sticker, badges });
+  }, [lang, setProgress]);
 
   const chrome = useMemo<GameChrome>(
     () => ({ onRestart: handleRestart, openSettings, backSignal }),
     [handleRestart, openSettings, backSignal]
   );
 
+  // The next unfinished daily activity, offered from the celebration card.
+  const nextDaily = useMemo(() => {
+    if (!celebration) return null;
+    const done = progress.daily.done;
+    return dailyPlan(lang).find((m) => !done.includes(m.id) && m.id !== celebration.game) ?? null;
+  }, [celebration, progress.daily.done, lang]);
+
   const gp: GameProps = { onComplete: handleComplete, onBack: handleBack };
-  const currentMission = MISSIONS.find((m) => m.id === missionId);
+  const currentMission = findMission(missionId);
   const game = (() => {
-    if (!currentMission) return null;
+    if (!currentMission || view !== "game") return null;
     const props = { ...gp, mission: currentMission };
-    if (currentMission.engine === "quiz") return <QuizGame key={playKey} {...props} />;
-    if (currentMission.engine === "memory") return <MemoryThemeGame key={playKey} {...props} />;
-    if (currentMission.engine === "sort") return <SortGame key={playKey} {...props} />;
-    if (currentMission.engine === "count") return <CountGame key={playKey} {...props} />;
-    if (currentMission.engine === "spell") return <SpellGame key={playKey} {...props} />;
-    if (currentMission.engine === "find") return <FindGame key={playKey} {...props} />;
-    if (currentMission.engine === "pop") return <RisingPopGame key={playKey} {...props} />;
-    if (currentMission.engine === "sticker") return <StickerSceneGame key={playKey} {...props} />;
+    switch (currentMission.engine) {
+      case "quiz": return <QuizGame key={playKey} {...props} />;
+      case "memory": return <MemoryThemeGame key={playKey} {...props} />;
+      case "sort": return <SortGame key={playKey} {...props} />;
+      case "count": return <CountGame key={playKey} {...props} />;
+      case "spell": return <SpellGame key={playKey} {...props} />;
+      case "find": return <FindGame key={playKey} {...props} />;
+      case "pop": return <RisingPopGame key={playKey} {...props} />;
+      case "sticker": return <StickerSceneGame key={playKey} {...props} />;
+      case "say": return <SayItGame key={playKey} {...props} />;
+      case "spot": return <SoundSpotGame key={playKey} {...props} />;
+      case "hunt": return <SoundHuntGame key={playKey} {...props} />;
+      case "mouth": return <MouthGymGame key={playKey} {...props} />;
+      case "blow": return <BlowGame key={playKey} {...props} />;
+      case "drum": return <SyllableDrumGame key={playKey} {...props} />;
+      case "shop": return <ShoppingListGame key={playKey} {...props} />;
+      case "where": return <WhereIsGame key={playKey} {...props} />;
+      default: break;
+    }
     switch (currentMission.id) {
       case "memory": return <MemoryGame key={playKey} {...gp} />;
       case "picturePuzzle": return <PicturePuzzleGame key={playKey} {...gp} />;
@@ -202,21 +224,39 @@ const Inner: React.FC = () => {
   return (
     <>
       <AmbientLayer />
-      {view === "home" && (
-        <HomeScreen
-          missionStars={stars}
-          onSelect={handleSelect}
-          soundOn={soundOn}
-          onToggleSound={handleToggleSound}
-          onOpenSettings={openSettings}
-          category={category}
-          onCategoryChange={setCategory}
-        />
+      {view === "tabs" && (
+        <div className="app-tabs">
+          <div className="app-tab-body">
+            {tab === "play" && (
+              <HomeScreen
+                progress={progress}
+                onSelect={handleSelect}
+                soundOn={soundOn}
+                onToggleSound={handleToggleSound}
+                onOpenSettings={openSettings}
+                category={category}
+                onCategoryChange={(c) => { setCategory(c); setSoundId(null); }}
+                soundId={soundId}
+                onSoundChange={setSoundId}
+                onOpenGift={openGift}
+              />
+            )}
+            {tab === "stickers" && <StickerAlbum progress={progress} />}
+            {tab === "badges" && <BadgesScreen progress={progress} />}
+            {tab === "parents" && (
+              <ParentsCorner
+                progress={progress}
+                onReset={() => setProgress(resetProgress())}
+                onOpenSettings={openSettings}
+                onSelect={handleSelect}
+              />
+            )}
+          </div>
+          <BottomNav tab={tab} onChange={(t) => { sounds.play("tap"); setTab(t); }} progress={progress} />
+        </div>
       )}
 
-      {view !== "home" && (
-        <GameChromeContext.Provider value={chrome}>{game}</GameChromeContext.Provider>
-      )}
+      {view === "game" && <GameChromeContext.Provider value={chrome}>{game}</GameChromeContext.Provider>}
 
       {settingsOpen && (
         <SettingsPanel
@@ -232,15 +272,25 @@ const Inner: React.FC = () => {
 
       {celebration && (
         <Celebration
-          stars={celebration.stars}
-          game={celebration.game}
+          reward={celebration.reward}
+          nextDaily={nextDaily}
           onAgain={handleAgain}
+          onNext={(m) => { setCelebration(null); handleSelect(m); }}
           onHome={() => {
             sounds.stopVoice();
             sounds.play("tap");
             setCelebration(null);
-            setView("home");
+            setView("tabs");
           }}
+        />
+      )}
+
+      {gift && (
+        <GiftModal
+          sticker={gift.sticker}
+          badges={gift.badges}
+          onClose={() => { sounds.play("tap"); setGift(null); }}
+          onAlbum={() => { sounds.play("tap"); setGift(null); setTab("stickers"); }}
         />
       )}
     </>

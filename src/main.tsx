@@ -5,6 +5,8 @@ import App from "./App";
 import "./index.css";
 import "./game-styles.css";
 import "./expansion.css";
+import "./playroom.css";
+import "./babble.css";
 import { sounds } from "./audio/sound";
 
 // The Android APK already adds the system-bar insets in its native shell.

@@ -43,7 +43,7 @@ TEN CATEGORIES. TEN GAMES IN EACH. ONE HUNDRED TO EXPLORE.
 • Creative Play — Coloring, Sticker Studio and eight new sticker scenes: farm, ocean, jungle, castle, winter, town, fairy tale and camp.
 • Brain & Fun — Echo Pals, Cloud Hop, a new rising Balloon Pop, Bubble Pop, Star Shower, Floating Hearts, Fruit Splash, two Find-it games and Silly Mix.
 
-Each game fits one screen with large pictures and simple symbol buttons — no endless scrolling. Tap or drag; both work.
+Every game fills one screen with big pictures and chunky buttons; swipe the horizontal world shelves to choose. Tap or drag; both work.
 Fresh in this version:
 • 100 games in 10 clear categories, with 8–10+ rounds or pieces in each activity.
 • Real animal recordings with animal sound only — no spoken numbers or narrator slates. Game openings are silent; a single target word is spoken only where the activity needs it.
@@ -83,7 +83,7 @@ ZEHN KATEGORIEN. JE ZEHN SPIELE. HUNDERT ZUM ENTDECKEN.
 • Kreativ spielen — Ausmalen, Sticker-Studio und acht neue Sticker-Szenen: Bauernhof, Ozean, Dschungel, Burg, Winter, Stadt, Märchen und Camping.
 • Denken & Spaß — Echo-Freunde, Wolken-Hüpfer, eine neue aufsteigende Ballon-Party, Seifenblasen, Sternenschauer, schwebende Herzen, Obstspritzer, zwei Finde-spiele und Verrückter Mix.
 
-Jedes Spiel passt auf einen Bildschirm mit großen Bildern und klaren Symbolknöpfen — kein endloses Scrollen. Tippen oder ziehen; beides funktioniert.
+Jedes Spiel füllt einen Bildschirm mit großen Bildern und klobigen Knöpfen; die horizontalen Welten-Regale werden gewischt. Tippen oder ziehen; beides funktioniert.
 Neu in dieser Version:
 • 100 Spiele in 10 klaren Kategorien, mit je 8–10+ Runden oder Teilen.
 • Echte Tieraufnahmen nur mit Tierlaut — keine gesprochenen Zahlen und keine Ansagen. Spiele starten still; ein Zielwort wird nur dort gesprochen, wo die Aufgabe es braucht.
@@ -123,7 +123,7 @@ DESET KATEGORIJA. PO DESET IGARA. STO ZA OTKRIVANJE.
 • Kreativna igra — Bojenje, Studio naljepnica i osam novih scena: farma, okean, džungla, dvorac, zima, grad, bajka i kampovanje.
 • Mozgalice i zabava — Eho družina, Skok kroz oblake, novi Balon družina koji se diže odozdo, Mjehurići, Zvjezdani pljusak, Leteća srca, Voćni pljusak, dvije igre pronalaženja i Šašavi mix.
 
-Svaka igra stane na jedan ekran, s velikim slikama i jasnim simbolima — bez beskrajnog skrolanja. Dodir ili prevlačenje; radi oboje.
+Svaka igra popuni jedan ekran velikim slikama i krupnim dugmadima; horizontalne police svjetova se prevlače. Dodir ili prevlačenje; radi oboje.
 Novo u ovoj verziji:
 • 100 igara u 10 jasnih kategorija, sa 8–10+ rundi ili dijelova u svakoj aktivnosti.
 • Prave snimke životinja samo sa životinjskim glasom — bez izgovorenih brojeva i naratorskih najava. Igre počinju tiho; ciljna riječ se izgovara samo gdje zadatak to traži.
@@ -199,13 +199,13 @@ Igriva vježba za uzrast 3–6 — nije medicinska usluga, dijagnoza ni govorna 
 
 ## Screenshot captions (designed into the images)
 
-1. **Home:** 100 little games to explore. — 100 games · Ages 3–6 · Offline
-2. **Categories:** Pick a world. Ten to explore. — 10 categories · 10 games each · No scrolling
+1. **Home:** Pick a world. Big pictures. Big fun. — 100 games · Ages 3–6 · Offline
+2. **Categories:** One big shelf. Swipe to choose. — 10 games each · Big cards · Swipe the shelf
 3. **Animal Voices:** Real animal calls. — 12 animals · Real recordings · No spoken numbers
-4. **First Words:** Look. Listen. Pick the picture. — Picture words · 3 languages · Real voice clips
-5. **Numbers & Counting:** Count. Compare. Play with numbers. — Counting 1–10 · More & fewer
-6. **Letters & Reading:** Sounds become words. — Letter hunts · First sounds · Word builder
-7. **Balloon Pop:** Float. Tap. Pop. Sparkle! — Rising balloons · Pop effects
+4. **First Words:** One big picture. Tap the match. — Picture words · 3 languages · Big tap targets
+5. **Numbers & Counting:** Count. Compare. Big number fun. — Counting 1–10 · More & fewer · Numbers & logic
+6. **Find It:** Big pictures. Sharp little eyes. — 12-picture board · 8 rounds · Listen & find
+7. **Balloon Pop:** Float. Tap. Pop. Sparkle! — Rising balloons · Pop effects · 8 fun games
 8. **Settings:** Your language. Your pace. — 3 languages · 3 voice speeds · Sound on/off
 
 ## Asset files

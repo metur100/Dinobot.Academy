@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { sounds } from "../audio/sound";
 import { LANGUAGES } from "../data/i18n";
 import { useLang } from "../data/LangContext";
-import { IconArrowLeft, IconSparkle, IconSound } from "./Icons";
+import PlayIcon from "./PlayIcon";
 
 interface Props {
   soundOn: boolean;
@@ -76,7 +76,7 @@ const SettingsPanel: React.FC<Props> = ({ soundOn, onToggleSound, voiceSpeed, on
             </div>
 
             <div className="settings-row">
-              <span className={`settings-icon${soundOn ? "" : " is-off"}`} aria-hidden="true"><IconSound on={soundOn} size={24} /></span>
+              <span className={`settings-icon${soundOn ? "" : " is-off"}`} aria-hidden="true"><PlayIcon name={soundOn ? "speaker-high-volume" : "muted-speaker"} /></span>
               <div className="settings-row-copy">
                 <strong>{t.common.sound}</strong>
                 <span>{soundOn ? t.common.on : t.common.off}</span>
@@ -113,7 +113,7 @@ const SettingsPanel: React.FC<Props> = ({ soundOn, onToggleSound, voiceSpeed, on
 
             <div className="settings-links">
               <button type="button" className="settings-link" onClick={() => { sounds.play("tap"); setView("grownups"); }}>
-                <span><IconSparkle size={20} /></span> {t.common.grownups}
+                <span><PlayIcon name="sparkles" /></span> {t.common.grownups}
               </button>
               <a className="settings-link" href="./privacy.html">
                 <span>i</span> {t.common.privacyLink}
@@ -124,7 +124,7 @@ const SettingsPanel: React.FC<Props> = ({ soundOn, onToggleSound, voiceSpeed, on
           <>
             <header className="settings-head">
               <button type="button" className="settings-back" onClick={() => setView("main")} aria-label={t.parent.close}>
-                <IconArrowLeft size={24} />
+                <PlayIcon name="left-arrow" />
               </button>
               <h2 id="settings-title">{t.parent.title}</h2>
               <button type="button" className="settings-close" onClick={onClose} aria-label={t.common.close}>×</button>

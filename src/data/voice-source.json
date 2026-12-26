@@ -104,6 +104,294 @@
       "en": "Drag stickers onto the picture.",
       "de": "Ziehe Sticker auf das Bild.",
       "bs": "Prevuci naljepnice na sliku."
+    },
+    "snd.en.s": {
+      "en": "Sss, like a snake."
+    },
+    "snd.en.r": {
+      "en": "Rrr, like a tiger."
+    },
+    "snd.en.l": {
+      "en": "La la la, let's sing."
+    },
+    "snd.en.k": {
+      "en": "K, k, k, like a ticking clock."
+    },
+    "snd.en.g": {
+      "en": "G, g, g. Glug glug, says the bottle."
+    },
+    "snd.en.f": {
+      "en": "Fff, like the wind."
+    },
+    "snd.en.sh": {
+      "en": "Shhh, be quiet."
+    },
+    "snd.en.ch": {
+      "en": "Ch, ch, choo choo, says the train."
+    },
+    "snd.en.th": {
+      "en": "Th. Put your tongue between your teeth."
+    },
+    "snd.de.s": {
+      "de": "Sss, wie eine Schlange."
+    },
+    "snd.de.sch": {
+      "de": "Schhh, ganz leise."
+    },
+    "snd.de.r": {
+      "de": "Rrr, wie ein Tiger."
+    },
+    "snd.de.l": {
+      "de": "La la la, wir singen."
+    },
+    "snd.de.k": {
+      "de": "K, k, k, wie eine tickende Uhr."
+    },
+    "snd.de.g": {
+      "de": "G, g, g. Gluck gluck, macht die Flasche."
+    },
+    "snd.de.f": {
+      "de": "Fff, wie der Wind."
+    },
+    "snd.de.z": {
+      "de": "Z wie Zahn: ts, ts, ts."
+    },
+    "snd.bs.s": {
+      "bs": "Sss, kao zmija."
+    },
+    "snd.bs.z": {
+      "bs": "Zzz, kao pčela."
+    },
+    "snd.bs.c": {
+      "bs": "C, c, c, cvrkuće ptičica."
+    },
+    "snd.bs.sh": {
+      "bs": "Šššš, tiho."
+    },
+    "snd.bs.zh": {
+      "bs": "Žžž, zuji buba."
+    },
+    "snd.bs.ch": {
+      "bs": "Ču ču, vozi voz."
+    },
+    "snd.bs.r": {
+      "bs": "Rrr, kao tigar."
+    },
+    "snd.bs.l": {
+      "bs": "La la la, pjevamo."
+    },
+    "snd.bs.k": {
+      "bs": "K, k, k, kvoca koka."
+    },
+    "mouth.smile": {
+      "en": "Big smile!",
+      "de": "Ganz breit lächeln!",
+      "bs": "Veliki osmijeh!"
+    },
+    "mouth.kiss": {
+      "en": "Make fish lips!",
+      "de": "Mach einen Fischmund!",
+      "bs": "Napravi usne kao ribica!"
+    },
+    "mouth.open": {
+      "en": "Open wide: aaah!",
+      "de": "Mund weit auf: aaah!",
+      "bs": "Otvori usta široko: aaa!"
+    },
+    "mouth.puff": {
+      "en": "Puff your cheeks like a balloon!",
+      "de": "Puste die Backen auf wie ein Ballon!",
+      "bs": "Napuši obraze kao balon!"
+    },
+    "mouth.smilekiss": {
+      "en": "Smile, then fish lips!",
+      "de": "Lächeln, dann Fischmund!",
+      "bs": "Osmijeh, pa ribica!"
+    },
+    "mouth.up": {
+      "en": "Tongue up to your nose!",
+      "de": "Zunge hoch zur Nase!",
+      "bs": "Jezik gore do nosa!"
+    },
+    "mouth.down": {
+      "en": "Tongue down to your chin!",
+      "de": "Zunge runter zum Kinn!",
+      "bs": "Jezik dolje do brade!"
+    },
+    "mouth.side": {
+      "en": "Tongue left and right, like a clock!",
+      "de": "Zunge links und rechts, wie eine Uhr!",
+      "bs": "Jezik lijevo, pa desno, kao sat!"
+    },
+    "mouth.lick": {
+      "en": "Lick all around your lips!",
+      "de": "Leck einmal rund um die Lippen!",
+      "bs": "Obliži usne ukrug!"
+    },
+    "mouth.horse": {
+      "en": "Click your tongue like a horse!",
+      "de": "Schnalze mit der Zunge wie ein Pferd!",
+      "bs": "Klopaj jezikom kao konjić!"
+    },
+    "mouth.snake": {
+      "en": "Hiss like a snake: sss!",
+      "de": "Zisch wie eine Schlange: sss!",
+      "bs": "Sikći kao zmija: sss!"
+    },
+    "mouth.bee": {
+      "en": "Buzz like a bee: zzz!",
+      "de": "Summ wie eine Biene: sss!",
+      "bs": "Zuji kao pčela: zzz!"
+    },
+    "mouth.lion": {
+      "en": "Roar like a lion: rrr!",
+      "de": "Brüll wie ein Löwe: rrr!",
+      "bs": "Riči kao lav: rrr!"
+    },
+    "mouth.cow": {
+      "en": "Moo like a cow: mooo!",
+      "de": "Muh wie eine Kuh: muuuh!",
+      "bs": "Muči kao krava: muuu!"
+    },
+    "ins.say": {
+      "en": "Listen, then say the word.",
+      "de": "Hör zu und sag das Wort.",
+      "bs": "Slušaj, pa izgovori riječ."
+    },
+    "ins.spot": {
+      "en": "Where is the sound: at the beginning, in the middle, or at the end?",
+      "de": "Wo ist der Laut: am Anfang, in der Mitte oder am Ende?",
+      "bs": "Gdje je glas: na početku, u sredini ili na kraju?"
+    },
+    "ins.hunt": {
+      "en": "Find the pictures with this sound.",
+      "de": "Finde die Bilder mit diesem Laut.",
+      "bs": "Pronađi slike s ovim glasom."
+    },
+    "ins.mouth": {
+      "en": "Watch Tala and copy!",
+      "de": "Schau Tala zu und mach es nach!",
+      "bs": "Gledaj Talu i ponovi!"
+    },
+    "ins.blow": {
+      "en": "Take a deep breath and blow!",
+      "de": "Tief einatmen und pusten!",
+      "bs": "Duboko udahni i puhni!"
+    },
+    "ins.drum": {
+      "en": "Tap the drum for each part of the word.",
+      "de": "Trommle für jede Silbe einmal.",
+      "bs": "Udari bubanj za svaki slog."
+    },
+    "ins.shop": {
+      "en": "Listen, and put the things in the basket.",
+      "de": "Hör gut zu und leg die Sachen in den Korb.",
+      "bs": "Slušaj i stavi stvari u korpu."
+    },
+    "ins.rhyme": {
+      "en": "Which one rhymes?",
+      "de": "Was reimt sich?",
+      "bs": "Šta se rimuje?"
+    },
+    "ins.pair": {
+      "en": "Listen carefully. Which word do you hear?",
+      "de": "Hör genau hin. Welches Wort hörst du?",
+      "bs": "Slušaj pažljivo. Koju riječ čuješ?"
+    },
+    "ins.where": {
+      "en": "Listen, and find the right picture.",
+      "de": "Hör zu und finde das richtige Bild.",
+      "bs": "Slušaj i pronađi pravu sliku."
+    },
+    "ins.name": {
+      "en": "What is it? Say it out loud!",
+      "de": "Was ist das? Sag es laut!",
+      "bs": "Šta je ovo? Reci naglas!"
+    },
+    "yourTurn": {
+      "en": "Your turn!",
+      "de": "Jetzt du!",
+      "bs": "Sad ti!"
+    },
+    "prep.cat.in": {
+      "en": "The cat is in the box.",
+      "de": "Die Katze ist in der Kiste.",
+      "bs": "Mačka je u kutiji."
+    },
+    "prep.cat.on": {
+      "en": "The cat is on the table.",
+      "de": "Die Katze ist auf dem Tisch.",
+      "bs": "Mačka je na stolu."
+    },
+    "prep.cat.under": {
+      "en": "The cat is under the table.",
+      "de": "Die Katze ist unter dem Tisch.",
+      "bs": "Mačka je ispod stola."
+    },
+    "prep.cat.next": {
+      "en": "The cat is next to the table.",
+      "de": "Die Katze ist neben dem Tisch.",
+      "bs": "Mačka je pored stola."
+    },
+    "prep.dog.in": {
+      "en": "The dog is in the box.",
+      "de": "Der Hund ist in der Kiste.",
+      "bs": "Pas je u kutiji."
+    },
+    "prep.dog.on": {
+      "en": "The dog is on the table.",
+      "de": "Der Hund ist auf dem Tisch.",
+      "bs": "Pas je na stolu."
+    },
+    "prep.dog.under": {
+      "en": "The dog is under the table.",
+      "de": "Der Hund ist unter dem Tisch.",
+      "bs": "Pas je ispod stola."
+    },
+    "prep.dog.next": {
+      "en": "The dog is next to the table.",
+      "de": "Der Hund ist neben dem Tisch.",
+      "bs": "Pas je pored stola."
+    },
+    "prep.ball.in": {
+      "en": "The ball is in the box.",
+      "de": "Der Ball ist in der Kiste.",
+      "bs": "Lopta je u kutiji."
+    },
+    "prep.ball.on": {
+      "en": "The ball is on the table.",
+      "de": "Der Ball ist auf dem Tisch.",
+      "bs": "Lopta je na stolu."
+    },
+    "prep.ball.under": {
+      "en": "The ball is under the table.",
+      "de": "Der Ball ist unter dem Tisch.",
+      "bs": "Lopta je ispod stola."
+    },
+    "prep.ball.next": {
+      "en": "The ball is next to the table.",
+      "de": "Der Ball ist neben dem Tisch.",
+      "bs": "Lopta je pored stola."
+    },
+    "prep.teddy.in": {
+      "en": "The teddy bear is in the box.",
+      "de": "Der Teddy ist in der Kiste.",
+      "bs": "Medo je u kutiji."
+    },
+    "prep.teddy.on": {
+      "en": "The teddy bear is on the table.",
+      "de": "Der Teddy ist auf dem Tisch.",
+      "bs": "Medo je na stolu."
+    },
+    "prep.teddy.under": {
+      "en": "The teddy bear is under the table.",
+      "de": "Der Teddy ist unter dem Tisch.",
+      "bs": "Medo je ispod stola."
+    },
+    "prep.teddy.next": {
+      "en": "The teddy bear is next to the table.",
+      "de": "Der Teddy ist neben dem Tisch.",
+      "bs": "Medo je pored stola."
     }
   },
   "vocab": {
@@ -1286,6 +1574,186 @@
       "en": "basketball",
       "de": "Basketball",
       "bs": "košarka"
+    },
+    "mouse": {
+      "en": "mouse",
+      "de": "Maus",
+      "bs": "miš"
+    },
+    "nose": {
+      "en": "nose",
+      "de": "Nase",
+      "bs": "nos"
+    },
+    "tooth": {
+      "en": "tooth",
+      "de": "Zahn",
+      "bs": "zub"
+    },
+    "mouth": {
+      "en": "mouth",
+      "de": "Mund",
+      "bs": "usta"
+    },
+    "hand": {
+      "en": "hand",
+      "de": "Hand",
+      "bs": "ruka"
+    },
+    "watch": {
+      "en": "watch",
+      "de": "Uhr",
+      "bs": "sat"
+    },
+    "coconut": {
+      "en": "coconut",
+      "de": "Kokosnuss",
+      "bs": "kokos"
+    },
+    "zebra": {
+      "en": "zebra",
+      "de": "Zebra",
+      "bs": "zebra"
+    },
+    "goat": {
+      "en": "goat",
+      "de": "Ziege",
+      "bs": "koza"
+    },
+    "giraffe": {
+      "en": "giraffe",
+      "de": "Giraffe",
+      "bs": "žirafa"
+    },
+    "rose": {
+      "en": "rose",
+      "de": "Rose",
+      "bs": "ruža"
+    },
+    "shoe": {
+      "en": "shoe",
+      "de": "Schuh",
+      "bs": "cipela"
+    },
+    "candle": {
+      "en": "candle",
+      "de": "Kerze",
+      "bs": "svijeća"
+    },
+    "soap": {
+      "en": "soap",
+      "de": "Seife",
+      "bs": "sapun"
+    },
+    "shower": {
+      "en": "shower",
+      "de": "Dusche",
+      "bs": "tuš"
+    },
+    "bottle": {
+      "en": "bottle",
+      "de": "Fläschchen",
+      "bs": "flašica"
+    },
+    "bag": {
+      "en": "bag",
+      "de": "Tasche",
+      "bs": "torba"
+    },
+    "lemon": {
+      "en": "lemon",
+      "de": "Zitrone",
+      "bs": "limun"
+    },
+    "bell": {
+      "en": "bell",
+      "de": "Glocke",
+      "bs": "zvono"
+    },
+    "shell": {
+      "en": "shell",
+      "de": "Muschel",
+      "bs": "školjka"
+    },
+    "feather": {
+      "en": "feather",
+      "de": "Feder",
+      "bs": "pero"
+    },
+    "cherries": {
+      "en": "cherries",
+      "de": "Kirschen",
+      "bs": "trešnje"
+    },
+    "peach": {
+      "en": "peach",
+      "de": "Pfirsich",
+      "bs": "breskva"
+    },
+    "sandwich": {
+      "en": "sandwich",
+      "de": "Sandwich",
+      "bs": "sendvič"
+    },
+    "thumb": {
+      "en": "thumb",
+      "de": "Daumen",
+      "bs": "palac"
+    },
+    "salad": {
+      "en": "salad",
+      "de": "Salat",
+      "bs": "salata"
+    },
+    "backpack": {
+      "en": "backpack",
+      "de": "Rucksack",
+      "bs": "ruksak"
+    },
+    "ring": {
+      "en": "ring",
+      "de": "Ring",
+      "bs": "prsten"
+    },
+    "seal": {
+      "en": "seal",
+      "de": "Robbe",
+      "bs": "foka"
+    },
+    "dinosaur": {
+      "en": "dinosaur",
+      "de": "Dinosaurier",
+      "bs": "dinosaurus"
+    },
+    "snake": {
+      "en": "snake",
+      "de": "Schlange",
+      "bs": "zmija"
+    },
+    "box": {
+      "en": "box",
+      "de": "Kiste",
+      "bs": "kutija"
+    },
+    "salt": {
+      "en": "salt",
+      "de": "Salz",
+      "bs": "so"
+    },
+    "scooter": {
+      "en": "scooter",
+      "de": "Roller",
+      "bs": "romobil"
+    },
+    "sled": {
+      "en": "sled",
+      "de": "Schlitten",
+      "bs": "sanke"
+    },
+    "cactus": {
+      "en": "cactus",
+      "de": "Kaktus",
+      "bs": "kaktus"
     }
   },
   "numbers": {

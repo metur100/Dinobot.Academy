@@ -3,7 +3,7 @@ import { LANGUAGES, TRANSLATIONS, type Lang, type T } from "./i18n";
 import voiceSource from "./voice-source.json";
 
 export type VoiceSource = typeof voiceSource;
-export const voiceLines = voiceSource.lines as Record<string, Record<Lang, string>>;
+export const voiceLines = voiceSource.lines as unknown as Record<string, Record<Lang, string>>;
 export const vocabulary = voiceSource.vocab as Record<string, Record<Lang, string>>;
 export const numberWords = voiceSource.numbers as Record<Lang, string[]>;
 
@@ -53,7 +53,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     document.documentElement.lang = lang;
     const labels = LANGUAGES.find((l) => l.code === lang)?.label ?? lang;
-    document.title = `Learn & Play Kids — 100 Games (${labels})`;
+    document.title = `Babblebee — Kids Speech Games (${labels})`;
   }, [lang]);
 
   const value = useMemo<Ctx>(

@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 import { sounds } from "../audio/sound";
 import type { Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
-import { IconArrowLeft, IconExit, IconPlay, IconRefresh, IconSettings, IconHelp } from "./Icons";
+import PlayIcon from "./PlayIcon";
 
 export interface GameChrome {
   onRestart: () => void;
@@ -67,7 +67,7 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
           aria-label={t.topbar.home}
           title={t.common.home}
         >
-          <IconArrowLeft size={25} />
+          <PlayIcon name="left-arrow" />
         </button>
         <div className="game-heading">
           <h1>{title}</h1>
@@ -84,15 +84,15 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
         </div>
         <div className="game-actions">
           <button type="button" className="game-icon-btn" onClick={() => { sounds.play("tap"); chrome.onRestart(); }} aria-label={t.common.restart} title={t.common.restart}>
-            <IconRefresh size={23} />
+            <PlayIcon name="counterclockwise-arrows-button" />
           </button>
           {introKey && (
             <button type="button" className="game-icon-btn game-help" onClick={replayIntro} aria-label={t.common.help} title={t.common.help}>
-              <IconHelp size={24} />
+              <PlayIcon name="speaking-head" />
             </button>
           )}
           <button type="button" className="game-icon-btn" onClick={() => { sounds.play("tap"); chrome.openSettings(); }} aria-label={t.common.settings} title={t.common.settings}>
-            <IconSettings size={24} />
+            <PlayIcon name="gear" />
           </button>
         </div>
       </header>
@@ -107,7 +107,7 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
             <p>{t.common.pauseText}</p>
             <div className="exit-actions">
               <button type="button" className="btn btn-green btn-large" onClick={() => setConfirmExit(false)} autoFocus>
-                <IconPlay size={24} /> {t.common.keepPlaying}
+                <span className="exit-play-glyph" aria-hidden="true">▶</span> {t.common.keepPlaying}
               </button>
               <button
                 type="button"
@@ -118,7 +118,7 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
                   onBack();
                 }}
               >
-                <IconExit size={24} /> {t.common.leave}
+                <PlayIcon name="left-arrow" /> {t.common.leave}
               </button>
             </div>
           </div>

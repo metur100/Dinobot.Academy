@@ -29,7 +29,7 @@ TEN CATEGORIES. TEN GAMES IN EACH. ONE HUNDRED TO EXPLORE.
 • Creative Play — Coloring, Sticker Studio and eight new sticker scenes: farm, ocean, jungle, castle, winter, town, fairy tale and camp.
 • Brain & Fun — Echo Pals, Cloud Hop, a new rising Balloon Pop, Bubble Pop, Star Shower, Floating Hearts, Fruit Splash, two Find-it games and Silly Mix.
 
-Each game fits one screen with large pictures and simple symbol buttons — no endless scrolling. Tap or drag; both work.
+Every game fills one screen with big pictures and chunky buttons; swipe the horizontal world shelves to choose. Tap or drag; both work.
 Fresh in this version:
 • 100 games in 10 clear categories, with 8–10+ rounds or pieces in each activity.
 • Real animal recordings with animal sound only — no spoken numbers or narrator slates. Game openings are silent; a single target word is spoken only where the activity needs it.
@@ -61,7 +61,7 @@ ZEHN KATEGORIEN. JE ZEHN SPIELE. HUNDERT ZUM ENTDECKEN.
 • Kreativ spielen — Ausmalen, Sticker-Studio und acht neue Sticker-Szenen: Bauernhof, Ozean, Dschungel, Burg, Winter, Stadt, Märchen und Camping.
 • Denken & Spaß — Echo-Freunde, Wolken-Hüpfer, eine neue aufsteigende Ballon-Party, Seifenblasen, Sternenschauer, schwebende Herzen, Obstspritzer, zwei Finde-spiele und Verrückter Mix.
 
-Jedes Spiel passt auf einen Bildschirm mit großen Bildern und klaren Symbolknöpfen — kein endloses Scrollen. Tippen oder ziehen; beides funktioniert.
+Jedes Spiel füllt einen Bildschirm mit großen Bildern und klobigen Knöpfen; die horizontalen Welten-Regale werden gewischt. Tippen oder ziehen; beides funktioniert.
 Neu in dieser Version:
 • 100 Spiele in 10 klaren Kategorien, mit je 8–10+ Runden oder Teilen.
 • Echte Tieraufnahmen nur mit Tierlaut — keine gesprochenen Zahlen und keine Ansagen. Spiele starten still; ein Zielwort wird nur dort gesprochen, wo die Aufgabe es braucht.
@@ -93,7 +93,7 @@ DESET KATEGORIJA. PO DESET IGARA. STO ZA OTKRIVANJE.
 • Kreativna igra — Bojenje, Studio naljepnica i osam novih scena: farma, okean, džungla, dvorac, zima, grad, bajka i kampovanje.
 • Mozgalice i zabava — Eho družina, Skok kroz oblake, novi Balon družina koji se diže odozdo, Mjehurići, Zvjezdani pljusak, Leteća srca, Voćni pljusak, dvije igre pronalaženja i Šašavi mix.
 
-Svaka igra stane na jedan ekran, s velikim slikama i jasnim simbolima — bez beskrajnog skrolanja. Dodir ili prevlačenje; radi oboje.
+Svaka igra popuni jedan ekran velikim slikama i krupnim dugmadima; horizontalne police svjetova se prevlače. Dodir ili prevlačenje; radi oboje.
 Novo u ovoj verziji:
 • 100 igara u 10 jasnih kategorija, sa 8–10+ rundi ili dijelova u svakoj aktivnosti.
 • Prave snimke životinja samo sa životinjskim glasom — bez izgovorenih brojeva i naratorskih najava. Igre počinju tiho; ciljna riječ se izgovara samo gdje zadatak to traži.
@@ -246,7 +246,7 @@ for lang in ("en", "de", "bs"):
 md.append("\n## Store URLs and contacts\n")
 md.append(f"- **Support e-mail:** {SUPPORT_EMAIL}\n- **Developer / seller name:** {DEVELOPER}\n- **Privacy policy URL:** `[YOUR_PUBLIC_URL]/privacy.html` (the page is ready at `public/privacy.html`; host it at a public HTTPS address)\n- **Support URL:** `[YOUR_SUPPORT_URL]`\n- **Marketing URL (optional):** `[YOUR_WEBSITE_URL]`\n- **Copyright:** `© 2026 {DEVELOPER}`\n")
 md.append("## Screenshot captions (designed into the images)\n")
-md.append("1. **Home:** 100 little games to explore. — 100 games · Ages 3–6 · Offline\n2. **Categories:** Pick a world. Ten to explore. — 10 categories · 10 games each · No scrolling\n3. **Animal Voices:** Real animal calls. — 12 animals · Real recordings · No spoken numbers\n4. **First Words:** Look. Listen. Pick the picture. — Picture words · 3 languages · Real voice clips\n5. **Numbers & Counting:** Count. Compare. Play with numbers. — Counting 1–10 · More & fewer\n6. **Letters & Reading:** Sounds become words. — Letter hunts · First sounds · Word builder\n7. **Balloon Pop:** Float. Tap. Pop. Sparkle! — Rising balloons · Pop effects\n8. **Settings:** Your language. Your pace. — 3 languages · 3 voice speeds · Sound on/off\n")
+md.append("1. **Home:** Pick a world. Big pictures. Big fun. — 100 games · Ages 3–6 · Offline\n2. **Categories:** One big shelf. Swipe to choose. — 10 games each · Big cards · Swipe the shelf\n3. **Animal Voices:** Real animal calls. — 12 animals · Real recordings · No spoken numbers\n4. **First Words:** One big picture. Tap the match. — Picture words · 3 languages · Big tap targets\n5. **Numbers & Counting:** Count. Compare. Big number fun. — Counting 1–10 · More & fewer · Numbers & logic\n6. **Find It:** Big pictures. Sharp little eyes. — 12-picture board · 8 rounds · Listen & find\n7. **Balloon Pop:** Float. Tap. Pop. Sparkle! — Rising balloons · Pop effects · 8 fun games\n8. **Settings:** Your language. Your pace. — 3 languages · 3 voice speeds · Sound on/off\n")
 md.append("## Asset files\n")
 md.append("- **Screenshots**\n  - `store/screenshots/phone/` — 8 PNGs, 1080×1920 (Google Play phone)\n  - `store/screenshots/tablet/` — 8 PNGs, 1600×2560 (Google Play 10-inch tablet)\n  - `store/screenshots/apple-phone/` — 8 PNGs, 1290×2796 (App Store iPhone 6.7-inch)\n  - `store/screenshots/apple-tablet/` — 8 PNGs, 2048×2732 (App Store iPad 12.9-inch)\n- **Icons:** `store/assets/app-store-icon-1024.png` (1024², no alpha), `store/assets/play-store-icon-512.png` (512²). Android adaptive source: `store/assets/android-adaptive-foreground.png`; backgroundColor `#7CC8E0`.\n- **Feature graphic:** `store/assets/feature-graphic-1024x500.png` (Google Play feature graphic, no transparency).\n- **Open Graph / website share image:** `store/assets/og-image-1200x630.png`.\n- **Source and re-generation:** `scripts/capture-store-assets.mjs`, `scripts/compose-store-assets.mjs`, `scripts/finalize-store-assets.py`, `scripts/build_store_copy.py` (see `store/README.md`).\n")
 (STORE / "STORE-COPY.md").write_text("\n".join(md), encoding="utf-8")

@@ -105,6 +105,7 @@ export default function App() {
             allowUniversalAccessFromFileURLs
             allowsInlineMediaPlayback
             mediaPlaybackRequiresUserAction={false}
+            mediaCapturePermissionGrantType="grant"
             setSupportMultipleWindows={false}
             allowsBackForwardNavigationGestures={false}
             overScrollMode="never"

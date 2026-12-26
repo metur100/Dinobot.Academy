@@ -202,7 +202,7 @@ const animalBuffers = new Map<string, AudioBuffer>();
 
 type VoiceLineMap = Record<string, Record<Lang, string>>;
 type VoiceDict = Record<string, Record<Lang, string>>;
-const lines = voiceData.lines as VoiceLineMap;
+const lines = voiceData.lines as unknown as VoiceLineMap;
 const vocab = voiceData.vocab as VoiceDict;
 const countWords = voiceData.numbers as Record<Lang, string[]>;
 const manifest = voiceManifest as Record<Lang, Record<string, string>>;

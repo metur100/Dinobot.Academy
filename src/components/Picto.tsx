@@ -16,11 +16,17 @@ export const resolvePicto = (idOrToken?: string): string => {
  * Fluent Emoji SVG (MIT), our shape glyphs/colours, or a small CSS-drawn prop.
  */
 const Picto: React.FC<{ id?: string; token?: string; className?: string; alt?: string }> = ({ id, token, className, alt }) => {
-  const value = token ?? resolvePicto(id);
+  // `token` may be either a ready token ("f:...", "shape:...") or a vocab id
+  // (as used by the big world-card collages). Resolve both forms.
+  const value = token ? (PICTO[token] ?? token) : resolvePicto(id);
   const cls = `picto ${className ?? ""}`;
   if (value.startsWith("f:")) {
     const file = value.slice(2);
     return <img className={`${cls} picto-img`} src={`${BASE}icons/fluent/${file}.svg`} alt={alt ?? ""} draggable={false} />;
+  }
+  if (value.startsWith("play:")) {
+    const file = value.slice(5);
+    return <img className={`${cls} picto-img picto-img--play`} src={`${BASE}icons/play/${file}.svg`} alt={alt ?? ""} draggable={false} />;
   }
   if (value.startsWith("shape:")) {
     const shape = value.slice(6) as ShapeId;

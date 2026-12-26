@@ -7,7 +7,7 @@ export const LANGUAGES: { code: Lang; label: string; short: string }[] = [
 ];
 
 const en = {
-  brand: { name: "Learn & Play", tagline: "Kids • 100 games" },
+  brand: { name: "Babblebee", tagline: "Kids speech games" },
   topbar: {
     soundOn: "Sound is on",
     soundOff: "Sound is off",
@@ -139,7 +139,7 @@ generic: { howMany: "How many?", whichMore: "Which side has more?", whichLess: "
 type Translation = typeof en;
 
 const de: Translation = {
-  brand: { name: "Learn & Play", tagline: "Kinder • 100 Spiele" },
+  brand: { name: "Babblebee", tagline: "Sprechen lernen" },
   topbar: { soundOn: "Ton ist an", soundOff: "Ton ist aus", settings: "Einstellungen", home: "Zurück zu den Spielen" },
   home: {
     pickCategory: "Wähle eine Kategorie",
@@ -214,7 +214,7 @@ generic: { howMany: "Wie viele?", whichMore: "Welche Seite hat mehr?", whichLess
 };
 
 const bs: Translation = {
-  brand: { name: "Learn & Play", tagline: "Djeca • 100 igara" },
+  brand: { name: "Babblebee", tagline: "Igre govora" },
   topbar: { soundOn: "Zvuk je uključen", soundOff: "Zvuk je isključen", settings: "Postavke", home: "Nazad na igre" },
   home: {
     pickCategory: "Izaberi kategoriju",

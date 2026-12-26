@@ -6,7 +6,7 @@ const APP = process.env.STORE_APP_URL || "http://127.0.0.1:4173/";
 const CHROME = process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const OUT = path.resolve(".tools/store-raw");
 fs.mkdirSync(OUT, { recursive: true });
-const STATES = ["home", "category", "animals", "words", "numbers", "letters", "balloons", "settings"];
+const STATES = ["home", "category", "animals", "words", "numbers", "find", "balloons", "settings"];
 const VIEWPORTS = [
   { name: "apple-phone", width: 390, height: 844 },
   { name: "google-phone", width: 360, height: 640 },
@@ -17,7 +17,7 @@ const STARS = {
   animals: 3, echo: 1, cloudHop: 2, letterTrain: 2, memory: 2, shapeSorter: 2, balloons: 2,
   "fw-fruits": 3, "fw-vegetables": 2, "fw-treats": 1, "an-farm-find": 3, "an-memory": 2, "let-hunt-1": 3,
   "num-apples": 3, "num-ducks": 2, "sh-friends": 2, "ma-farm": 3, "lo-pattern-animals": 2, "wo-kitchen": 2,
-  "cr-farm": 2, "fu-bubbles": 2, "fu-find-friends": 2,
+  "cr-farm": 2, "fu-bubbles": 2, "fu-find-friends": 2, "fu-find-treats": 2,
 };
 
 const browser = await chromium.launch({ executablePath: CHROME, headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
@@ -40,50 +40,45 @@ for (const vp of VIEWPORTS) {
     await wait(300);
   }
   async function openGame(group, index) {
-    await page.locator(".category-card").nth(group).click(); await wait(180);
-    await page.locator(".game-tile").nth(index).click(); await wait(780);
+    await page.locator(".worlds-pager .pager-dot").nth(group).click(); await wait(520);
+    await page.locator(".world-card").nth(group).click(); await wait(450);
+    await page.locator(".play-card").nth(index).click(); await wait(800);
   }
   async function report(state) {
     const r = await page.evaluate(() => {
       const vw = innerWidth, vh = innerHeight;
       const bad = [];
-      for (const el of document.querySelectorAll("button:not(.pop-item), h1, h2, .game-main, .game-heading, .category-card, .game-tile, .home-main, .settings-panel, .quiz-stage, .count-stage, .spell-stage")) {
+      for (const el of document.querySelectorAll("button:not(.pop-item), h1, h2, .game-main, .world-card, .play-card, .worlds-head, .games-head")) {
         if (!(el instanceof HTMLElement)) continue;
         const cs = getComputedStyle(el);
         if (cs.display === "none" || cs.visibility === "hidden" || !el.getClientRects().length) continue;
         if (el.closest(".ambient-bg, .fx-layer, .exit-modal, .settings-backdrop, .celebration")) continue;
         const b = el.getBoundingClientRect();
         if (b.width < 3 || b.height < 3) continue;
-        if (b.bottom > vh + 1 || b.right > vw + 1 || b.left < -1 || b.top < -1) bad.push(String(el.className).slice(0, 30));
+        const rail = el.closest(".world-rail, .games-rail");
+        if (b.bottom > vh + 1 || b.top < -1 || b.left < -1 || (!rail && b.right > vw + 1)) {
+          bad.push(String(el.className).slice(0, 32));
+        }
       }
-      return { vw, vh, rootSH: document.documentElement.scrollHeight, mainSH: document.querySelector(".game-main")?.scrollHeight, mainCH: document.querySelector(".game-main")?.clientHeight, bad: [...new Set(bad)] };
+      return { vw, vh, rootSH: document.documentElement.scrollHeight, rootSW: document.documentElement.scrollWidth, mainSH: document.querySelector(".game-main")?.scrollHeight, mainCH: document.querySelector(".game-main")?.clientHeight, bad: [...new Set(bad)] };
     });
-    if (r.rootSH > vp.height + 1 || (r.mainSH && r.mainSH > r.mainCH + 1) || r.bad.length) { problems++; console.log("LAYOUT PROBLEM", vp.name, state, JSON.stringify(r)); }
+    if (r.rootSH > vp.height + 1 || r.rootSW > vp.width + 1 || (r.mainSH && r.mainSH > r.mainCH + 2) || r.bad.length) { problems++; console.log("LAYOUT PROBLEM", vp.name, state, JSON.stringify(r)); }
   }
   for (const state of STATES) {
     await seed();
     if (state === "home") { /* ready */ }
-    else if (state === "category") { await page.locator(".category-card").nth(0).click(); await wait(260); }
-    else if (state === "animals") { await openGame(1, 0); await page.locator(".activity-go").click(); await wait(850); }
+    else if (state === "category") { await page.locator(".worlds-pager .pager-dot").nth(0).click(); await wait(520); await page.locator(".world-card").nth(0).click(); await wait(450); }
+    else if (state === "animals") { await openGame(1, 0); await page.locator(".activity-go").click(); await wait(800); }
     else if (state === "words") { await openGame(0, 0); await wait(900); }
-    else if (state === "numbers") { await openGame(3, 1); await wait(900); }
-    else if (state === "letters") {
-      await openGame(2, 8); await wait(700);
-      const text = await page.locator(".spell-slots").getAttribute("aria-label");
-      const letters = Array.from((text || "").toUpperCase()).filter((ch) => /[\p{L}\p{N}]/u.test(ch));
-      for (const ch of letters.slice(0, 2)) {
-        const tile = page.locator('.spell-tile[aria-label="' + ch + '"]').first();
-        if (await tile.count()) { await tile.click(); await wait(130); }
-      }
-      await wait(160);
-    }
+    else if (state === "numbers") { await openGame(3, 4); await wait(900); }
+    else if (state === "find") { await openGame(9, 8); await wait(900); }
     else if (state === "balloons") {
-      await openGame(9, 2); await wait(1300);
-      for (let n = 0; n < 3; n++) { await page.evaluate(() => document.querySelector(".pop-item")?.click()); await wait(110); }
+      await openGame(9, 2); await wait(2600);
+      for (let n = 0; n < 3; n++) { await page.evaluate(() => document.querySelector(".pop-item")?.click()); await wait(120); }
       await page.evaluate(() => document.querySelector(".pop-item")?.click());
-      await wait(90);
+      await wait(100);
     }
-    else if (state === "settings") { await page.locator(".icon-button--settings").click(); await wait(350); }
+    else if (state === "settings") { await page.locator(".icon-button--settings").click(); await wait(400); }
     await report(state);
     await page.screenshot({ path: path.join(OUT, `${vp.name}-${state}.png`) });
   }

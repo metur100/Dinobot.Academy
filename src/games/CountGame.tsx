@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
 import GameShell from "../components/GameShell";
 import Picto from "../components/Picto";
-import { IconCheck, IconSound } from "../components/Icons";
+import { IconCheck } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import type { GameProps } from "../App";
 import type { Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
@@ -87,7 +88,7 @@ const CountGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComp
       <GameShell mission={mission} current={roundIndex + 1} total={rounds.length} onBack={onBack}>
         <div className="count-stage">
           <button type="button" className="count-prompt" onClick={() => sounds.say("math.howMany", lang)} aria-label={t.generic.listen}>
-            <span><IconSound on size={23} /></span> {t.generic.howMany}
+            <span><PlayIcon name="speaker-high-volume" /></span> {t.generic.howMany}
           </button>
           <div className="count-items">
             {Array.from({ length: round.count }, (_, i) => (

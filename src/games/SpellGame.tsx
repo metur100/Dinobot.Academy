@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
 import GameShell from "../components/GameShell";
 import Picto from "../components/Picto";
-import { IconSound, IconSparkle } from "../components/Icons";
+import { IconSparkle } from "../components/Icons";
+import PlayIcon from "../components/PlayIcon";
 import type { GameProps } from "../App";
 import type { Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
@@ -73,7 +74,7 @@ const SpellGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComp
       <div className="spell-stage">
         <div className="spell-prompt">
           <span className="spell-picture"><Picto id={target} /></span>
-          <button type="button" className="spell-listen" onClick={replay} aria-label={t.generic.listen}><IconSound on size={25} /></button>
+          <button type="button" className="spell-listen" onClick={replay} aria-label={t.generic.listen}><PlayIcon name="speaker-high-volume" size={25} /></button>
         </div>
         <div className="spell-slots" aria-label={text}>
           {letters.map((ch, i) => {

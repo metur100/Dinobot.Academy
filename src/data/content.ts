@@ -1,80 +1,45 @@
 import type { Lang } from "./i18n";
-import { TRANSLATIONS } from "./i18n";
-import { NEW_MISSIONS } from "./expanded";
+import { CATALOG } from "./catalog";
 
 export type GameId = string;
-export type GroupId = "words" | "animals" | "letters" | "numbers" | "shapes" | "matching" | "logic" | "world" | "create" | "fun";
-export type EngineKind = "quiz" | "memory" | "sort" | "count" | "spell" | "find" | "pop" | "sticker";
+export type GroupId = "sounds" | "mouth" | "listen" | "words" | "think" | "create";
+export type EngineKind = "quiz" | "memory" | "sort" | "count" | "spell" | "find" | "pop" | "sticker" | "say" | "spot" | "hunt" | "mouth" | "blow" | "drum" | "shop" | "where";
 export type LocalizedText = { en: string; de: string; bs: string };
 
 export interface Mission {
   id: GameId;
   group: GroupId;
-  age: number;
   color: string;
   tint: string;
   title: LocalizedText;
+  skill: LocalizedText;
   icon?: string;
   engine?: EngineKind;
   config?: Record<string, any>;
+  /** Speech-sound games exist per language. */
+  lang?: Lang;
 }
 
-export const GROUP_ORDER: GroupId[] = ["words", "animals", "letters", "numbers", "shapes", "matching", "logic", "world", "create", "fun"];
+export const GROUP_ORDER: GroupId[] = ["sounds", "mouth", "listen", "words", "think", "create"];
 
-export const GROUP_META: Record<GroupId, { title: LocalizedText; color: string; tint: string; icon: string }> = {
-  words: { title: { en: "First Words", de: "Erste Wörter", bs: "Prve riječi" }, color: "#E9965B", tint: "#FFF0E3", icon: "apple" },
-  animals: { title: { en: "Animals & Nature", de: "Tiere & Natur", bs: "Životinje i priroda" }, color: "#58B99B", tint: "#E6F7F0", icon: "cow" },
-  letters: { title: { en: "Letters & Reading", de: "Buchstaben & Lesen", bs: "Slova i čitanje" }, color: "#6CA8E8", tint: "#E8F3FF", icon: "book" },
-  numbers: { title: { en: "Numbers & Counting", de: "Zahlen & Zählen", bs: "Brojevi i brojanje" }, color: "#8474CD", tint: "#EFEBFF", icon: "game_die" },
-  shapes: { title: { en: "Shapes & Colors", de: "Formen & Farben", bs: "Oblici i boje" }, color: "#E98763", tint: "#FFEDE5", icon: "circle" },
-  matching: { title: { en: "Matching & Memory", de: "Zuordnen & Merken", bs: "Spajanje i pamćenje" }, color: "#EC7B86", tint: "#FFE9EC", icon: "puzzle_piece" },
-  logic: { title: { en: "Logic & Patterns", de: "Logik & Muster", bs: "Logika i nizovi" }, color: "#4BA9A5", tint: "#E5F7F5", icon: "robot" },
-  world: { title: { en: "Around Us", de: "Welt um uns", bs: "Svijet oko nas" }, color: "#7EAD5B", tint: "#EEF7E6", icon: "earth" },
-  create: { title: { en: "Creative Play", de: "Kreativ spielen", bs: "Kreativna igra" }, color: "#E2A543", tint: "#FFF5DE", icon: "art_palette" },
-  fun: { title: { en: "Brain & Fun", de: "Denken & Spaß", bs: "Mozgalice i zabava" }, color: "#48ABC4", tint: "#E6F8FC", icon: "balloon" },
+export const GROUP_META: Record<GroupId, { title: LocalizedText; blurb: LocalizedText; color: string; tint: string; icon: string; art: string[] }> = {
+  sounds: { title: { en: "Speech Sounds", de: "Sprachlaute", bs: "Glasovi" }, blurb: { en: "Say S, R, L and more", de: "S, R, L und mehr sagen", bs: "Izgovori S, R, L i druge" }, color: "#F0866A", tint: "#FFEDE6", icon: "f:speaking-head", art: ["snake", "f:microphone", "tiger"] },
+  mouth: { title: { en: "Mouth Gym", de: "Mund-Turnen", bs: "Gimnastika usta" }, blurb: { en: "Tongue, lips & breath", de: "Zunge, Lippen & Atem", bs: "Jezik, usne i dah" }, color: "#EC6F9A", tint: "#FFE8F0", icon: "f:face-with-tongue", art: ["f:face-with-tongue", "candle", "f:kissing-face"] },
+  listen: { title: { en: "Listening Ears", de: "Gute Ohren", bs: "Pažljive uši" }, blurb: { en: "Hear, rhyme & remember", de: "Hören, reimen & merken", bs: "Slušaj, rimuj i pamti" }, color: "#5B9FE6", tint: "#E6F1FF", icon: "f:ear", art: ["f:ear", "drum", "bee"] },
+  words: { title: { en: "Words & Sentences", de: "Wörter & Sätze", bs: "Riječi i rečenice" }, blurb: { en: "Name, say & understand", de: "Benennen, sagen, verstehen", bs: "Imenuj, reci, razumij" }, color: "#F2A93B", tint: "#FFF4DE", icon: "play:speech-balloon", art: ["giraffe", "f:books", "strawberry"] },
+  think: { title: { en: "Think & Count", de: "Denken & Zählen", bs: "Misli i broji" }, blurb: { en: "Puzzles, patterns & numbers", de: "Puzzles, Muster & Zahlen", bs: "Slagalice, nizovi i brojevi" }, color: "#8A72D8", tint: "#F0EBFF", icon: "f:brain", art: ["f:brain", "puzzle_piece", "rocket"] },
+  create: { title: { en: "Create & Relax", de: "Malen & Entspannen", bs: "Stvaraj i opusti se" }, blurb: { en: "Color, stickers & bubbles", de: "Malen, Sticker & Blasen", bs: "Boje, naljepnice i mjehurići" }, color: "#3DB59A", tint: "#E3F7F1", icon: "art_palette", art: ["art_palette", "unicorn", "balloon"] },
 };
 
-type OldTitleId = keyof typeof TRANSLATIONS.en.missions;
-const oldTitle = (id: OldTitleId): LocalizedText => ({
-  en: TRANSLATIONS.en.missions[id].title,
-  de: TRANSLATIONS.de.missions[id].title,
-  bs: TRANSLATIONS.bs.missions[id].title,
-});
-
-const CUSTOM_GROUPS: { id: OldTitleId; group: GroupId; age: number }[] = [
-  { id: "animals", group: "animals", age: 3 },
-  { id: "echo", group: "fun", age: 4 },
-  { id: "letterTrain", group: "letters", age: 5 },
-  { id: "storySteps", group: "letters", age: 4 },
-  { id: "picturePuzzle", group: "matching", age: 4 },
-  { id: "memory", group: "matching", age: 3 },
-  { id: "shapeSorter", group: "shapes", age: 3 },
-  { id: "patternPath", group: "logic", age: 4 },
-  { id: "feedDino", group: "world", age: 3 },
-  { id: "roboCode", group: "logic", age: 5 },
-  { id: "mathRocket", group: "numbers", age: 5 },
-  { id: "coloring", group: "create", age: 3 },
-  { id: "cloudHop", group: "fun", age: 3 },
-  { id: "stickerStudio", group: "create", age: 3 },
-];
-
-const CUSTOM_MISSIONS: Mission[] = CUSTOM_GROUPS.map((m) => ({
-  id: m.id,
-  group: m.group,
-  age: m.age,
-  color: GROUP_META[m.group].color,
-  tint: GROUP_META[m.group].tint,
-  title: oldTitle(m.id),
+/** Every playable activity. Speech-sound games are per language: use missionsFor(lang). */
+export const MISSIONS: Mission[] = CATALOG.map((m) => ({
+  ...(m as unknown as Mission),
+  color: GROUP_META[m.group as GroupId].color,
+  tint: GROUP_META[m.group as GroupId].tint,
 }));
 
-const EXPANDED_MISSIONS: Mission[] = (NEW_MISSIONS as unknown as Omit<Mission, "color" | "tint">[]).map((m) => ({
-  ...m,
-  color: GROUP_META[m.group].color,
-  tint: GROUP_META[m.group].tint,
-}));
-
-/** 10 categories × 10 games = 100 activities. */
-export const MISSIONS: Mission[] = [...CUSTOM_MISSIONS, ...EXPANDED_MISSIONS];
+export const missionsFor = (lang: Lang) => MISSIONS.filter((m) => !m.lang || m.lang === lang);
+export const findMission = (id: string) => MISSIONS.find((m) => m.id === id);
 
 /* ---------------------------------- Memory ---------------------------------- */
 
