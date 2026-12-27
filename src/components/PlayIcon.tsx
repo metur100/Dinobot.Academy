@@ -12,7 +12,7 @@ export type PlayIconName =
   | "speech-balloon" | "red-circle" | "blue-circle" | "yellow-circle" | "house" | "star-struck";
 
 /**
- * Interface glyphs by their old names. Every name with a Babblebee icon is
+ * Interface glyphs by their old names. Every name with a Tikitoo icon is
  * drawn by <Icon>; the few remaining pictures (keycaps, colour dots) stay images.
  */
 const PlayIcon: React.FC<{ name: PlayIconName; className?: string; size?: number }> = ({ name, className, size }) => {

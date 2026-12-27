@@ -56,7 +56,7 @@ const MouthCoach: React.FC<{ move: MouthMove; beat: number; active: boolean; cla
         <clipPath id="coachMouthClip"><ellipse cx="120" cy="160" rx="34" ry="26" /></clipPath>
       </defs>
       <ellipse cx="120" cy="228" rx="70" ry="9" fill={INK} opacity=".1" />
-      {/* antennae: Babblebee's little helper */}
+      {/* antennae: Tikitoo's little helper */}
       <g stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none">
         <path d="M92 40 Q80 18 66 14" />
         <path d="M148 40 Q160 18 174 14" />

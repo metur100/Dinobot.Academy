@@ -2,7 +2,7 @@ import type { Lang } from "./i18n";
 import { CATALOG } from "./catalog";
 
 export type GameId = string;
-export type GroupId = "sounds" | "mouth" | "listen" | "words" | "think" | "create";
+export type GroupId = "sounds" | "mouth" | "listen" | "words" | "letters" | "numbers" | "think" | "action" | "play" | "create";
 export type EngineKind = "quiz" | "memory" | "sort" | "count" | "spell" | "find" | "pop" | "sticker" | "say" | "spot" | "hunt" | "mouth" | "blow" | "drum" | "shop" | "where" | "catch" | "fly" | "maze" | "number";
 export type LocalizedText = { en: string; de: string; bs: string };
 
@@ -20,15 +20,19 @@ export interface Mission {
   lang?: Lang;
 }
 
-export const GROUP_ORDER: GroupId[] = ["sounds", "mouth", "listen", "words", "think", "create"];
+export const GROUP_ORDER: GroupId[] = ["sounds", "words", "listen", "mouth", "letters", "numbers", "think", "action", "play", "create"];
 
 export const GROUP_META: Record<GroupId, { title: LocalizedText; blurb: LocalizedText; color: string; tint: string; icon: string; art: string[] }> = {
   sounds: { title: { en: "Speech Sounds", de: "Sprachlaute", bs: "Glasovi" }, blurb: { en: "Say S, R, L and more", de: "S, R, L und mehr sagen", bs: "Izgovori S, R, L i druge" }, color: "#E58A68", tint: "#FBE9DD", icon: "i:bubble", art: ["snake", "bee:talk", "tiger"] },
   mouth: { title: { en: "Mouth Gym", de: "Mund-Turnen", bs: "Gimnastika usta" }, blurb: { en: "Lips, sounds & breath", de: "Lippen, Geräusche & Atem", bs: "Usne, zvukovi i dah" }, color: "#DE8AA2", tint: "#F9E6EA", icon: "bee:kiss", art: ["bee:kiss", "candle", "feather"] },
   listen: { title: { en: "Listening Ears", de: "Gute Ohren", bs: "Pažljive uši" }, blurb: { en: "Hear, rhyme & remember", de: "Hören, reimen & merken", bs: "Slušaj, rimuj i pamti" }, color: "#6EA5CF", tint: "#E4EFF6", icon: "i:ear", art: ["drum", "i:ear", "bell"] },
   words: { title: { en: "Words & Sentences", de: "Wörter & Sätze", bs: "Riječi i rečenice" }, blurb: { en: "Name, say & understand", de: "Benennen, sagen, verstehen", bs: "Imenuj, reci, razumij" }, color: "#E2A33E", tint: "#FBF0D9", icon: "i:book", art: ["giraffe", "book", "strawberry"] },
-  think: { title: { en: "Think & Count", de: "Denken & Zählen", bs: "Misli i broji" }, blurb: { en: "Puzzles, patterns & numbers", de: "Puzzles, Muster & Zahlen", bs: "Slagalice, nizovi i brojevi" }, color: "#9A88CB", tint: "#EEE9F6", icon: "i:blocks", art: ["puzzle_piece", "i:blocks", "rocket"] },
-  create: { title: { en: "Create & Relax", de: "Malen & Entspannen", bs: "Stvaraj i opusti se" }, blurb: { en: "Color, stickers & bubbles", de: "Malen, Sticker & Blasen", bs: "Boje, naljepnice i mjehurići" }, color: "#5FAE8C", tint: "#E3F1E8", icon: "art_palette", art: ["art_palette", "unicorn", "balloon"] },
+  letters: { title: { en: "Letters & Reading", de: "Buchstaben & Lesen", bs: "Slova i čitanje" }, blurb: { en: "Trace, find & build words", de: "Nachspuren, finden, Wörter bauen", bs: "Piši, pronađi, slaži riječi" }, color: "#C47FB8", tint: "#F6E7F3", icon: "play:pencil", art: ["crayon", "book", "balloon"] },
+  numbers: { title: { en: "Numbers & Shapes", de: "Zahlen & Formen", bs: "Brojevi i oblici" }, blurb: { en: "Count, compare & connect", de: "Zählen, vergleichen, verbinden", bs: "Broji, uporedi, spoji" }, color: "#3F9FB0", tint: "#DFF0F2", icon: "play:input-numbers", art: ["rocket", "triangle", "apple"] },
+  think: { title: { en: "Puzzles & Logic", de: "Rätsel & Logik", bs: "Mozgalice" }, blurb: { en: "Mazes, sudoku & differences", de: "Labyrinthe, Sudoku, Unterschiede", bs: "Labirinti, sudoku, razlike" }, color: "#9A88CB", tint: "#EEE9F6", icon: "i:blocks", art: ["puzzle_piece", "owl", "robot"] },
+  action: { title: { en: "Action Games", de: "Action-Spiele", bs: "Brze igre" }, blurb: { en: "Jump, catch & fish", de: "Springen, fangen, angeln", bs: "Skači, hvataj, peci" }, color: "#E06A5E", tint: "#FBE4E0", icon: "i:flame", art: ["dinosaur", "basket", "fish"] },
+  play: { title: { en: "Pretend Play", de: "Spielwelt", bs: "Igra uloga" }, blurb: { en: "Cook, dress up & bath time", de: "Kochen, anziehen, baden", bs: "Kuhaj, oblači, kupaj" }, color: "#7FAE4E", tint: "#EAF3DC", icon: "cook", art: ["pizza", "umbrella", "soap"] },
+  create: { title: { en: "Create & Relax", de: "Malen & Entspannen", bs: "Stvaraj i opusti se" }, blurb: { en: "Draw, music & stickers", de: "Malen, Musik & Sticker", bs: "Crtaj, sviraj, lijepi" }, color: "#5FAE8C", tint: "#E3F1E8", icon: "art_palette", art: ["art_palette", "guitar", "unicorn"] },
 };
 
 /** Every playable activity. Speech-sound games are per language: use missionsFor(lang). */

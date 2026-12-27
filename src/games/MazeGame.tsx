@@ -67,13 +67,16 @@ const MazeGame: React.FC<GameProps & { level?: number }> = ({ onComplete, onBack
   const [bump, setBump] = useState(0);
   const [won, setWon] = useState(false);
   const posRef = useRef(pos);
-  const swipe = useRef<{ x: number; y: number } | null>(null);
   const timers = useRef<number[]>([]);
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
+  const wonRef = useRef(false);
+  const dropsRef = useRef<Set<number>>(new Set());
   useEffect(() => {
+    wonRef.current = false;
     posRef.current = { x: 0, y: 0 };
+    dropsRef.current = new Set(maze.drops);
     setPos({ x: 0, y: 0 });
     setTrail([0]);
     setDrops(new Set(maze.drops));
@@ -83,39 +86,45 @@ const MazeGame: React.FC<GameProps & { level?: number }> = ({ onComplete, onBack
   const goalX = maze.cols - 1;
   const goalY = maze.rows - 1;
 
-  /** Moves in one direction and keeps gliding along a corridor until a crossing. */
-  const go = useCallback((d: Dir) => {
-    if (won) return;
+  /* Holding an arrow walks cell by cell at a calm pace. */
+  const hold = useRef<number | null>(null);
+  const stopHold = useCallback(() => {
+    if (hold.current != null) window.clearInterval(hold.current);
+    hold.current = null;
+  }, []);
+  useEffect(() => stopHold, [stopHold]);
+
+  /** Moves exactly one cell. Returns false when a wall is in the way. */
+  const step = (d: Dir, quiet = false): boolean => {
+    if (wonRef.current) return false;
     let { x, y } = posRef.current;
     if (!maze.open[cellKey(x, y, maze.cols)].has(d)) {
-      sounds.play("bump");
-      setBump((b) => b + 1);
-      return;
+      if (!quiet) {
+        sounds.play("bump");
+        setBump((b) => b + 1);
+      }
+      return false;
     }
-    const path: number[] = [];
-    let dir = d;
-    for (let guard = 0; guard < maze.cols * maze.rows; guard++) {
-      x += STEP[dir][0];
-      y += STEP[dir][1];
-      path.push(cellKey(x, y, maze.cols));
-      if (x === goalX && y === goalY) break;
-      const exits = [...maze.open[cellKey(x, y, maze.cols)]].filter((e) => e !== OPP[dir]);
-      if (exits.length !== 1) break;
-      dir = exits[0];
-    }
+    x += STEP[d][0];
+    y += STEP[d][1];
+    const c = cellKey(x, y, maze.cols);
     posRef.current = { x, y };
     setPos({ x, y });
     sounds.play("tap");
-    setTrail((t) => [...t, ...path]);
+    // Walking back shortens the trail instead of doubling it.
+    setTrail((t) => (t.length > 1 && t[t.length - 2] === c ? t.slice(0, -1) : [...t, c]));
     setDrops((prev) => {
+      if (!prev.has(c)) return prev;
       const next = new Set(prev);
-      let picked = false;
-      path.forEach((c) => { if (next.delete(c)) picked = true; });
-      if (picked) sounds.play("star");
+      next.delete(c);
       return next;
     });
+    if (dropsRef.current.has(c)) { dropsRef.current.delete(c); sounds.play("star"); }
     if (x === goalX && y === goalY) {
+      wonRef.current = true;
       setWon(true);
+      stopHold();
+      tracing.current = false;
       sounds.play("success");
       sounds.play("sparkle");
       const n = round + 1;
@@ -125,17 +134,48 @@ const MazeGame: React.FC<GameProps & { level?: number }> = ({ onComplete, onBack
         later(() => setRound(n), 1300);
       }
     }
-  }, [won, maze, goalX, goalY, round, onComplete]);
+    return true;
+  };
+  const stepRef = useRef(step);
+  stepRef.current = step;
+
+  const startHold = (d: Dir) => {
+    stopHold();
+    if (!stepRef.current(d)) return;
+    hold.current = window.setInterval(() => {
+      if (!stepRef.current(d, true)) stopHold();
+    }, 280);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const map: Record<string, Dir> = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
       const d = map[e.key];
-      if (d) { e.preventDefault(); go(d); }
+      if (d) { e.preventDefault(); stepRef.current(d); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go]);
+  }, []);
+
+  /* Finger tracing: drag over the board and Bibi follows cell by cell. */
+  const board = useRef<HTMLDivElement>(null);
+  const tracing = useRef(false);
+  const cellAt = (clientX: number, clientY: number) => {
+    const r = board.current!.getBoundingClientRect();
+    return {
+      cx: Math.floor(((clientX - r.left) / r.width) * maze.cols),
+      cy: Math.floor(((clientY - r.top) / r.height) * maze.rows),
+    };
+  };
+  const follow = (clientX: number, clientY: number) => {
+    const { cx, cy } = cellAt(clientX, clientY);
+    if (cx < 0 || cy < 0 || cx >= maze.cols || cy >= maze.rows) return;
+    const { x, y } = posRef.current;
+    // Only step into a neighbouring cell; a wall in between simply blocks.
+    if (Math.abs(cx - x) + Math.abs(cy - y) !== 1) return;
+    const d: Dir = cx > x ? "right" : cx < x ? "left" : cy > y ? "down" : "up";
+    stepRef.current(d, true);
+  };
 
   // Wall lines for the SVG: each cell draws its top and left walls, plus the outer frame.
   const walls = useMemo(() => {
@@ -161,16 +201,19 @@ const MazeGame: React.FC<GameProps & { level?: number }> = ({ onComplete, onBack
         <div
           className="bb-maze-board"
           style={{ aspectRatio: `${maze.cols} / ${maze.rows}` }}
-          onPointerDown={(e) => { swipe.current = { x: e.clientX, y: e.clientY }; }}
-          onPointerUp={(e) => {
-            const s = swipe.current;
-            swipe.current = null;
-            if (!s) return;
-            const dx = e.clientX - s.x;
-            const dy = e.clientY - s.y;
-            if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
-            go(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up"));
+          ref={board}
+          onPointerDown={(e) => {
+            const { cx, cy } = cellAt(e.clientX, e.clientY);
+            const { x, y } = posRef.current;
+            // Tracing starts when the finger lands on Bibi or right next to her.
+            if (Math.abs(cx - x) + Math.abs(cy - y) > 1) return;
+            tracing.current = true;
+            e.currentTarget.setPointerCapture(e.pointerId);
+            follow(e.clientX, e.clientY);
           }}
+          onPointerMove={(e) => { if (tracing.current) follow(e.clientX, e.clientY); }}
+          onPointerUp={() => { tracing.current = false; }}
+          onPointerCancel={() => { tracing.current = false; }}
         >
           <svg className="bb-maze-svg" viewBox={`-0.1 -0.1 ${maze.cols + 0.2} ${maze.rows + 0.2}`} preserveAspectRatio="none" aria-hidden="true">
             <path d={trailPath} fill="none" stroke="#f7cf5d" strokeWidth="0.22" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="0.05 0.28" />
@@ -194,10 +237,10 @@ const MazeGame: React.FC<GameProps & { level?: number }> = ({ onComplete, onBack
           </span>
         </div>
         <div className="bb-maze-pad">
-          <button type="button" className="hop-move-button bb-maze-up" onClick={() => go("up")} aria-label="up"><IconArrow dir="up" size={34} /></button>
-          <button type="button" className="hop-move-button bb-maze-left" onClick={() => go("left")} aria-label="left"><IconArrow dir="left" size={34} /></button>
-          <button type="button" className="hop-move-button bb-maze-right" onClick={() => go("right")} aria-label="right"><IconArrow dir="right" size={34} /></button>
-          <button type="button" className="hop-move-button bb-maze-down" onClick={() => go("down")} aria-label="down"><IconArrow dir="down" size={34} /></button>
+          <button type="button" className="hop-move-button bb-maze-up" onPointerDown={(e) => { e.preventDefault(); startHold("up"); }} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={(e) => e.preventDefault()} aria-label="up"><IconArrow dir="up" size={34} /></button>
+          <button type="button" className="hop-move-button bb-maze-left" onPointerDown={(e) => { e.preventDefault(); startHold("left"); }} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={(e) => e.preventDefault()} aria-label="left"><IconArrow dir="left" size={34} /></button>
+          <button type="button" className="hop-move-button bb-maze-right" onPointerDown={(e) => { e.preventDefault(); startHold("right"); }} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={(e) => e.preventDefault()} aria-label="right"><IconArrow dir="right" size={34} /></button>
+          <button type="button" className="hop-move-button bb-maze-down" onPointerDown={(e) => { e.preventDefault(); startHold("down"); }} onPointerUp={stopHold} onPointerLeave={stopHold} onPointerCancel={stopHold} onContextMenu={(e) => e.preventDefault()} aria-label="down"><IconArrow dir="down" size={34} /></button>
         </div>
       </div>
     </GameShell>

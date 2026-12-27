@@ -9,7 +9,7 @@ import { BeeMascot } from "./Bee";
 import Picto from "../Picto";
 
 /** Small, hand-built cover scenes for the game cards. No photo or licensed art. */
-const MissionArt: React.FC<{ game: GameId; className?: string }> = ({ game, className }) => {
+const MissionArt: React.FC<{ game: GameId; className?: string; fallback?: string }> = ({ game, className, fallback }) => {
   const art = (() => {
     switch (game) {
       case "memory":
@@ -208,7 +208,7 @@ const MissionArt: React.FC<{ game: GameId; className?: string }> = ({ game, clas
           </>
         );
       default:
-        return null;
+        return fallback ? <Picto id={fallback} /> : null;
     }
   })();
 

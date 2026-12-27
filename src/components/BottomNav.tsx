@@ -21,7 +21,7 @@ const BottomNav: React.FC<{ tab: Tab; onChange: (t: Tab) => void; progress: Prog
   const giftReady = plan.every((m) => done.includes(m.id)) && !dailyClaimed(progress);
   const tabs: Tab[] = ["play", "stickers", "badges", "parents"];
   return (
-    <nav className="bb-nav" aria-label="Babblebee">
+    <nav className="bb-nav" aria-label="Tikitoo">
       {tabs.map((id) => (
         <button
           key={id}

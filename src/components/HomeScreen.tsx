@@ -138,7 +138,7 @@ const Hub: React.FC<{
             return (
               <li key={m.id} className={`bb-step${isDone ? " is-done" : ""}${isNext ? " is-next" : ""}`}>
                 <button type="button" onClick={() => onOpen(m)} aria-label={`${i + 1}. ${m.title[lang]}`} style={{ "--accent": m.color } as React.CSSProperties}>
-                  <span className="bb-step-art">{m.engine ? <Picto id={m.icon} /> : <MissionArt game={m.id} />}</span>
+                  <span className="bb-step-art">{m.engine ? <Picto id={m.icon} /> : <MissionArt game={m.id} fallback={m.icon} />}</span>
                   {isDone && <span className="bb-step-check"><PlayIcon name="check-mark-button" /></span>}
                 </button>
                 <span className="bb-step-label">{m.title[lang]}</span>
@@ -202,7 +202,7 @@ export const GameCard: React.FC<{ mission: Mission; stars: number; onOpen: (m: M
       aria-label={`${label ?? mission.title[lang]}. ${stars} / 3`}
     >
       <span className="bb-card-art">
-        {mission.engine ? <Picto id={mission.icon} /> : <MissionArt game={mission.id} />}
+        {mission.engine ? <Picto id={mission.icon} /> : <MissionArt game={mission.id} fallback={mission.icon} />}
         {level > 1 && <span className="bb-card-level" aria-label={`Level ${level}`}>{level}</span>}
       </span>
       <span className="bb-card-copy">

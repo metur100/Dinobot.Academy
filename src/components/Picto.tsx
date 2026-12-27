@@ -15,9 +15,15 @@ export const resolvePicto = (idOrToken?: string): string => {
   return PICTO[idOrToken] ?? idOrToken;
 };
 
+/** Image URL for sticker pictures (f: tokens), or null for drawn ones. */
+export const pictoSrc = (id: string): string | null => {
+  const v = resolvePicto(id);
+  return v.startsWith("f:") ? `${BASE}icons/cozy/${v.slice(2)}.svg` : null;
+};
+
 /**
  * Renders a vocabulary picture from the expanded picture set:
- * Babblebee cozy stickers (made from Fluent Emoji, MIT, by scripts/cozy-icons.mjs),
+ * Tikitoo cozy stickers (made from Fluent Emoji, MIT, by scripts/cozy-icons.mjs),
  * our own drawn icons, shape glyphs/colours, or a small CSS-drawn prop.
  */
 const Picto: React.FC<{ id?: string; token?: string; className?: string; alt?: string }> = ({ id, token, className, alt }) => {

@@ -1,9 +1,9 @@
 /**
- * Local-only progress for Babblebee: stars, daily streak, daily adventure,
+ * Local-only progress for Tikitoo: stars, daily streak, daily adventure,
  * sticker album, badges and practice counters. Nothing leaves the device.
  */
 import type { Lang } from "./i18n";
-import { MISSIONS, missionsFor, type GroupId, type Mission } from "./content";
+import { GROUP_ORDER, MISSIONS, missionsFor, type GroupId, type Mission } from "./content";
 import { SPEECH_SOUNDS } from "./speech";
 import { MASTERY_ACTS, SOUND_ACTS, soundMissionId } from "./catalog";
 
@@ -132,7 +132,7 @@ export interface BadgeDef {
 
 const totalStars = (p: Progress) => Object.values(p.stars).reduce((a, b) => a + b, 0);
 const playedIn = (p: Progress, group: GroupId) => MISSIONS.filter((m) => m.group === group && (p.plays[m.id] ?? 0) > 0).length;
-const groupsTried = (p: Progress) => (["sounds", "mouth", "listen", "words", "think", "create"] as GroupId[]).filter((g) => playedIn(p, g) > 0).length;
+const groupsTried = (p: Progress) => GROUP_ORDER.filter((g) => playedIn(p, g) > 0).length;
 export const soundMastery = (p: Progress, lang: Lang, sound: string) =>
   MASTERY_ACTS.reduce((sum, act) => sum + (p.stars[soundMissionId(lang, sound, act)] ?? 0), 0);
 const masteredSounds = (p: Progress, lang: Lang) => SPEECH_SOUNDS[lang].filter((s) => soundMastery(p, lang, s.id) >= 9).length;

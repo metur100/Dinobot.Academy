@@ -1,5 +1,5 @@
 /**
- * Babblebee catalogue: six worlds built around speech and language goals.
+ * Tikitoo catalogue: worlds for speech, language, letters, numbers, logic, action, pretend play and creativity.
  *
  * Fewer, deeper games: each one trains a named skill (articulation, oral-motor
  * control, breath, listening, vocabulary, sentences, thinking) and has enough
@@ -43,6 +43,10 @@ export const SKILL = {
   story: T("Telling a story", "Geschichten erzählen", "Pričanje priče"),
   thinking: T("Thinking & sorting", "Denken & Ordnen", "Mišljenje i razvrstavanje"),
   numbers: T("Numbers", "Zahlen", "Brojevi"),
+  letters: T("Letters", "Buchstaben", "Slova"),
+  reflex: T("Quick hands", "Schnelle Hände", "Brze ruke"),
+  pretend: T("Everyday life", "Alltag", "Svakodnevica"),
+  music: T("Rhythm & melody", "Rhythmus & Melodie", "Ritam i melodija"),
   focus: T("Calm focus", "Ruhige Konzentration", "Mirna pažnja"),
   creativity: T("Imagination", "Fantasie", "Mašta"),
 };
@@ -113,8 +117,8 @@ export const CATALOG: CatalogEntry[] = [
   e("li-drum", "listen", "drum", T("Syllable Drum", "Silbentrommel", "Bubanj slogova"), SKILL.rhyme, "drum"),
   e("li-shop", "listen", "basket", T("Shopping List", "Einkaufsliste", "Lista za kupovinu"), SKILL.memory, "shop", { items: FOOD.filter((f) => !["salad", "honey"].includes(f)) }),
   e("echo", "listen", "i:music", T("Echo Pals", "Echo-Freunde", "Eho prijatelji"), SKILL.memory),
-  e("letterTrain", "listen", "train", T("Sound Train", "Lautzug", "Voz glasova"), SKILL.awareness),
-  e("li-first", "listen", "i:bubble", T("First Sound", "Anlaut", "Prvi glas"), SKILL.awareness, "quiz", { mode: "initial", items: ["dog", "cat", "cow", "duck", "pig", "frog", "owl", "fish", "horse", "rabbit", "sheep", "apple", "banana", "carrot", "cake", "milk", "egg", "lemon", "zebra", "goat"], rounds: 10 }),
+  e("letterTrain", "letters", "train", T("Sound Train", "Lautzug", "Voz glasova"), SKILL.awareness),
+  e("li-first", "letters", "i:bubble", T("First Sound", "Anlaut", "Prvi glas"), SKILL.awareness, "quiz", { mode: "initial", items: ["dog", "cat", "cow", "duck", "pig", "frog", "owl", "fish", "horse", "rabbit", "sheep", "apple", "banana", "carrot", "cake", "milk", "egg", "lemon", "zebra", "goat"], rounds: 10 }),
 
   /* Words & sentences: naming, vocabulary, sentence understanding, story */
   e("wd-name-animals", "words", "lion", T("Name the Animals", "Tiere benennen", "Imenuj životinje"), SKILL.naming, "say", { words: ANIMALS, rounds: 10 }),
@@ -127,9 +131,9 @@ export const CATALOG: CatalogEntry[] = [
   e("wd-home", "words", "t_shirt", T("Home & Clothes", "Zuhause & Kleidung", "Dom i odjeća"), SKILL.vocabulary, "quiz", { mode: "word", items: [...HOME, ...CLOTHES], rounds: 10, options: 4 }),
   e("wd-go", "words", "bus", T("Vehicles & Places", "Fahrzeuge & Orte", "Vozila i mjesta"), SKILL.vocabulary, "quiz", { mode: "word", items: [...GO, ...PLACES], rounds: 10, options: 4 }),
   e("wd-odd", "words", "puzzle_piece", T("What Doesn't Belong?", "Was passt nicht?", "Šta ne pripada?"), SKILL.thinking, "quiz", { mode: "odd", groups: [FARM, FRUITS, CLOTHES, GO, SEA, HOME.slice(0, 9)], rounds: 10, options: 4 }),
-  e("wd-colors", "words", "crayon", T("Colours", "Farben", "Boje"), SKILL.vocabulary, "quiz", { mode: "word", items: COLORS, rounds: 8, options: 3 }),
-  e("wd-shapes", "words", "triangle", T("Shapes", "Formen", "Oblici"), SKILL.vocabulary, "quiz", { mode: "word", items: SHAPE_WORDS, rounds: 8, options: 3 }),
-  e("wd-spell", "words", "play:pencil", T("Word Builder", "Wörter bauen", "Slaganje riječi"), SKILL.awareness, "spell", { words: ["cat", "dog", "pig", "duck", "fish", "frog", "owl", "cow", "sun", "egg", "milk", "cake", "bus", "hat"], rounds: 8 }),
+  e("wd-colors", "numbers", "crayon", T("Colours", "Farben", "Boje"), SKILL.vocabulary, "quiz", { mode: "word", items: COLORS, rounds: 8, options: 3 }),
+  e("wd-shapes", "numbers", "triangle", T("Shapes", "Formen", "Oblici"), SKILL.vocabulary, "quiz", { mode: "word", items: SHAPE_WORDS, rounds: 8, options: 3 }),
+  e("wd-spell", "letters", "play:pencil", T("Word Builder", "Wörter bauen", "Slaganje riječi"), SKILL.awareness, "spell", { words: ["cat", "dog", "pig", "duck", "fish", "frog", "owl", "cow", "sun", "egg", "milk", "cake", "bus", "hat"], rounds: 8 }),
 
   /* Think & count */
   e("memory", "think", "i:blocks", T("Peek-a-Boo Pairs", "Guck-guck-Paare", "Parovi skrivalice"), SKILL.focus),
@@ -147,19 +151,48 @@ export const CATALOG: CatalogEntry[] = [
     { title: T("Sea", "Meer", "More"), icon: "ship", scene: "sea", items: ["ship", "boat", "whale", "dolphin", "fish", "octopus"] },
     { title: T("Sky", "Himmel", "Nebo"), icon: "airplane", scene: "sky", items: ["airplane", "rocket", "helicopter", "kite", "balloon", "bird", "eagle", "butterfly"] },
   ] }),
-  e("th-count", "think", "play:input-numbers", T("Counting", "Zählen", "Brojanje"), SKILL.numbers, "count", { kind: "count", items: ["apple", "duck", "star", "fish", "balloon", "cookie", "strawberry", "bee"], rounds: 10 }),
-  e("th-numbers", "think", "play:input-numbers", T("Hear the Number", "Zahlen hören", "Prepoznaj broj"), SKILL.numbers, "quiz", { mode: "number", items: NUMBERS, rounds: 10, options: 3 }),
-  e("th-more", "think", "apple", T("More or Fewer?", "Mehr oder weniger?", "Više ili manje?"), SKILL.numbers, "count", { kind: "more", itemA: "apple", itemB: "banana", rounds: 8 }),
-  e("mathRocket", "think", "rocket", T("Number Rocket", "Zahlenrakete", "Raketa brojeva"), SKILL.numbers),
-  e("shapeSorter", "think", "circle", T("Shape Nest", "Formennest", "Gnijezdo oblika"), SKILL.thinking),
-  e("feedDino", "think", "cookie", T("Snack Time", "Snackzeit", "Vrijeme za užinu"), SKILL.thinking),
+  e("th-count", "numbers", "play:input-numbers", T("Counting", "Zählen", "Brojanje"), SKILL.numbers, "count", { kind: "count", items: ["apple", "duck", "star", "fish", "balloon", "cookie", "strawberry", "bee"], rounds: 10 }),
+  e("th-numbers", "numbers", "play:input-numbers", T("Hear the Number", "Zahlen hören", "Prepoznaj broj"), SKILL.numbers, "quiz", { mode: "number", items: NUMBERS, rounds: 10, options: 3 }),
+  e("th-more", "numbers", "apple", T("More or Fewer?", "Mehr oder weniger?", "Više ili manje?"), SKILL.numbers, "count", { kind: "more", itemA: "apple", itemB: "banana", rounds: 8 }),
+  e("mathRocket", "numbers", "rocket", T("Number Rocket", "Zahlenrakete", "Raketa brojeva"), SKILL.numbers),
+  e("shapeSorter", "numbers", "circle", T("Shape Nest", "Formennest", "Gnijezdo oblika"), SKILL.thinking),
+  e("feedDino", "play", "cookie", T("Snack Time", "Snackzeit", "Vrijeme za užinu"), SKILL.thinking),
+
+  /* Letters & reading */
+  e("letterTrace", "letters", "play:pencil", T("Letter Tracing", "Buchstaben malen", "Piši slova"), SKILL.letters),
+  e("letterPop", "letters", "balloon", T("Letter Balloons", "Buchstaben-Ballons", "Baloni sa slovima"), SKILL.letters),
+
+  /* Numbers & shapes */
+  e("numberTrace", "numbers", "play:pencil", T("Number Tracing", "Zahlen malen", "Piši brojeve"), SKILL.numbers),
+  e("connectDots", "numbers", "star", T("Dot to Dot", "Punkt zu Punkt", "Spoji tačke"), SKILL.numbers),
+  e("sizeOrder", "numbers", "bear", T("Small to Big", "Klein bis groß", "Od malog do velikog"), SKILL.thinking),
+
+  /* Puzzles & logic (new) */
+  e("spotDiff", "think", "i:eye", T("Spot the Difference", "Finde den Unterschied", "Pronađi razlike"), SKILL.focus),
+  e("picSudoku", "think", "puzzle_piece", T("Picture Sudoku", "Bilder-Sudoku", "Sudoku sa slikama"), SKILL.thinking),
+  e("whatsMissing", "think", "teddy", T("What's Missing?", "Was fehlt?", "Šta nedostaje?"), SKILL.memory),
+
+  /* Listening (new) */
+  e("bingo", "listen", "game_die", T("Picture Bingo", "Bilder-Bingo", "Bingo sa slikama"), SKILL.listening),
+
+  /* Action games */
+  e("runner", "action", "dinosaur", T("Dino Dash", "Dino-Lauf", "Dino trka"), SKILL.reflex),
+  e("fruitCatch", "action", "basket", T("Fruit Catch", "Obst fangen", "Hvataj voće"), SKILL.reflex),
+  e("fishing", "action", "fish", T("Gone Fishing", "Angeln", "Pecanje"), SKILL.reflex),
+
+  /* Pretend play */
+  e("pizzaChef", "play", "pizza", T("Pizza Chef", "Pizzabäcker", "Mali pizza majstor"), SKILL.pretend),
+  e("dressUp", "play", "umbrella", T("Dress for the Weather", "Wetter-Anziehen", "Obuci se za vrijeme"), SKILL.pretend),
+  e("bathTime", "play", "soap", T("Bath Time", "Badezeit", "Vrijeme za kupanje"), SKILL.pretend),
 
   /* Create & relax (rewards and calm play) */
+  e("drawing", "create", "crayon", T("Drawing Pad", "Malblock", "Crtanka"), SKILL.creativity),
+  e("musicMaker", "create", "guitar", T("Rainbow Xylophone", "Regenbogen-Xylophon", "Dugin ksilofon"), SKILL.music),
   e("coloring", "create", "art_palette", T("Coloring", "Ausmalen", "Bojanka"), SKILL.creativity),
   e("stickerStudio", "create", "unicorn", T("Sticker Studio", "Sticker-Studio", "Studio naljepnica"), SKILL.creativity),
   e("cr-farm", "create", "cow", T("Sticker Farm", "Sticker-Bauernhof", "Farma naljepnica"), SKILL.creativity, "sticker", { scene: "farm", sky: "linear-gradient(#bde5f5 0%, #e8f5e1 55%, #b4dc99 100%)", stickers: ["cow", "sheep", "pig", "duck", "horse", "rooster", "cat", "dog", "tree", "sun", "cloud", "flower"], goal: 8 }),
   e("cr-ocean", "create", "fish", T("Sticker Ocean", "Ozean-Sticker", "Naljepnice iz mora"), SKILL.creativity, "sticker", { scene: "ocean", sky: "linear-gradient(#a8dff5 0%, #dff4f3 54%, #f8dfb4 62%, #f0cf8b 100%)", stickers: ["fish", "whale", "dolphin", "octopus", "crab", "jellyfish", "shark", "turtle", "seal", "shell", "ship", "sun"], goal: 8 }),
-  e("balloons", "create", "balloon", T("Balloon Pop", "Ballon-Party", "Balon zabava"), SKILL.focus, "pop", { variant: "balloons", rounds: 4, perRound: 10, scenes: ["meadow", "beach", "space", "garden"] }),
-  e("fu-bubbles", "create", "bubble", T("Bubble Pop", "Seifenblasen", "Mjehurići"), SKILL.focus, "pop", { variant: "bubbles", rounds: 3, perRound: 8, scenes: ["bubbles", "bubbles2", "rainbow"] }),
-  e("cloudHop", "create", "cloud", T("Cloud Hop", "Wolkenhüpfen", "Skakanje po oblacima"), SKILL.focus),
+  e("balloons", "action", "balloon", T("Balloon Pop", "Ballon-Party", "Balon zabava"), SKILL.focus, "pop", { variant: "balloons", rounds: 4, perRound: 10, scenes: ["meadow", "beach", "space", "garden"] }),
+  e("fu-bubbles", "action", "bubble", T("Bubble Pop", "Seifenblasen", "Mjehurići"), SKILL.focus, "pop", { variant: "bubbles", rounds: 3, perRound: 8, scenes: ["bubbles", "bubbles2", "rainbow"] }),
+  e("cloudHop", "action", "cloud", T("Cloud Hop", "Wolkenhüpfen", "Skakanje po oblacima"), SKILL.focus),
 ];

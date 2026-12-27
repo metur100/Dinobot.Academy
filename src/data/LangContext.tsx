@@ -53,7 +53,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => {
     document.documentElement.lang = lang;
     const labels = LANGUAGES.find((l) => l.code === lang)?.label ?? lang;
-    document.title = `Babblebee — Kids Speech Games (${labels})`;
+    document.title = `Tikitoo — Kids Learning Games (${labels})`;
   }, [lang]);
 
   const value = useMemo<Ctx>(

@@ -12,8 +12,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icons/*.png", "icons/icon.svg", "fonts/*.woff2"],
       manifest: {
-        name: "Babblebee: Kids Speech Games",
-        short_name: "Babblebee",
+        name: "Tikitoo: Kids Learning Games",
+        short_name: "Tikitoo",
         description:
           "Speech therapy games for ages 3–6: speech sounds, mouth gym, listening, rhymes and words. Daily practice, offline, no ads, no accounts.",
         lang: "en",

@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * Babblebee's own interface icons: chunky shapes with a warm ink outline in
+ * Tikitoo's own interface icons: chunky shapes with a warm ink outline in
  * the honey palette, drawn for this app (no emoji).
  */
 export const INK = "#5A3E2E";

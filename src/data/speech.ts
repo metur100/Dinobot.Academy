@@ -1,5 +1,5 @@
 /**
- * Speech-therapy (logopedic) content for Babblebee.
+ * Speech-therapy (logopedic) content for Tikitoo.
  *
  * Every word is a vocabulary id from voice-source.json, so it has a picture
  * and a recorded voice clip in all three languages. The sound sets differ per

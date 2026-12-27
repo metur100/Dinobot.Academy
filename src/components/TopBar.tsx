@@ -12,8 +12,11 @@ interface Props {
   streak?: number;
 }
 
+const BASE = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+
+/** Tikitoo logo: Tiko the toucan on the app-icon tile. */
 export const BrandBee: React.FC<{ className?: string }> = ({ className }) => (
-  <span className={`bb-brand-mark ${className ?? ""}`} aria-hidden="true"><Picto token="bee:happy" /></span>
+  <span className={`bb-brand-mark bb-brand-toucan ${className ?? ""}`} aria-hidden="true"><img src={`${BASE}icons/icon.svg`} alt="" draggable={false} /></span>
 );
 
 const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings, streak }) => {

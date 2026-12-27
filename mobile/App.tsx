@@ -19,7 +19,7 @@ import { WebView } from "react-native-webview";
 import { ExpoSpeechRecognitionModule } from "expo-speech-recognition";
 
 /**
- * Babblebee — React Native (Expo) shell for iOS and Android.
+ * Tikitoo — React Native (Expo) shell for iOS and Android.
  *
  * The games, artwork and voice pack are the same offline-ready web app in
  * ../dist. The shell adds what a WebView cannot do alone: the system speech
@@ -220,7 +220,7 @@ export default function App() {
           {loading && !failed && (
             <View style={styles.loading} pointerEvents="none">
               <Image source={require("./assets/icon.png")} style={styles.loadingBee} />
-              <Text style={styles.loadingTitle}>Babblebee</Text>
+              <Text style={styles.loadingTitle}>Tikitoo</Text>
               <ActivityIndicator size="large" color="#E0A23A" />
             </View>
           )}
@@ -230,7 +230,7 @@ export default function App() {
               <View style={styles.errorBadge}>
                 <Text style={styles.errorBadgeText}>✦</Text>
               </View>
-              <Text style={styles.errorTitle}>Babblebee</Text>
+              <Text style={styles.errorTitle}>Tikitoo</Text>
               <Text style={styles.errorText}>
                 We couldn&apos;t reach the games. Please check your internet connection and try again.
               </Text>

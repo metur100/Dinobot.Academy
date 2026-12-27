@@ -581,6 +581,86 @@
     },
     "snd.bs.v": {
       "bs": "V, kao voz."
+    },
+    "ins.trace": {
+      "en": "Paint over it with your finger.",
+      "de": "Male mit dem Finger darüber.",
+      "bs": "Oboji ga prstom."
+    },
+    "ins.letterpop": {
+      "en": "Pop the balloons with this letter.",
+      "de": "Lass die Ballons mit diesem Buchstaben platzen.",
+      "bs": "Pucaj balone s ovim slovom."
+    },
+    "ins.dots": {
+      "en": "Tap the dots in order. One, two, three!",
+      "de": "Tippe die Punkte der Reihe nach. Eins, zwei, drei!",
+      "bs": "Dodiruj tačke redom. Jedan, dva, tri!"
+    },
+    "ins.size": {
+      "en": "Put them in order, from small to big.",
+      "de": "Ordne sie, von klein bis groß.",
+      "bs": "Poredaj ih, od malog do velikog."
+    },
+    "ins.diff": {
+      "en": "Find what is different in the bottom picture.",
+      "de": "Finde, was im unteren Bild anders ist.",
+      "bs": "Pronađi šta je drugačije na donjoj slici."
+    },
+    "ins.sudoku": {
+      "en": "Each picture only once in every row and column.",
+      "de": "Jedes Bild nur einmal in jeder Reihe und Spalte.",
+      "bs": "Svaka slika samo jednom u svakom redu i koloni."
+    },
+    "ins.look": {
+      "en": "Look carefully!",
+      "de": "Schau genau hin!",
+      "bs": "Pogledaj dobro!"
+    },
+    "ins.missing": {
+      "en": "What is missing?",
+      "de": "Was fehlt?",
+      "bs": "Šta nedostaje?"
+    },
+    "ins.bingo": {
+      "en": "Listen and find the picture. Make a line for Bingo!",
+      "de": "Hör zu und finde das Bild. Eine Reihe ist Bingo!",
+      "bs": "Slušaj i pronađi sliku. Cijeli red je Bingo!"
+    },
+    "ins.fruit": {
+      "en": "Catch the fruit, but watch out for the cactus!",
+      "de": "Fang das Obst, aber pass auf den Kaktus auf!",
+      "bs": "Hvataj voće, ali pazi na kaktus!"
+    },
+    "ins.fishing": {
+      "en": "Move the boat and tap the water to fish.",
+      "de": "Bewege das Boot und tippe aufs Wasser zum Angeln.",
+      "bs": "Pomjeri čamac i dodirni vodu da pecaš."
+    },
+    "ins.runner": {
+      "en": "Tap to jump over the obstacles!",
+      "de": "Tippe, um über die Hindernisse zu springen!",
+      "bs": "Dodirni da skočiš preko prepreka!"
+    },
+    "ins.music": {
+      "en": "Tap the glowing bar to play a song.",
+      "de": "Tippe auf den leuchtenden Stab und spiel ein Lied.",
+      "bs": "Dodirni pločicu koja svijetli i sviraj pjesmu."
+    },
+    "ins.pizza": {
+      "en": "Make the pizza the guest ordered.",
+      "de": "Mach die Pizza, die der Gast bestellt hat.",
+      "bs": "Napravi pizzu koju je gost naručio."
+    },
+    "ins.dress": {
+      "en": "What should we wear in this weather?",
+      "de": "Was ziehen wir bei diesem Wetter an?",
+      "bs": "Šta da obučemo po ovom vremenu?"
+    },
+    "ins.bath": {
+      "en": "Scrub with soap, then rinse with water.",
+      "de": "Schrubb mit Seife, dann spül mit Wasser.",
+      "bs": "Istrljaj sapunom, pa isperi vodom."
     }
   },
   "vocab": {

@@ -612,5 +612,19 @@ export const sounds = {
     void speakWithDevice(text, lang);
   },
 
+  /** Xylophone note: index on the C-major scale starting at middle C (0..7). */
+  note(i: number) {
+    if (!enabled) return;
+    try {
+      const SCALE = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25, 587.33, 659.25];
+      const f = SCALE[Math.max(0, Math.min(SCALE.length - 1, i))];
+      tone({ freq: f, dur: 900, type: "sine", gain: 0.09, attack: 4 });
+      tone({ freq: f * 2, dur: 380, type: "triangle", gain: 0.025, attack: 3 });
+      tone({ freq: f * 4.2, dur: 120, type: "sine", gain: 0.012, attack: 2 });
+    } catch {
+      // Audio is optional.
+    }
+  },
+
   stopVoice: stopAll,
 };

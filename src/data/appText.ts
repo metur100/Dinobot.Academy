@@ -1,7 +1,7 @@
 import type { Lang } from "./i18n";
 
 const en = {
-  brand: { name: "Babblebee", tagline: "Kids speech games" },
+  brand: { name: "Tikitoo", tagline: "Play, talk & learn" },
   nav: { play: "Play", stickers: "Stickers", badges: "Badges", parents: "Parents" },
   home: {
     hello: "Hi! Ready to talk?",
@@ -15,7 +15,7 @@ const en = {
     streak: "days in a row",
     streakStart: "Play today to start a streak!",
     back: "All worlds",
-    exitTitle: "Leave Babblebee?",
+    exitTitle: "Leave Tikitoo?",
     exitText: "Bibi will wait for you. See you soon!",
     exitStay: "Keep playing",
     exitGo: "Exit",
@@ -67,7 +67,7 @@ const en = {
     flyTip: "Make a long sound, like aaaa, and Bibi flies up!",
     flyHold: "Hold to fly",
     flyListen: "I'm listening",
-    mazeTip: "Swipe or use the arrows to lead Bibi to the flower",
+    mazeTip: "Hold an arrow or drag Bibi with your finger",
     hopOver: "Oh no! The storm clouds got Bibi.",
     hopTip: "Catch stars, dodge the grey clouds!",
   },
@@ -132,7 +132,7 @@ const en = {
       "Do the Mouth Gym before speech sounds: it warms up lips, tongue and breath.",
       "Use the slower voice in Settings for new or difficult words.",
     ],
-    disclaimer: "Babblebee is playful practice. It is not a diagnosis or a replacement for a speech and language therapist. If you are worried about your child's speech, please ask a professional.",
+    disclaimer: "Tikitoo is playful practice. It is not a diagnosis or a replacement for a speech and language therapist. If you are worried about your child's speech, please ask a professional.",
     reset: "Reset all progress",
     resetConfirm: "Really delete all stars, stickers and badges?",
     yes: "Yes, reset",
@@ -144,7 +144,7 @@ const en = {
 export type AppText = typeof en;
 
 const de: AppText = {
-  brand: { name: "Babblebee", tagline: "Sprechen lernen" },
+  brand: { name: "Tikitoo", tagline: "Spielen, sprechen & lernen" },
   nav: { play: "Spielen", stickers: "Sticker", badges: "Abzeichen", parents: "Eltern" },
   home: {
     hello: "Hallo! Bereit zum Sprechen?",
@@ -158,7 +158,7 @@ const de: AppText = {
     streak: "Tage am Stück",
     streakStart: "Spiele heute und starte eine Serie!",
     back: "Alle Welten",
-    exitTitle: "Babblebee beenden?",
+    exitTitle: "Tikitoo beenden?",
     exitText: "Bibi wartet auf dich. Bis bald!",
     exitStay: "Weiterspielen",
     exitGo: "Beenden",
@@ -210,7 +210,7 @@ const de: AppText = {
     flyTip: "Mach einen langen Laut, wie aaaa, und Bibi fliegt hoch!",
     flyHold: "Halten zum Fliegen",
     flyListen: "Ich höre zu",
-    mazeTip: "Wische oder nutze die Pfeile, um Bibi zur Blume zu bringen",
+    mazeTip: "Halte einen Pfeil oder zieh Bibi mit dem Finger",
     hopOver: "Oh nein! Die Gewitterwolken haben Bibi erwischt.",
     hopTip: "Fang Sterne, weich den grauen Wolken aus!",
   },
@@ -275,7 +275,7 @@ const de: AppText = {
       "Machen Sie das Mund-Turnen vor den Lauten: Es wärmt Lippen, Zunge und Atem auf.",
       "Nutzen Sie bei neuen oder schweren Wörtern die langsame Stimme in den Einstellungen.",
     ],
-    disclaimer: "Babblebee ist spielerisches Üben. Es ersetzt keine Diagnose und keine Logopädie. Wenn Sie sich Sorgen um die Sprache Ihres Kindes machen, fragen Sie bitte eine Fachperson.",
+    disclaimer: "Tikitoo ist spielerisches Üben. Es ersetzt keine Diagnose und keine Logopädie. Wenn Sie sich Sorgen um die Sprache Ihres Kindes machen, fragen Sie bitte eine Fachperson.",
     reset: "Fortschritt zurücksetzen",
     resetConfirm: "Wirklich alle Sterne, Sticker und Abzeichen löschen?",
     yes: "Ja, zurücksetzen",
@@ -285,7 +285,7 @@ const de: AppText = {
 };
 
 const bs: AppText = {
-  brand: { name: "Babblebee", tagline: "Igre govora" },
+  brand: { name: "Tikitoo", tagline: "Igraj, pričaj i uči" },
   nav: { play: "Igraj", stickers: "Naljepnice", badges: "Značke", parents: "Roditelji" },
   home: {
     hello: "Zdravo! Hajde da pričamo!",
@@ -299,7 +299,7 @@ const bs: AppText = {
     streak: "dana zaredom",
     streakStart: "Igraj danas i započni niz!",
     back: "Svi svjetovi",
-    exitTitle: "Izaći iz Babblebee?",
+    exitTitle: "Izaći iz Tikitoo?",
     exitText: "Bibi te čeka. Vidimo se uskoro!",
     exitStay: "Nastavi igru",
     exitGo: "Izađi",
@@ -351,7 +351,7 @@ const bs: AppText = {
     flyTip: "Izgovori dugi glas, kao aaaa, i Bibi leti gore!",
     flyHold: "Drži za let",
     flyListen: "Slušam",
-    mazeTip: "Prevuci prstom ili koristi strelice da odvedeš Bibi do cvijeta",
+    mazeTip: "Drži strelicu ili vodi Bibi prstom",
     hopOver: "Ups! Olujni oblaci su uhvatili Bibi.",
     hopTip: "Hvataj zvijezde, izbjegavaj sive oblake!",
   },
@@ -416,7 +416,7 @@ const bs: AppText = {
       "Prije glasova uradite gimnastiku usta: zagrije usne, jezik i dah.",
       "Za nove ili teške riječi uključite sporiji glas u postavkama.",
     ],
-    disclaimer: "Babblebee je vježba kroz igru. Nije dijagnoza niti zamjena za logopeda. Ako ste zabrinuti za govor svog djeteta, obratite se stručnjaku.",
+    disclaimer: "Tikitoo je vježba kroz igru. Nije dijagnoza niti zamjena za logopeda. Ako ste zabrinuti za govor svog djeteta, obratite se stručnjaku.",
     reset: "Obriši sav napredak",
     resetConfirm: "Zaista obrisati sve zvjezdice, naljepnice i značke?",
     yes: "Da, obriši",

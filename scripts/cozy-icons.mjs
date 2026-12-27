@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Babblebee "cozy sticker" picture style.
+ * Tikitoo "cozy sticker" picture style.
  *
  * Turns the flat Fluent Emoji SVGs (MIT) kept in art-src/fluent into the app's
  * own storybook-sticker look in public/icons/cozy:
