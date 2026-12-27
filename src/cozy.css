@@ -698,3 +698,134 @@ body {
 /* Tikitoo brand mark: the app icon tile (toucan). */
 .bb-brand-mark.bb-brand-toucan::before { display: none; }
 .bb-brand-mark.bb-brand-toucan img { display: block; width: 100%; height: 100%; border-radius: 28%; box-shadow: 0 3px 0 #1d8a82, 0 6px 14px rgba(31, 161, 151, 0.28); }
+
+/* =====================================================================
+   v7 "alive" layer: idle life for every picture and character.
+   Uses the individual translate / rotate / scale properties, so it adds
+   to the transforms games already set. Selectors sit in :where() (zero
+   specificity): any animation a game defines for its own pieces wins.
+   ===================================================================== */
+@keyframes al-pop { from { scale: 0.35; opacity: 0; } 65% { scale: 1.1; opacity: 1; } to { scale: 1; opacity: 1; } }
+@keyframes al-bob { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 -6%; rotate: 3deg; } }
+@keyframes al-sway { 0%, 100% { rotate: -5deg; } 50% { rotate: 5deg; } }
+@keyframes al-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.06; } }
+@keyframes al-hover { 0%, 100% { translate: 0 0; } 50% { translate: 0 -5%; } }
+@keyframes al-rise { from { translate: 0 26px; opacity: 0; scale: 0.92; } to { translate: 0 0; opacity: 1; scale: 1; } }
+@keyframes al-blink { 0%, 90%, 100% { scale: 1 1; } 94% { scale: 1 0.08; } }
+@keyframes al-wiggle { 0%, 84%, 100% { rotate: 0deg; } 88% { rotate: -9deg; } 92% { rotate: 8deg; } 96% { rotate: -4deg; } }
+@keyframes al-look { 0%, 30%, 100% { translate: 0 0; } 38%, 55% { translate: 2.5px -1px; } 63%, 80% { translate: -2.5px 0; } }
+
+/* --- pictures inside games: pop in, then bob gently, each on its own beat --- */
+:where(.game-main) :where(.picto) {
+  animation: al-pop 0.5s cubic-bezier(.2, 1.4, .4, 1) backwards, al-bob 2.9s ease-in-out 0.5s infinite;
+}
+:where(.game-main) :where(:nth-child(4n+2) > .picto) { animation-delay: 0.08s, 1.2s; animation-duration: 0.5s, 3.3s; }
+:where(.game-main) :where(:nth-child(4n+3) > .picto) { animation-delay: 0.16s, 0.6s; animation-duration: 0.5s, 2.5s; }
+:where(.game-main) :where(:nth-child(4n) > .picto) { animation-delay: 0.24s, 1.8s; animation-duration: 0.5s, 3.7s; }
+:where(.game-main) :where(:nth-child(3n) > .picto) { animation-name: al-pop, al-sway; }
+:where(.game-main) :where(:nth-child(5n) > .picto) { animation-name: al-pop, al-breathe; }
+/* fast physics games keep their own motion */
+:where(.game-shell--runner, .game-shell--cloudHop, .game-shell--drawing, .game-shell--maze) :where(.game-main .picto) { animation: none; }
+
+/* pressing anything in a game squishes it */
+:where(.game-main) :where(button:not(:disabled)) { transition: scale 0.12s ease; }
+:where(.game-main) :where(button:not(:disabled)):active { scale: 0.93; }
+
+/* --- Bibi: hovers, blinks, wiggles her antennae --- */
+:where(.bee) { animation: al-hover 2.4s ease-in-out infinite; }
+.bee-eyes { transform-box: fill-box; transform-origin: center; animation: al-blink 3.8s ease-in-out infinite; }
+.bee-antennae { transform-box: fill-box; transform-origin: 50% 100%; animation: al-wiggle 3.2s ease-in-out infinite; }
+
+/* --- Tiko the toucan --- */
+.tk { display: block; overflow: visible; width: 100%; height: 100%; }
+.tk-head { transform-box: view-box; transform-origin: 46px 86px; animation: tk-tilt 5.5s ease-in-out infinite; }
+.tk-eyes { transform-box: fill-box; transform-origin: center; animation: al-blink 3.6s ease-in-out infinite; }
+.tk-pupils { animation: al-look 6.5s ease-in-out infinite; }
+.tk-tuft { transform-box: fill-box; transform-origin: 30% 100%; animation: al-wiggle 2.6s ease-in-out infinite; }
+.tk-jaw { transform-box: view-box; transform-origin: 62px 72px; transition: rotate 0.15s ease; }
+.tk--talk .tk-jaw { animation: tk-chatter 0.2s ease-in-out infinite alternate; }
+.tk--cheer .tk-jaw { rotate: 16deg; }
+.tk--think .tk-head { animation: none; rotate: -8deg; }
+.tk.tk-jump { animation: tk-jump 0.62s cubic-bezier(.3, 1.5, .5, 1) 2; }
+.tk.tk-hop { animation: tk-jump 0.5s cubic-bezier(.3, 1.5, .5, 1) 1; }
+.tk.tk-no { animation: tk-no 0.5s ease-in-out 2; }
+@keyframes tk-tilt { 0%, 42%, 100% { rotate: 0deg; } 50% { rotate: -7deg; } 60% { rotate: 5deg; } 68% { rotate: 0deg; } }
+@keyframes tk-chatter { from { rotate: 0deg; } to { rotate: 15deg; } }
+@keyframes tk-jump { 0%, 100% { translate: 0 0; scale: 1; } 35% { translate: 0 -22%; scale: 1.08 0.94; } 70% { translate: 0 0; scale: 1.08 0.9; } }
+@keyframes tk-no { 0%, 100% { rotate: 0deg; } 25% { rotate: -12deg; } 75% { rotate: 12deg; } }
+
+/* Tiko in the game header (also the "hear it again" button) */
+.game-buddy {
+  position: relative; overflow: visible !important; padding: 3px !important;
+  background: radial-gradient(circle at 50% 35%, #b5f3e7, #4fc2b7) !important;
+  box-shadow: 0 4px 0 #2a958c !important;
+}
+.game-buddy .tk { position: relative; z-index: 2; width: 112%; height: 112%; margin: -6%; }
+.game-buddy::after {
+  content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 3px solid #7fdbcf; opacity: 0;
+  animation: tk-ring 3.4s ease-out infinite;
+}
+@keyframes tk-ring { 0%, 70% { opacity: 0; scale: 0.9; } 78% { opacity: 0.9; scale: 1; } 100% { opacity: 0; scale: 1.25; } }
+
+/* --- home: things arrive one after another and keep moving --- */
+:where(.bb-world-tile, .bb-card, .bb-sound-tile) { animation: al-rise 0.5s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+:where(.bb-worlds, .bb-card-grid, .bb-sound-grid) > :nth-child(2) { animation-delay: 0.06s; }
+:where(.bb-worlds, .bb-card-grid, .bb-sound-grid) > :nth-child(3) { animation-delay: 0.12s; }
+:where(.bb-worlds, .bb-card-grid, .bb-sound-grid) > :nth-child(4) { animation-delay: 0.18s; }
+:where(.bb-worlds, .bb-card-grid, .bb-sound-grid) > :nth-child(5) { animation-delay: 0.24s; }
+:where(.bb-worlds, .bb-card-grid, .bb-sound-grid) > :nth-child(6) { animation-delay: 0.3s; }
+:where(.bb-worlds, .bb-card-grid, .bb-sound-grid) > :nth-child(n+7) { animation-delay: 0.36s; }
+
+:where(.bb-card-art) > :where(.picto, .mission-art) { animation: al-bob 3.2s ease-in-out infinite; }
+:where(.bb-card-grid) > :nth-child(2n) :where(.bb-card-art) > :where(.picto, .mission-art) { animation-name: al-sway; animation-duration: 3.6s; animation-delay: -1.1s; }
+:where(.bb-card-grid) > :nth-child(3n) :where(.bb-card-art) > :where(.picto, .mission-art) { animation-name: al-breathe; animation-duration: 2.8s; animation-delay: -0.6s; }
+:where(.bb-step-art) > :where(.picto, .mission-art) { animation: al-sway 3s ease-in-out infinite; }
+:where(.bb-step:nth-child(2n)) :where(.bb-step-art) > * { animation-delay: -1.4s; }
+:where(.bb-world-side) > :where(.picto) { animation: al-sway 2.7s ease-in-out infinite; }
+:where(.bb-sound-tile) :where(.picto) { animation: al-bob 3.4s ease-in-out infinite; }
+:where(.bb-sound-tile:nth-child(2n)) :where(.picto) { animation-delay: -1.7s; }
+
+/* the toucan logo looks around now and then */
+.bb-brand-toucan img { animation: al-wiggle 5s ease-in-out infinite; transform-origin: 50% 90%; }
+
+/* bubble game card: a round bubble with two little friends (was stretched) */
+.bb-card-art > .picto-bubble, .bb-step-art > .picto-bubble {
+  width: auto !important; height: 62% !important; aspect-ratio: 1; margin: 7% auto 0; overflow: visible;
+}
+.picto-bubble > i, .picto-bubble > b {
+  position: absolute; border-radius: 50%; aspect-ratio: 1; border: 2px solid rgba(255, 255, 255, 0.95);
+  background: radial-gradient(circle at 32% 28%, #fff 0 10%, transparent 14%), radial-gradient(circle, rgba(196, 232, 255, 0.35), rgba(150, 190, 255, 0.55));
+}
+.bb-card-art > .picto-bubble > i, .bb-step-art > .picto-bubble > i { width: 34%; right: -26%; top: -6%; animation: al-hover 2.2s ease-in-out infinite; }
+.bb-card-art > .picto-bubble > b, .bb-step-art > .picto-bubble > b { width: 24%; left: -22%; bottom: 4%; animation: al-hover 2.8s ease-in-out -1s infinite; }
+.picto-bubble > i, .picto-bubble > b { display: none; }
+.bb-card-art > .picto-bubble > i, .bb-card-art > .picto-bubble > b, .bb-step-art > .picto-bubble > i, .bb-step-art > .picto-bubble > b { display: block; }
+
+/* cloud hop card: keep Bibi inside the card */
+.mission-art--cloudHop .art-tiko { left: 30%; bottom: 8%; width: 40%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-main .picto, .bee, .bee-eyes, .bee-antennae, .tk *, .tk, .game-buddy::after,
+  .bb-world-tile, .bb-card, .bb-sound-tile, .bb-card-art > *, .bb-step-art > *, .bb-world-side > *, .bb-brand-toucan img { animation: none !important; }
+}
+
+/* --- game background: blobs breathe, shapes drift, a butterfly visits --- */
+.game-shell::before { animation: gd-blob 14s ease-in-out infinite alternate; }
+.game-shell::after { animation: gd-blob 17s ease-in-out -5s infinite alternate-reverse; }
+@keyframes gd-blob { 0% { border-radius: 50%; translate: 0 0; } 50% { border-radius: 42% 58% 55% 45% / 52% 44% 56% 48%; translate: -3% 4%; } 100% { border-radius: 58% 42% 46% 54% / 45% 56% 44% 55%; translate: 4% -3%; } }
+.game-top { position: relative; z-index: 3; }
+.game-deco { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.gd { position: absolute; left: var(--x); top: var(--y); width: var(--s); height: var(--s); opacity: 0.5; animation: gd-drift var(--t) ease-in-out var(--d) infinite alternate; }
+.gd--0 { background: #f6c75c; clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%); animation-name: gd-twinkle; }
+.gd--1 { border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.95); background: radial-gradient(circle at 32% 28%, #fff 0 12%, transparent 15%), color-mix(in srgb, var(--accent) 30%, #fff); }
+.gd--2 { background: color-mix(in srgb, var(--accent) 45%, #ffb3c1); clip-path: path("M10 18 C-4 8 2 -2 10 4 C18 -2 24 8 10 18 Z"); width: 20px; height: 20px; }
+.gd--3 { border-radius: 50%; background: color-mix(in srgb, var(--accent) 35%, #fff); opacity: 0.35; }
+@keyframes gd-drift { from { translate: 0 0; rotate: -12deg; } to { translate: 14px -26px; rotate: 14deg; } }
+@keyframes gd-twinkle { 0%, 100% { scale: 0.6; opacity: 0.25; rotate: 0deg; } 50% { scale: 1.15; opacity: 0.85; rotate: 45deg; } }
+.gd-fly { position: absolute; left: 0; top: 0; z-index: 4; pointer-events: none; width: clamp(34px, 9vw, 52px); aspect-ratio: 1; offset-path: path("M -60 260 C 80 120, 160 330, 260 200 S 420 90, 520 170"); offset-rotate: 0deg; animation: gd-fly 22s linear 3s infinite; opacity: 0; }
+.gd-fly img { width: 100%; height: 100%; display: block; animation: gd-flap 0.22s ease-in-out infinite alternate; }
+@keyframes gd-fly { 0% { offset-distance: 0%; opacity: 1; } 34% { offset-distance: 100%; opacity: 1; } 35%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes gd-flap { from { scale: 1 1; } to { scale: 0.55 1; } }
+@media (prefers-reduced-motion: reduce) { .gd, .gd-fly, .gd-fly img, .game-shell::before, .game-shell::after { animation: none !important; } .gd-fly { display: none; } }
+/* bigger pictures on the two big answer cards */
+.quiz-options--count-2 .quiz-option > .picto { width: 100% !important; height: auto !important; aspect-ratio: 1; max-height: 78%; }

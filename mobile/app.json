@@ -1,9 +1,9 @@
-{
+﻿{
   "expo": {
     "name": "Tikitoo",
     "slug": "learn-and-play-kids",
     "scheme": "learnandplay",
-    "version": "3.5.0",
+    "version": "3.6.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "backgroundColor": "#FBF3E4",
@@ -41,7 +41,7 @@
       },
       "softwareKeyboardLayoutMode": "resize",
       "predictiveBackGestureEnabled": true,
-      "versionCode": 8,
+      "versionCode": 9,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"

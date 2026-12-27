@@ -47,7 +47,7 @@ export const BeeMascot: React.FC<{ mood?: BeeMood; className?: string; style?: R
           {mood === "cheer" ? <><path d="M40 64 Q47 56 54 64" /><path d="M66 64 Q73 56 80 64" /></> : <><path d="M40 62 Q47 67 54 62" /><path d="M66 62 Q73 67 80 62" /></>}
         </g>
       ) : (
-        <g>
+        <g className="bee-eyes">
           <ellipse cx="47" cy="61" rx="8" ry="9" fill="#fff" {...line} strokeWidth={2.6} />
           <ellipse cx="73" cy="61" rx="8" ry="9" fill="#fff" {...line} strokeWidth={2.6} />
           <circle className="bee-pupil" cx={mood === "think" ? 49 : 48} cy={mood === "think" ? 58 : 63} r="4.6" fill={INK} />
