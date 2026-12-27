@@ -7,6 +7,7 @@ import { SPEECH_SOUNDS, CUE_PICTURE } from "../data/speech";
 import { SOUND_ACTS, SOUND_ACT_META, soundMissionId } from "../data/catalog";
 import {
   dailyClaimed, dailyDoneIds, dailyPlan, levelInfo, liveStreak, soundMastery, type Progress,
+  gameLevel,
 } from "../data/progress";
 import TopBar from "./TopBar";
 import StarRating from "./StarRating";
@@ -75,7 +76,7 @@ const HomeScreen: React.FC<Props> = ({
           </header>
           <div className="bb-card-grid">
             {missions.filter((m) => m.group === category).map((m, i) => (
-              <GameCard key={m.id} mission={m} stars={progress.stars[m.id] ?? 0} onOpen={open} index={i} />
+              <GameCard key={m.id} mission={m} stars={progress.stars[m.id] ?? 0} onOpen={open} index={i} level={gameLevel(progress, m.id)} />
             ))}
           </div>
         </section>
@@ -126,7 +127,7 @@ const Hub: React.FC<{
           })}
           <li className={`bb-step bb-step--gift${allDone && !claimed ? " is-ready" : ""}${claimed ? " is-done" : ""}`}>
             <button type="button" onClick={allDone && !claimed ? onOpenGift : undefined} disabled={!allDone || claimed} aria-label={allDone ? a.home.openGift : a.home.giftLocked}>
-              <span className="bb-step-art"><Picto token="f:wrapped-gift" /></span>
+              <span className="bb-step-art"><Picto token="i:gift" /></span>
               {claimed && <span className="bb-step-check"><PlayIcon name="check-mark-button" /></span>}
             </button>
             <span className="bb-step-label">{allDone && !claimed ? a.home.openGift : `${done.filter((id) => plan.some((m) => m.id === id)).length}/${plan.length}`}</span>
@@ -170,7 +171,7 @@ const Hub: React.FC<{
 
 /* --------------------------------- Game card -------------------------------- */
 
-export const GameCard: React.FC<{ mission: Mission; stars: number; onOpen: (m: Mission) => void; index?: number; label?: string }> = ({ mission, stars, onOpen, index = 0, label }) => {
+export const GameCard: React.FC<{ mission: Mission; stars: number; onOpen: (m: Mission) => void; index?: number; label?: string; level?: number }> = ({ mission, stars, onOpen, index = 0, label, level = 1 }) => {
   const { lang } = useLang();
   return (
     <button
@@ -182,6 +183,7 @@ export const GameCard: React.FC<{ mission: Mission; stars: number; onOpen: (m: M
     >
       <span className="bb-card-art">
         {mission.engine ? <Picto id={mission.icon} /> : <MissionArt game={mission.id} />}
+        {level > 1 && <span className="bb-card-level" aria-label={`Level ${level}`}>{level}</span>}
       </span>
       <span className="bb-card-copy">
         <strong>{label ?? mission.title[lang]}</strong>
@@ -252,7 +254,7 @@ const SoundPage: React.FC<{ progress: Progress; soundId: string; missions: Missi
         {SOUND_ACTS.map((act, i) => {
           const m = missions.find((x) => x.id === soundMissionId(lang, sound.id, act));
           if (!m) return null;
-          return <GameCard key={act} mission={m} stars={progress.stars[m.id] ?? 0} onOpen={onOpen} index={i} label={SOUND_ACT_META[act].title[lang]} />;
+          return <GameCard key={act} mission={m} stars={progress.stars[m.id] ?? 0} onOpen={onOpen} index={i} label={SOUND_ACT_META[act].title[lang]} level={gameLevel(progress, m.id)} />;
         })}
       </div>
     </section>

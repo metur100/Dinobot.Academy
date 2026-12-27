@@ -16,13 +16,13 @@ const CARS: Position[] = ["start", "middle", "end"];
 const SoundSpotGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComplete, onBack }) => {
   const { lang } = useLang();
   const a = APP_TEXT[lang];
-  const cfg = mission.config as { sound: string };
+  const cfg = mission.config as { sound: string; rounds?: number };
   const sound = findSound(lang, cfg.sound);
   const rounds = useMemo(() => {
     if (!sound) return [];
     const usable = sound.words.map((w) => ({ id: w, pos: soundPosition(lang, sound, w) })).filter((x): x is { id: string; pos: Position } => !!x.pos);
-    return shuffle(usable).slice(0, 8);
-  }, [sound, lang]);
+    return shuffle(usable).slice(0, cfg.rounds ?? 8);
+  }, [sound, lang, cfg.rounds]);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<Position | null>(null);
   const [wrong, setWrong] = useState<Position | null>(null);

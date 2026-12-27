@@ -18,20 +18,22 @@ const FIELD = 6;
 const SoundHuntGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComplete, onBack }) => {
   const { lang } = useLang();
   const a = APP_TEXT[lang];
-  const cfg = mission.config as { sound: string };
+  const cfg = mission.config as { sound: string; field?: number };
+  const fieldSize = cfg.field ?? FIELD;
+  const targetCount = fieldSize > FIELD ? TARGETS + 1 : TARGETS;
   const sound = findSound(lang, cfg.sound);
   const rounds = useMemo(() => {
     if (!sound) return [];
     const others = Array.from(new Set(SPEECH_SOUNDS[lang].flatMap((s) => s.words))).filter((w) => !hasSound(lang, sound, w));
     let targets = shuffle([...sound.words]);
     return Array.from({ length: ROUNDS }, (_, r) => {
-      if (targets.length < TARGETS) targets = shuffle([...sound.words]);
-      const hits = targets.splice(0, TARGETS);
-      const misses = shuffle(others).slice(0, FIELD - TARGETS);
+      if (targets.length < targetCount) targets = shuffle([...sound.words]);
+      const hits = targets.splice(0, targetCount);
+      const misses = shuffle(others).slice(0, fieldSize - targetCount);
       void r;
       return shuffle([...hits.map((id) => ({ id, hit: true })), ...misses.map((id) => ({ id, hit: false }))]);
     });
-  }, [sound, lang]);
+  }, [sound, lang, fieldSize, targetCount]);
   const [index, setIndex] = useState(0);
   const [found, setFound] = useState<string[]>([]);
   const [wrong, setWrong] = useState<string | null>(null);
@@ -76,7 +78,7 @@ const SoundHuntGame: React.FC<GameProps & { mission: Mission }> = ({ mission, on
           <span className="bb-hunt-cue"><Picto token={CUE_PICTURE[sound.cue] ?? sound.cue} /></span>
           <span className="bb-hunt-copy">
             <b>{a.game.findAll} {sound.label}</b>
-            <span className="bb-hunt-left">{Array.from({ length: TARGETS }, (_, i) => <i key={i} className={i < TARGETS - left ? "is-on" : ""} />)}</span>
+            <span className="bb-hunt-left">{Array.from({ length: targetCount }, (_, i) => <i key={i} className={i < targetCount - left ? "is-on" : ""} />)}</span>
           </span>
         </button>
         <div className="bb-hunt-grid" key={index}>

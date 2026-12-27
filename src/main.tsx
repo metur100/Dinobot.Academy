@@ -7,6 +7,7 @@ import "./game-styles.css";
 import "./expansion.css";
 import "./playroom.css";
 import "./babble.css";
+import "./cozy.css";
 import { sounds } from "./audio/sound";
 
 // The Android APK already adds the system-bar insets in its native shell.
@@ -20,6 +21,15 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <App />
   </React.StrictMode>
 );
+
+// Let the app shell drop its loading screen once the first screen has painted.
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  try {
+    (window as Window & { ReactNativeWebView?: { postMessage: (m: string) => void } }).ReactNativeWebView?.postMessage("app-ready");
+  } catch {
+    // not inside the app shell
+  }
+}));
 
 // The PWA update worker only applies to the web build. The bundled Android
 // assets load from file:// and do not use a service worker.

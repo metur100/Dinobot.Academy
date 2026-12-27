@@ -73,8 +73,13 @@ export async function startMic(opts: { record?: boolean } = {}): Promise<MicSess
       new Promise((resolve) => {
         try { source.disconnect(); } catch { /* ignore */ }
         if (!recorder || recorder.state === "inactive") return resolve(null);
-        recorder.onstop = () => resolve(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: recorder!.mimeType || "audio/webm" })) : null);
-        try { recorder.stop(); } catch { resolve(null); }
+        // Never wait forever: some WebViews do not fire "stop" reliably.
+        const guard = window.setTimeout(() => resolve(null), 1200);
+        recorder.onstop = () => {
+          window.clearTimeout(guard);
+          resolve(chunks.length ? URL.createObjectURL(new Blob(chunks, { type: recorder!.mimeType || "audio/webm" })) : null);
+        };
+        try { recorder.stop(); } catch { window.clearTimeout(guard); resolve(null); }
       }),
   };
 }

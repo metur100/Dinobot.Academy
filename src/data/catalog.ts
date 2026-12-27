@@ -62,9 +62,9 @@ const ANIMALS = [...FARM, ...WILD, ...SEA.slice(0, 8)];
 /* ------------------------------ Speech sounds -------------------------------- */
 
 const ACTS = {
-  say: { icon: "f:microphone", title: T("Say it", "Sag es", "Reci"), skill: SKILL.articulation },
+  say: { icon: "i:mic", title: T("Say it", "Sag es", "Reci"), skill: SKILL.articulation },
   spot: { icon: "train", title: T("Sound spot", "Laut-Detektiv", "Gdje je glas"), skill: SKILL.awareness },
-  hunt: { icon: "f:ear", title: T("Sound hunt", "Lautjagd", "Lov na glas"), skill: SKILL.awareness },
+  hunt: { icon: "i:ear", title: T("Sound hunt", "Lautjagd", "Lov na glas"), skill: SKILL.awareness },
 } as const;
 export type SoundAct = keyof typeof ACTS;
 export const SOUND_ACTS: SoundAct[] = ["say", "hunt", "spot"];
@@ -94,28 +94,27 @@ export const CATALOG: CatalogEntry[] = [
   ...SOUND_ENTRIES,
 
   /* Mouth gym: oral-motor warm-ups, breath and sound imitation */
-  e("mg-warmup", "mouth", "f:grinning-face", T("Mouth Warm-up", "Mund-Aufwärmen", "Zagrijavanje usta"), SKILL.oral, "mouth", { moves: ["smile", "kiss", "smilekiss", "open", "puff"] }),
-  e("mg-tongue", "mouth", "f:face-with-tongue", T("Tongue Gym", "Zungen-Turnen", "Gimnastika jezika"), SKILL.oral, "mouth", { moves: ["up", "down", "side", "lick", "horse"] }),
+  e("mg-warmup", "mouth", "bee:talk", T("Mouth Warm-up", "Mund-Aufwärmen", "Zagrijavanje usta"), SKILL.oral, "mouth", { moves: ["smile", "kiss", "smilekiss", "open", "puff"] }),
   e("mg-noises", "mouth", "snake", T("Animal Noises", "Tiergeräusche", "Zvukovi životinja"), SKILL.imitation, "mouth", { moves: ["snake", "bee", "lion", "cow", "horse"] }),
   e("mg-candles", "mouth", "candle", T("Birthday Candles", "Geburtstagskerzen", "Rođendanske svjećice"), SKILL.breath, "blow", { scenes: ["candles", "candles", "candles"] }),
-  e("mg-windy", "mouth", "f:face-exhaling", T("Windy Day", "Windiger Tag", "Vjetroviti dan"), SKILL.breath, "blow", { scenes: ["boat", "feather", "bubbles"] }),
+  e("mg-windy", "mouth", "i:wind", T("Windy Day", "Windiger Tag", "Vjetroviti dan"), SKILL.breath, "blow", { scenes: ["boat", "feather", "bubbles"] }),
   e("animals", "mouth", "cow", T("Animal Voices", "Tierstimmen", "Glasovi životinja"), SKILL.imitation),
 
   /* Listening ears: discrimination, memory, rhyme, syllables */
-  e("li-pairs", "listen", "f:ear", T("Sound-alikes", "Klingt fast gleich", "Zvuči slično"), SKILL.listening, "quiz", { mode: "pair" }),
+  e("li-pairs", "listen", "i:ear", T("Sound-alikes", "Klingt fast gleich", "Zvuči slično"), SKILL.listening, "quiz", { mode: "pair" }),
   e("li-rhyme", "listen", "bee", T("Rhyme Time", "Reimzeit", "Vrijeme za rime"), SKILL.rhyme, "quiz", { mode: "rhyme" }),
   e("li-drum", "listen", "drum", T("Syllable Drum", "Silbentrommel", "Bubanj slogova"), SKILL.rhyme, "drum"),
   e("li-shop", "listen", "basket", T("Shopping List", "Einkaufsliste", "Lista za kupovinu"), SKILL.memory, "shop", { items: FOOD.filter((f) => !["salad", "honey"].includes(f)) }),
-  e("echo", "listen", "f:clapping-hands", T("Echo Pals", "Echo-Freunde", "Eho prijatelji"), SKILL.memory),
+  e("echo", "listen", "i:music", T("Echo Pals", "Echo-Freunde", "Eho prijatelji"), SKILL.memory),
   e("letterTrain", "listen", "train", T("Sound Train", "Lautzug", "Voz glasova"), SKILL.awareness),
-  e("li-first", "listen", "f:speaking-head", T("First Sound", "Anlaut", "Prvi glas"), SKILL.awareness, "quiz", { mode: "initial", items: ["dog", "cat", "cow", "duck", "pig", "frog", "owl", "fish", "horse", "rabbit", "sheep", "apple", "banana", "carrot", "cake", "milk", "egg", "lemon", "zebra", "goat"], rounds: 10 }),
+  e("li-first", "listen", "i:bubble", T("First Sound", "Anlaut", "Prvi glas"), SKILL.awareness, "quiz", { mode: "initial", items: ["dog", "cat", "cow", "duck", "pig", "frog", "owl", "fish", "horse", "rabbit", "sheep", "apple", "banana", "carrot", "cake", "milk", "egg", "lemon", "zebra", "goat"], rounds: 10 }),
 
   /* Words & sentences: naming, vocabulary, sentence understanding, story */
   e("wd-name-animals", "words", "lion", T("Name the Animals", "Tiere benennen", "Imenuj životinje"), SKILL.naming, "say", { words: ANIMALS, rounds: 10 }),
   e("wd-name-food", "words", "strawberry", T("Name the Food", "Essen benennen", "Imenuj hranu"), SKILL.naming, "say", { words: FOOD, rounds: 10 }),
   e("wd-name-home", "words", "toothbrush", T("Name Things at Home", "Dinge zu Hause benennen", "Imenuj stvari u kući"), SKILL.naming, "say", { words: [...HOME, ...CLOTHES], rounds: 10 }),
   e("wd-where", "words", "box", T("Where Is It?", "Wo ist es?", "Gdje je?"), SKILL.sentences, "where", { rounds: 10 }),
-  e("storySteps", "words", "f:books", T("Story Steps", "Geschichten-Schritte", "Koraci priče"), SKILL.story),
+  e("storySteps", "words", "i:book", T("Story Steps", "Geschichten-Schritte", "Koraci priče"), SKILL.story),
   e("wd-animals", "words", "giraffe", T("Animal Words", "Tierwörter", "Riječi o životinjama"), SKILL.vocabulary, "quiz", { mode: "word", items: [...ANIMALS, ...SEA], rounds: 10, options: 4 }),
   e("wd-food", "words", "cherries", T("Food Words", "Essenswörter", "Riječi o hrani"), SKILL.vocabulary, "quiz", { mode: "word", items: FOOD, rounds: 10, options: 4 }),
   e("wd-home", "words", "t_shirt", T("Home & Clothes", "Zuhause & Kleidung", "Dom i odjeća"), SKILL.vocabulary, "quiz", { mode: "word", items: [...HOME, ...CLOTHES], rounds: 10, options: 4 }),
@@ -124,19 +123,19 @@ export const CATALOG: CatalogEntry[] = [
   e("wd-spell", "words", "play:pencil", T("Word Builder", "Wörter bauen", "Slaganje riječi"), SKILL.awareness, "spell", { words: ["cat", "dog", "pig", "duck", "fish", "frog", "owl", "cow", "sun", "egg", "milk", "cake", "bus", "hat"], rounds: 8 }),
 
   /* Think & count */
-  e("memory", "think", "f:brain", T("Peek-a-Boo Pairs", "Guck-guck-Paare", "Parovi skrivalice"), SKILL.focus),
+  e("memory", "think", "i:blocks", T("Peek-a-Boo Pairs", "Guck-guck-Paare", "Parovi skrivalice"), SKILL.focus),
   e("picturePuzzle", "think", "puzzle_piece", T("Picture Puzzle", "Bilderpuzzle", "Slagalica"), SKILL.thinking),
   e("th-shadows", "think", "owl", T("Shadow Match", "Schattenbilder", "Sjene"), SKILL.thinking, "quiz", { mode: "shadow", items: [...FARM, ...WILD, "teddy", "kite", "guitar", "bicycle", "airplane"], rounds: 10 }),
   e("patternPath", "think", "star", T("Pattern Path", "Musterweg", "Staza nizova"), SKILL.thinking),
   e("roboCode", "think", "robot", T("Pip's Path", "Pips Weg", "Pipova staza"), SKILL.thinking),
-  e("th-sort", "think", "whale", T("Farm or Ocean?", "Bauernhof oder Meer?", "Farma ili more?"), SKILL.thinking, "sort", { sets: [
-    { title: T("Farm", "Bauernhof", "Farma"), icon: "cow", items: ["cow", "sheep", "pig", "horse", "goat"] },
-    { title: T("Ocean", "Meer", "More"), icon: "fish", items: ["fish", "whale", "octopus", "crab", "seal"] },
+  e("th-sort", "think", "whale", T("Farm or Ocean?", "Bauernhof oder Meer?", "Farma ili more?"), SKILL.thinking, "sort", { perBin: 5, sets: [
+    { title: T("Farm", "Bauernhof", "Farma"), icon: "cow", scene: "farm", items: ["cow", "sheep", "pig", "horse", "goat", "duck", "chicken", "rooster"] },
+    { title: T("Ocean", "Meer", "More"), icon: "fish", scene: "ocean", items: ["fish", "whale", "octopus", "crab", "seal", "dolphin", "shark", "jellyfish", "turtle"] },
   ] }),
-  e("th-sort-go", "think", "airplane", T("Land, Sea or Sky", "Land, Meer oder Himmel", "Kopno, more ili nebo"), SKILL.thinking, "sort", { sets: [
-    { title: T("Land", "Land", "Kopno"), icon: "car", items: ["car", "train", "tractor"] },
-    { title: T("Sea", "Meer", "More"), icon: "ship", items: ["ship", "boat"] },
-    { title: T("Sky", "Himmel", "Nebo"), icon: "airplane", items: ["airplane", "rocket", "helicopter"] },
+  e("th-sort-go", "think", "airplane", T("Land, Sea or Sky", "Land, Meer oder Himmel", "Kopno, more ili nebo"), SKILL.thinking, "sort", { perBin: 4, sets: [
+    { title: T("Land", "Land", "Kopno"), icon: "car", scene: "land", items: ["car", "bus", "train", "tractor", "truck", "bicycle", "horse", "cow"] },
+    { title: T("Sea", "Meer", "More"), icon: "ship", scene: "sea", items: ["ship", "boat", "whale", "dolphin", "fish", "octopus"] },
+    { title: T("Sky", "Himmel", "Nebo"), icon: "airplane", scene: "sky", items: ["airplane", "rocket", "helicopter", "kite", "balloon", "bird", "eagle", "butterfly"] },
   ] }),
   e("th-count", "think", "play:input-numbers", T("Counting", "Zählen", "Brojanje"), SKILL.numbers, "count", { kind: "count", items: ["apple", "duck", "star", "fish", "balloon", "cookie", "strawberry", "bee"], rounds: 10 }),
   e("th-more", "think", "apple", T("More or Fewer?", "Mehr oder weniger?", "Više ili manje?"), SKILL.numbers, "count", { kind: "more", itemA: "apple", itemB: "banana", rounds: 8 }),

@@ -2,6 +2,8 @@ import React from "react";
 import pictoData from "../data/picto.json";
 import { PALETTE, SHAPES, type ShapeId } from "../data/content";
 import ShapeGlyph from "./art/ShapeGlyph";
+import Icon, { LEGACY_ICON, type IconName } from "./Icon";
+import { BeeMascot, type BeeMood } from "./art/Bee";
 
 const PICTO = pictoData as Record<string, string>;
 const BASE = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -13,7 +15,8 @@ export const resolvePicto = (idOrToken?: string): string => {
 
 /**
  * Renders a vocabulary picture from the expanded picture set:
- * Fluent Emoji SVG (MIT), our shape glyphs/colours, or a small CSS-drawn prop.
+ * Babblebee cozy stickers (made from Fluent Emoji, MIT, by scripts/cozy-icons.mjs),
+ * our own drawn icons, shape glyphs/colours, or a small CSS-drawn prop.
  */
 const Picto: React.FC<{ id?: string; token?: string; className?: string; alt?: string }> = ({ id, token, className, alt }) => {
   // `token` may be either a ready token ("f:...", "shape:...") or a vocab id
@@ -22,10 +25,18 @@ const Picto: React.FC<{ id?: string; token?: string; className?: string; alt?: s
   const cls = `picto ${className ?? ""}`;
   if (value.startsWith("f:")) {
     const file = value.slice(2);
-    return <img className={`${cls} picto-img`} src={`${BASE}icons/fluent/${file}.svg`} alt={alt ?? ""} draggable={false} />;
+    return <img className={`${cls} picto-img`} src={`${BASE}icons/cozy/${file}.svg`} alt={alt ?? ""} draggable={false} />;
+  }
+  if (value.startsWith("bee:")) {
+    return <span className={`${cls} picto-icon picto-bee`} role={alt ? "img" : undefined} aria-label={alt}><BeeMascot mood={value.slice(4) as BeeMood} /></span>;
+  }
+  if (value.startsWith("i:")) {
+    return <span className={`${cls} picto-icon`} role={alt ? "img" : undefined} aria-label={alt}><Icon name={value.slice(2) as IconName} /></span>;
   }
   if (value.startsWith("play:")) {
     const file = value.slice(5);
+    const drawn = LEGACY_ICON[file];
+    if (drawn) return <span className={`${cls} picto-icon`} role={alt ? "img" : undefined} aria-label={alt}><Icon name={drawn} /></span>;
     return <img className={`${cls} picto-img picto-img--play`} src={`${BASE}icons/play/${file}.svg`} alt={alt ?? ""} draggable={false} />;
   }
   if (value.startsWith("shape:")) {

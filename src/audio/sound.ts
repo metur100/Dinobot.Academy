@@ -537,6 +537,11 @@ export const sounds = {
     void sayKeys(keys, lang, gap);
   },
 
+  /** Like say(), but resolves when the clip has finished playing. */
+  sayAsync(key: string, lang: Lang): Promise<void> {
+    return sayKeys([key], lang);
+  },
+
   speak(text: string, lang: Lang) {
     cancelVoice();
     if (!enabled) return;

@@ -2,14 +2,14 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import type { Lang } from "../data/i18n";
 import { highlightParts, type SpeechSound } from "../data/speech";
 import { micSupported, startMic, type MicSession } from "../audio/mic";
-import { TalaMascot } from "./art/Mascots";
-import PlayIcon from "./PlayIcon";
+import { BeeMascot } from "./art/Bee";
+import Icon from "./Icon";
 
-/** Tala with a speaker: tap to hear the word again. Replaces the old emoji face. */
+/** Bibi the bee with a speaker: tap to hear the word again. */
 export const ListenBuddy: React.FC<{ onClick: () => void; label: string; talking?: boolean; small?: boolean }> = ({ onClick, label, talking, small }) => (
   <button type="button" className={`bb-listen${talking ? " is-talking" : ""}${small ? " bb-listen--small" : ""}`} onClick={onClick} aria-label={label}>
-    <TalaMascot className="bb-listen-mascot" />
-    <span className="bb-listen-speaker"><PlayIcon name="speaker-high-volume" /></span>
+    <BeeMascot className="bb-listen-mascot" mood={talking ? "talk" : "happy"} />
+    <span className="bb-listen-speaker"><Icon name="speaker" /></span>
   </button>
 );
 
@@ -90,7 +90,7 @@ export const MicButton: React.FC<{ level: number; listening: boolean; hasMic: bo
   >
     <span className="bb-mic-ring" aria-hidden="true" />
     <span className="bb-mic-core">
-      {hasMic ? <img src={`${import.meta.env.BASE_URL}icons/fluent/microphone.svg`} alt="" draggable={false} /> : <PlayIcon name="check-mark-button" className="play-icon--keep" />}
+      <Icon name={hasMic ? "mic" : "check"} />
     </span>
     <span className="bb-mic-label">{label}</span>
   </button>

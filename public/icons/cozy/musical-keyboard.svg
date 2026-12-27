@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="-2.2 -2.2 36.4 36.4" fill="none">
+<defs><filter id="k" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="1.9" result="p"/>
+<feFlood flood-color="#FFF9EE"/><feComposite in2="p" operator="in" result="paper"/>
+<feMorphology in="SourceAlpha" operator="dilate" radius="0.7" result="i"/>
+<feFlood flood-color="#5A3E2E"/><feComposite in2="i" operator="in" result="ink"/>
+<feMerge><feMergeNode in="paper"/><feMergeNode in="ink"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter></defs>
+<g filter="url(#k)"><path fill="#B0A18E" d="M2 9h29v19c0 1.105-.927 2-2.071 2H4.07C2.927 30 2 29.105 2 28z"/><path fill="#F2F0ED" d="M4 7a1 1 0 0 0-1 1v20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm7 0a1 1 0 0 0-1 1v20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm6 1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v20a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zm8-1a1 1 0 0 0-1 1v20a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path fill="#64416E" d="M8 8a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zm7 0a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1zm8-1a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path fill="#5A3E2E" d="M2 3c0-.552.464-1 1.036-1h26.928C30.536 2 31 2.448 31 3v6H2z"/></g>
+</svg>

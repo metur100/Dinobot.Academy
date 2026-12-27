@@ -5,7 +5,7 @@ The 3.0 picture-word activities use **209 icons from Fluent Emoji (flat style)**
 - Upstream project: Microsoft Fluent Emoji — <https://github.com/microsoft/fluentui-emoji> (MIT).
 - npm package used for the source SVGs: `fluentui-emoji` **1.3.0** by Mohammad Abu Mattar — <https://www.npmjs.com/package/fluentui-emoji> (MIT).
 - Package licence file copyright: `Copyright (c) 2022 Mohammad Abu Mattar`.
-- Only the flat-style SVGs that are actually referenced by `src/data/picto.json` are copied to `public/icons/fluent/`; the package and its tarball are not bundled into the web or Android app.
+- Only the flat-style SVGs that are actually referenced by `src/data/picto.json` are copied to `art-src/fluent/`; the package and its tarball are not bundled into the web or Android app.
 - Source SVGs are not altered by the app. At runtime they are shown inside our own tile, card and option layouts.
 - The vocab-to-picture map is `src/data/picto.json`; the authoring/import script is `.tools/expand_vocab.py` (development helper, not included in the APK).
 
@@ -36,3 +36,7 @@ SOFTWARE.
 ```
 
 The Fluent Emoji artwork itself is also MIT-licensed by Microsoft. This notice is informational; confirm the final third-party notices with your own release process before publishing.
+
+## Babblebee cozy sticker style
+
+The app does not show these files directly. `node scripts/cozy-icons.mjs` turns every SVG in `art-src/fluent` into the Babblebee picture style (warm palette, brown ink outline, cream die-cut border) and writes them to `public/icons/cozy`, which is what the app loads. Run it again after adding a picture. Interface icons, the bee mascot and the sorting scenes are drawn for Babblebee in `src/components/Icon.tsx`, `src/components/art/Bee.tsx` and `src/components/art/Scenes.tsx`.

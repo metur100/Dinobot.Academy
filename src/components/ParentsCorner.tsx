@@ -34,7 +34,7 @@ const Gate: React.FC<{ onOpen: () => void }> = ({ onOpen }) => {
   useEffect(() => stop, []);
   return (
     <main className="bb-screen bb-gate">
-      <span className="bb-gate-icon"><Picto token="f:locked" /></span>
+      <span className="bb-gate-icon"><Picto token="i:lock" /></span>
       <h1>{a.parents.gate}</h1>
       <button
         type="button"

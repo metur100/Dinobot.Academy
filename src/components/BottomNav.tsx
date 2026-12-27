@@ -9,8 +9,8 @@ export type Tab = "play" | "stickers" | "badges" | "parents";
 const ICONS: Record<Tab, string> = {
   play: "play:house",
   stickers: "unicorn",
-  badges: "f:trophy",
-  parents: "f:chart-increasing",
+  badges: "i:trophy",
+  parents: "i:chart",
 };
 
 const BottomNav: React.FC<{ tab: Tab; onChange: (t: Tab) => void; progress: Progress }> = ({ tab, onChange, progress }) => {

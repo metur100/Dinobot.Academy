@@ -3,12 +3,24 @@
     "name": "Babblebee",
     "slug": "learn-and-play-kids",
     "scheme": "learnandplay",
-    "version": "3.1.0",
+    "version": "3.2.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "backgroundColor": "#FFF8EE",
-    "primaryColor": "#EF8C76",
+    "backgroundColor": "#FBF3E4",
+    "primaryColor": "#E0A23A",
     "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Babblebee uses the microphone so your child can practise speaking. Sound is checked on the device and never saved by the app.",
+          "speechRecognitionPermission": "Babblebee checks whether a practice word was said correctly.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.as",
+            "com.google.android.tts"
+          ]
+        }
+      ],
       "./plugins/with-pippity-android.cjs"
     ],
     "ios": {
@@ -16,18 +28,19 @@
       "bundleIdentifier": "com.learnandplay.kids",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSMicrophoneUsageDescription": "Babblebee uses the microphone so your child can practise speaking and blowing. Sound is checked on the device and never saved or sent."
+        "NSMicrophoneUsageDescription": "Babblebee uses the microphone so your child can practise speaking and blowing. Sound is checked on the device and never saved or sent.",
+        "NSSpeechRecognitionUsageDescription": "Babblebee checks whether a practice word was said correctly."
       }
     },
     "android": {
       "package": "com.learnandplay.kids",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundColor": "#7CC8E0"
+        "backgroundColor": "#F8D57A"
       },
       "softwareKeyboardLayoutMode": "resize",
       "predictiveBackGestureEnabled": true,
-      "versionCode": 4,
+      "versionCode": 5,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"
@@ -41,7 +54,7 @@
     },
     "androidStatusBar": {
       "barStyle": "dark-content",
-      "backgroundColor": "#FFF8EE",
+      "backgroundColor": "#FBF3E4",
       "translucent": true
     }
   }

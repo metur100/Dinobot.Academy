@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { sounds } from "../audio/sound";
 import ColoringArt, { COLORING_REGIONS } from "../components/art/ColoringArt";
+import Icon from "../components/Icon";
 import GameShell from "../components/GameShell";
 import { IconArrow, IconCheck, IconRefresh, IconSparkle } from "../components/Icons";
 import { COLORING_SCENES, MISSIONS, PALETTE, type ColorId } from "../data/content";
@@ -81,19 +82,17 @@ const ColoringGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
           </button>
           <div className="coloring-canvas">
             <ColoringArt scene={scene} fills={fills} onPaint={paint} title={sceneTitle} />
-            {completed && (
-              <div className="coloring-finish">
-                <span aria-hidden="true"><IconSparkle size={26} /></span>
-                {sceneIndex < COLORING_SCENES.length - 1 && (
-                  <button type="button" className="btn btn-primary btn-large" onClick={nextPicture}>
-                    {t.common.next} <IconArrow dir="right" size={22} />
-                  </button>
-                )}
-              </div>
-            )}
+            {completed && <div className="coloring-finish"><span aria-hidden="true"><IconSparkle size={30} /></span></div>}
           </div>
         </div>
 
+        {completed && sceneIndex < COLORING_SCENES.length - 1 ? (
+          <div className="coloring-palette-card bb-done-card">
+            <button type="button" className="bb-next-btn" onClick={nextPicture} autoFocus>
+              <span>{t.common.next}</span><Icon name="next" />
+            </button>
+          </div>
+        ) : (
         <div className="coloring-palette-card">
           <div className="palette-grid">
             {PALETTE.map((c, i) => (
@@ -111,6 +110,7 @@ const ColoringGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
             ))}
           </div>
         </div>
+        )}
       </div>
     </GameShell>
   );

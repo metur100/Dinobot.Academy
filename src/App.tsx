@@ -32,6 +32,8 @@ import { LangProvider, useLang } from "./data/LangContext";
 import {
   claimDaily, completeGame, loadProgress, resetProgress, saveProgress, dailyPlan,
   type Practice, type Progress, type Reward,
+  gameLevel,
+  withLevel,
 } from "./data/progress";
 import MemoryGame from "./games/MemoryGame";
 import PicturePuzzleGame from "./games/PicturePuzzleGame";
@@ -179,7 +181,12 @@ const Inner: React.FC = () => {
   }, [celebration, progress.daily.done, lang]);
 
   const gp: GameProps = { onComplete: handleComplete, onBack: handleBack };
-  const currentMission = findMission(missionId);
+  // The level is fixed when a game opens, so finishing it never reshuffles the board.
+  const currentMission = useMemo(() => {
+    const base = findMission(missionId);
+    return base ? withLevel(base, gameLevel(progressRef.current, base.id)) : undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [missionId, playKey, view]);
   const game = (() => {
     if (!currentMission || view !== "game") return null;
     const props = { ...gp, mission: currentMission };

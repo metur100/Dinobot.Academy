@@ -13,7 +13,7 @@ interface Props {
 }
 
 export const BrandBee: React.FC<{ className?: string }> = ({ className }) => (
-  <span className={`bb-brand-mark ${className ?? ""}`} aria-hidden="true"><Picto token="f:honeybee" /></span>
+  <span className={`bb-brand-mark ${className ?? ""}`} aria-hidden="true"><Picto token="bee:happy" /></span>
 );
 
 const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings, streak }) => {
@@ -31,7 +31,7 @@ const TopBar: React.FC<Props> = ({ soundOn, onToggleSound, onOpenSettings, strea
       <div className="topbar-actions">
         {streak !== undefined && (
           <span className={`bb-streak${streak > 0 ? " is-on" : ""}`} aria-label={streak > 0 ? `${streak} ${a.home.streak}` : a.home.streakStart} title={streak > 0 ? `${streak} ${a.home.streak}` : a.home.streakStart}>
-            <Picto token="fire" /> <b>{streak}</b>
+            <Picto token="i:flame" /> <b>{streak}</b>
           </span>
         )}
         <button

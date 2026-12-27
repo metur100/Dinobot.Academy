@@ -107,7 +107,7 @@ export const STICKER_PAGES: { id: string; items: string[] }[] = [
   { id: "sea", items: ["whale", "dolphin", "octopus", "crab", "jellyfish", "shark", "turtle", "seal", "fish", "shell", "penguin", "ship"] },
   { id: "garden", items: ["butterfly", "bee", "ladybug", "snail", "ant", "beetle", "spider", "frog", "parrot", "eagle", "bird", "rose"] },
   { id: "treats", items: ["ice_cream", "cupcake", "doughnut", "lollipop", "cookie", "cake", "strawberry", "cherries", "watermelon", "pancakes", "popcorn", "honey"] },
-  { id: "magic", items: ["unicorn", "dragon", "castle", "crown", "rainbow", "rocket", "robot", "dinosaur", "sparkles", "star", "f:gem-stone", "f:trophy"] },
+  { id: "magic", items: ["unicorn", "dragon", "castle", "crown", "rainbow", "rocket", "robot", "dinosaur", "sparkles", "star", "i:hive", "i:trophy"] },
 ];
 export const ALL_STICKERS = STICKER_PAGES.flatMap((p) => p.items);
 
@@ -138,22 +138,22 @@ export const soundMastery = (p: Progress, lang: Lang, sound: string) =>
 const masteredSounds = (p: Progress, lang: Lang) => SPEECH_SOUNDS[lang].filter((s) => soundMastery(p, lang, s.id) >= 9).length;
 
 export const BADGES: BadgeDef[] = [
-  { id: "first", icon: "f:party-popper", goal: 1, value: (p) => Object.values(p.plays).reduce((a, b) => a + b, 0) },
-  { id: "streak3", icon: "fire", goal: 3, value: (p) => p.bestStreak },
-  { id: "streak7", icon: "f:sun-with-face", goal: 7, value: (p) => p.bestStreak },
-  { id: "streak30", icon: "f:1st-place-medal", goal: 30, value: (p) => p.bestStreak },
-  { id: "talker", icon: "f:microphone", goal: 25, value: (p) => p.wordsSaid },
-  { id: "chatterbox", icon: "f:speaking-head", goal: 150, value: (p) => p.wordsSaid },
+  { id: "first", icon: "i:sparkles", goal: 1, value: (p) => Object.values(p.plays).reduce((a, b) => a + b, 0) },
+  { id: "streak3", icon: "i:flame", goal: 3, value: (p) => p.bestStreak },
+  { id: "streak7", icon: "i:honey", goal: 7, value: (p) => p.bestStreak },
+  { id: "streak30", icon: "i:trophy", goal: 30, value: (p) => p.bestStreak },
+  { id: "talker", icon: "i:mic", goal: 25, value: (p) => p.wordsSaid },
+  { id: "chatterbox", icon: "i:bubble", goal: 150, value: (p) => p.wordsSaid },
   { id: "sound1", icon: "snake", goal: 1, value: (p, l) => masteredSounds(p, l) },
   { id: "sound4", icon: "tiger", goal: 4, value: (p, l) => masteredSounds(p, l) },
-  { id: "mouth", icon: "f:face-with-tongue", goal: 40, value: (p) => p.mouthMoves },
+  { id: "mouth", icon: "bee:kiss", goal: 40, value: (p) => p.mouthMoves },
   { id: "breath", icon: "candle", goal: 15, value: (p) => p.blows },
-  { id: "ears", icon: "f:ear", goal: 6, value: (p) => playedIn(p, "listen") },
-  { id: "explorer", icon: "f:compass", goal: 6, value: (p) => groupsTried(p) },
-  { id: "daily5", icon: "f:wrapped-gift", goal: 5, value: (p) => p.dailyClaims },
-  { id: "stars50", icon: "f:glowing-star", goal: 50, value: (p) => totalStars(p) },
+  { id: "ears", icon: "i:ear", goal: 6, value: (p) => playedIn(p, "listen") },
+  { id: "explorer", icon: "i:leaf", goal: 6, value: (p) => groupsTried(p) },
+  { id: "daily5", icon: "i:gift", goal: 5, value: (p) => p.dailyClaims },
+  { id: "stars50", icon: "i:star", goal: 50, value: (p) => totalStars(p) },
   { id: "stickers24", icon: "unicorn", goal: 24, value: (p) => p.stickers.length },
-  { id: "album", icon: "f:trophy", goal: ALL_STICKERS.length, value: (p) => p.stickers.length },
+  { id: "album", icon: "i:sticker", goal: ALL_STICKERS.length, value: (p) => p.stickers.length },
 ];
 
 function newBadges(p: Progress, lang: Lang): string[] {
@@ -287,4 +287,41 @@ export function lastWeek(p: Progress) {
     out.push({ key, played: p.days.includes(key), weekday: d.getDay() });
   }
   return out;
+}
+
+/* ---------------------------------- Levels ---------------------------------- */
+
+/** Games grow with the child: level 2 after two finishes, level 3 after five. */
+export const gameLevel = (p: Progress, id: string): 1 | 2 | 3 => {
+  const n = p.plays[id] ?? 0;
+  return n >= 5 ? 3 : n >= 2 ? 2 : 1;
+};
+
+/** A copy of the mission with a harder setup for higher levels (more choices, more rounds). */
+export function withLevel(m: Mission, level: number): Mission {
+  if (level <= 1 || !m.engine) return m;
+  const up = level - 1;
+  const c = { ...(m.config as Record<string, unknown>) };
+  const num = (k: string, fallback: number) => (typeof c[k] === "number" ? (c[k] as number) : fallback);
+  switch (m.engine) {
+    case "quiz":
+      if (c.mode !== "pair") c.options = Math.min(6, num("options", 3) + up);
+      c.rounds = num("rounds", 8) + up * 2;
+      break;
+    case "sort":
+      c.perBin = num("perBin", 4) + up;
+      break;
+    case "count":
+    case "say":
+    case "where":
+    case "spot":
+      c.rounds = num("rounds", 8) + up * 2;
+      break;
+    case "hunt":
+      c.field = 6 + up * 2;
+      break;
+    default:
+      break;
+  }
+  return { ...m, config: c };
 }

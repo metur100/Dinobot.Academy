@@ -22,7 +22,7 @@ const GiftModal: React.FC<{ sticker: string | null; badges: string[]; onClose: (
         <h2 id="gift-title">{a.reward.giftTitle}</h2>
         <div className={`bb-gift-stage${open ? " is-open" : ""}`}>
           <span className="bb-gift-rays" aria-hidden="true" />
-          {!open && <span className="bb-gift-box"><Picto token="f:wrapped-gift" /></span>}
+          {!open && <span className="bb-gift-box"><Picto token="i:gift" /></span>}
           {open && sticker && <span className="bb-gift-sticker"><Picto id={sticker} /></span>}
         </div>
         {open && sticker && <p className="bb-gift-note">{a.reward.newSticker}</p>}

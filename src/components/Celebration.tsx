@@ -7,7 +7,7 @@ import { BADGES, type Reward } from "../data/progress";
 import { IconStar } from "./Icons";
 import PlayIcon from "./PlayIcon";
 import Picto from "./Picto";
-import { TikoMascot, TalaMascot } from "./art/Mascots";
+import { BeeMascot } from "./art/Bee";
 
 const COLORS = ["#F48C8C", "#F4BE58", "#7CCBB3", "#7BAEEB", "#B79BE0", "#EB96B4", "#F5D36E"];
 
@@ -42,8 +42,7 @@ const Celebration: React.FC<{
       </div>
       <div className="celebration-card bb-celebration-card">
         <div className="celebration-friends" aria-hidden="true">
-          <TalaMascot className="celebration-tala" />
-          <TikoMascot className="celebration-tiko" />
+          <BeeMascot className="celebration-bee" mood="cheer" />
         </div>
         <h2 id="celebration-title">{reward.levelUp ? a.reward.levelUp : t.celebrate.title}</h2>
         <div className="celebration-stars" aria-label={`${reward.stars} / 3`}>
@@ -75,7 +74,7 @@ const Celebration: React.FC<{
             <span>{reward.dailyComplete ? a.reward.dailyComplete : a.reward.daily}</span>
             <span className="bb-reward-dots">
               {Array.from({ length: reward.dailyTotal }, (_, i) => <i key={i} className={i < reward.dailyDone ? "is-on" : ""} />)}
-              <Picto token="f:wrapped-gift" />
+              <Picto token="i:gift" />
             </span>
           </div>
         )}

@@ -3,20 +3,23 @@ import { sounds } from "../audio/sound";
 import GameShell from "../components/GameShell";
 import Picto from "../components/Picto";
 import { IconCheck, IconSparkle } from "../components/Icons";
+import Scene, { isScene } from "../components/art/Scenes";
 import type { GameProps } from "../App";
 import type { LocalizedText, Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
 import { dragProps } from "../utils/drag";
 import { shuffle } from "../utils/shuffle";
 
-interface Bin { title: LocalizedText; icon: string; items: string[]; }
-interface Config { sets: Bin[]; }
+interface Bin { title: LocalizedText; icon: string; scene?: string; items: string[]; }
+interface Config { sets: Bin[]; perBin?: number; }
 
 const SortGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComplete, onBack }) => {
   const { t, lang, word } = useLang();
   const config = mission.config as Config;
   const items = useMemo(() => {
-    const pairs = config.sets.flatMap((bin, binIndex) => bin.items.map((id) => ({ id, bin: binIndex, key: `${binIndex}-${id}` })));
+    // A fresh mix every round when a basket has more pictures than it needs.
+    const pairs = config.sets.flatMap((bin, binIndex) =>
+      shuffle([...bin.items]).slice(0, config.perBin ?? bin.items.length).map((id) => ({ id, bin: binIndex, key: `${binIndex}-${id}` })));
     return shuffle(pairs);
   }, [config]);
   const total = items.length;
@@ -72,12 +75,23 @@ const SortGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
             <button
               key={bin.icon + index}
               type="button"
-              className={["sort-bin", selected ? "is-ready" : "", wrongBin === index ? "is-wrong" : "", placed[index]?.length ? "has-items" : ""].join(" ")}
+              className={["sort-bin", bin.scene && isScene(bin.scene) ? "sort-bin--scene" : "", selected ? "is-ready" : "", wrongBin === index ? "is-wrong" : "", placed[index]?.length ? "has-items" : ""].join(" ")}
               data-drop={`sort-bin-${index}`}
               onClick={() => { if (selected) tryPlace(selected, `sort-bin-${index}`); }}
               style={{ "--bin-index": index } as React.CSSProperties}
             >
-              <span className="sort-bin-icon"><Picto id={bin.icon} /></span>
+              {bin.scene && isScene(bin.scene)
+                ? <Scene id={bin.scene} className="sort-bin-scene" />
+                : <span className="sort-bin-icon"><Picto id={bin.icon} /></span>}
+              {bin.scene && isScene(bin.scene) && (
+                <span className="sort-bin-placed" aria-hidden="true">
+                  {(placed[index] ?? []).map((key, n) => (
+                    <span key={key} className="sort-bin-sticker" style={{ "--n": n, "--tilt": `${((n * 37) % 21) - 10}deg` } as React.CSSProperties}>
+                      <Picto id={key.slice(key.indexOf("-") + 1)} />
+                    </span>
+                  ))}
+                </span>
+              )}
               <span className="sort-bin-label">{bin.title[lang]}</span>
               <span className="sort-bin-count"><IconSparkle size={14} /> {placed[index]?.length ?? 0}</span>
             </button>

@@ -65,7 +65,7 @@ export const SPEECH_SOUNDS: Record<Lang, SpeechSound[]> = { en: SOUNDS_EN, de: S
 /** Mnemonic picture ids used by the sound cards. */
 export const CUE_PICTURE: Record<string, string> = {
   snake: "snake", tiger: "tiger", guitar: "guitar", watch: "watch", bottle: "bottle", wind: "wind",
-  shh: "f:shushing-face", train: "train", tongue: "f:face-with-tongue", tooth: "tooth", bee: "bee", bird: "bird",
+  shh: "bee:shush", train: "train", tongue: "bee:tongue", tooth: "tooth", bee: "bee", bird: "bird",
   beetle: "beetle", chicken: "chicken",
 };
 

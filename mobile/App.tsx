@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
+  Image,
   AppState,
   BackHandler,
   Linking,
@@ -15,14 +16,14 @@ import {
 import { StatusBar } from "expo-status-bar";
 import { NavigationBar } from "expo-navigation-bar";
 import { WebView } from "react-native-webview";
+import { ExpoSpeechRecognitionModule } from "expo-speech-recognition";
 
 /**
- * Pippity — React Native (Expo) shell for iOS and Android.
+ * Babblebee — React Native (Expo) shell for iOS and Android.
  *
  * The games, artwork and voice pack are the same offline-ready web app in
- * ../dist, deployed to the URL below. Keeping one codebase means the PWA and
- * both app-store builds stay in sync. Set EXPO_PUBLIC_WEB_URL to your own
- * deployed URL after publishing (see README.md).
+ * ../dist. The shell adds what a WebView cannot do alone: the system speech
+ * recognizer for the speaking games (bridged as `bb-stt` events).
  */
 const FALLBACK_URL = "https://metur100.github.io/Dinobot.Academy/";
 const envUrl = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
@@ -44,8 +45,15 @@ const ANDROID_INSETS =
     ? { paddingTop: 20, paddingBottom: 8 }
     : null;
 
+/** Tells the page a native recognizer is present, before the app script runs. */
+const BEFORE_LOAD = "window.__BB_NATIVE_STT = true; true;";
+
+type SttMsg = { type: "stt-start"; lang: string; hints?: string[] } | { type: "stt-stop" } | { type: "stt-abort" };
+
 export default function App() {
   const webRef = useRef<any>(null);
+  const sttLang = useRef("en-US");
+  const sttHints = useRef<string[]>([]);
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [reloadKey, setReloadKey] = useState(0);
@@ -77,6 +85,61 @@ export default function App() {
     });
     return () => subscription.remove();
   }, [failed]);
+
+  const toPage = useCallback((detail: object) => {
+    webRef.current?.injectJavaScript(
+      `window.dispatchEvent(new CustomEvent("bb-stt", { detail: ${JSON.stringify(detail)} })); true;`
+    );
+  }, []);
+
+  const startStt = useCallback((lang: string) => {
+    sttLang.current = lang;
+    ExpoSpeechRecognitionModule.start({
+      lang,
+      interimResults: true,
+      maxAlternatives: 5,
+      continuous: false,
+      contextualStrings: sttHints.current,
+      volumeChangeEventOptions: { enabled: true, intervalMillis: 120 },
+      androidIntentOptions: { EXTRA_LANGUAGE_MODEL: "web_search" },
+    });
+  }, []);
+
+  // Speech recognition events go straight into the page.
+  useEffect(() => {
+    const subs = [
+      ExpoSpeechRecognitionModule.addListener("result", (e) => {
+        toPage({ type: "result", isFinal: e.isFinal, transcripts: e.results.map((r) => r.transcript).filter(Boolean) });
+      }),
+      ExpoSpeechRecognitionModule.addListener("error", (e) => {
+        // Bosnian is not offered everywhere: Croatian understands the same words.
+        if (e.error === "language-not-supported" && sttLang.current === "bs-BA") { startStt("hr-HR"); return; }
+        toPage({ type: "error", error: e.error });
+      }),
+      ExpoSpeechRecognitionModule.addListener("nomatch", () => toPage({ type: "error", error: "nomatch" })),
+      ExpoSpeechRecognitionModule.addListener("end", () => toPage({ type: "end" })),
+      ExpoSpeechRecognitionModule.addListener("volumechange", (e) => toPage({ type: "level", level: e.value })),
+    ];
+    return () => subs.forEach((sub) => sub.remove());
+  }, [toPage, startStt]);
+
+  const onSttMessage = useCallback(async (msg: SttMsg) => {
+    if (msg.type === "stt-start") {
+      try {
+        const perm = await ExpoSpeechRecognitionModule.requestPermissionsAsync();
+        if (!perm.granted) { toPage({ type: "error", error: "not-allowed" }); return; }
+        if (!ExpoSpeechRecognitionModule.isRecognitionAvailable()) { toPage({ type: "error", error: "service-not-allowed" }); return; }
+        sttHints.current = msg.hints ?? [];
+        startStt(msg.lang);
+      } catch {
+        toPage({ type: "error", error: "unknown" });
+      }
+    } else if (msg.type === "stt-stop") {
+      ExpoSpeechRecognitionModule.stop();
+    } else if (msg.type === "stt-abort") {
+      ExpoSpeechRecognitionModule.abort();
+    }
+  }, [toPage, startStt]);
 
   const retry = useCallback(() => {
     setFailed(false);
@@ -110,14 +173,26 @@ export default function App() {
             allowsBackForwardNavigationGestures={false}
             overScrollMode="never"
             bounces={false}
+            injectedJavaScriptBeforeContentLoaded={BEFORE_LOAD}
             onMessage={(event) => {
-              if (event.nativeEvent.data === "exit-app" && Platform.OS === "android") {
+              const data = event.nativeEvent.data;
+              if (data === "exit-app" && Platform.OS === "android") {
                 BackHandler.exitApp();
+                return;
+              }
+              if (data === "app-ready") { setLoading(false); return; }
+              if (data.startsWith("{")) {
+                try {
+                  const msg = JSON.parse(data) as SttMsg;
+                  if (msg && typeof msg.type === "string" && msg.type.startsWith("stt-")) void onSttMessage(msg);
+                } catch {
+                  // not ours
+                }
               }
             }}
             contentInsetAdjustmentBehavior="never"
             onLoadStart={() => setLoading(true)}
-            onLoadEnd={() => setLoading(false)}
+            onLoadEnd={() => setTimeout(() => setLoading(false), 6000)}
             onError={() => {
               setLoading(false);
               setFailed(true);
@@ -144,9 +219,9 @@ export default function App() {
 
           {loading && !failed && (
             <View style={styles.loading} pointerEvents="none">
-              <ActivityIndicator size="large" color="#EF8C76" />
-              <Text style={styles.loadingTitle}>Pippity</Text>
-              <Text style={styles.loadingText}>Getting your games ready…</Text>
+              <Image source={require("./assets/icon.png")} style={styles.loadingBee} />
+              <Text style={styles.loadingTitle}>Babblebee</Text>
+              <ActivityIndicator size="large" color="#E0A23A" />
             </View>
           )}
 
@@ -155,7 +230,7 @@ export default function App() {
               <View style={styles.errorBadge}>
                 <Text style={styles.errorBadgeText}>✦</Text>
               </View>
-              <Text style={styles.errorTitle}>Pippity</Text>
+              <Text style={styles.errorTitle}>Babblebee</Text>
               <Text style={styles.errorText}>
                 We couldn&apos;t reach the games. Please check your internet connection and try again.
               </Text>
@@ -175,10 +250,10 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#FFF8EE" },
-  shell: { flex: 1, backgroundColor: "#FFF8EE" },
-  webviewContainer: { flex: 1, backgroundColor: "#FFF8EE" },
-  webview: { flex: 1, backgroundColor: "#FFF8EE" },
+  safe: { flex: 1, backgroundColor: "#FBF3E4" },
+  shell: { flex: 1, backgroundColor: "#FBF3E4" },
+  webviewContainer: { flex: 1, backgroundColor: "#FBF3E4" },
+  webview: { flex: 1, backgroundColor: "#FBF3E4" },
   loading: {
     position: "absolute",
     top: 0,
@@ -189,9 +264,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 8,
     padding: 28,
-    backgroundColor: "#FFF8EE",
+    backgroundColor: "#FBF3E4",
   },
-  loadingTitle: { marginTop: 8, color: "#443D50", fontSize: 26, fontWeight: "700" },
+  loadingBee: { width: 120, height: 120, borderRadius: 30 },
+  loadingTitle: { marginTop: 4, marginBottom: 10, color: "#5A3E2E", fontSize: 30, fontWeight: "800" },
   loadingText: { color: "#6F667D", fontSize: 16, fontWeight: "600" },
   error: {
     position: "absolute",
@@ -203,7 +279,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 12,
     padding: 32,
-    backgroundColor: "#FFF8EE",
+    backgroundColor: "#FBF3E4",
   },
   errorBadge: {
     width: 76,

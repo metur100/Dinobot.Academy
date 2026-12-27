@@ -1,4 +1,5 @@
 import React from "react";
+import Icon, { LEGACY_ICON } from "./Icon";
 
 const BASE = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
@@ -11,17 +12,27 @@ export type PlayIconName =
   | "speech-balloon" | "red-circle" | "blue-circle" | "yellow-circle" | "house" | "star-struck";
 
 /**
- * Colourful Fluent Emoji interface glyphs. The old 2px line icons are kept
- * only inside dense secondary controls; primary buttons use these bold pictures.
+ * Interface glyphs by their old names. Every name with a Babblebee icon is
+ * drawn by <Icon>; the few remaining pictures (keycaps, colour dots) stay images.
  */
-const PlayIcon: React.FC<{ name: PlayIconName; className?: string; size?: number }> = ({ name, className, size }) => (
-  <img
-    className={`play-icon${className ? ` ${className}` : ""}`}
-    src={`${BASE}icons/play/${name}.svg`}
-    alt=""
-    draggable={false}
-    style={size ? { width: size, height: size } : undefined}
-  />
-);
+const PlayIcon: React.FC<{ name: PlayIconName; className?: string; size?: number }> = ({ name, className, size }) => {
+  const mapped = LEGACY_ICON[name];
+  if (mapped) {
+    return (
+      <span className={`play-icon play-icon--drawn${className ? ` ${className}` : ""}`} style={size ? { width: size, height: size } : undefined}>
+        <Icon name={mapped} />
+      </span>
+    );
+  }
+  return (
+    <img
+      className={`play-icon${className ? ` ${className}` : ""}`}
+      src={`${BASE}icons/play/${name}.svg`}
+      alt=""
+      draggable={false}
+      style={size ? { width: size, height: size } : undefined}
+    />
+  );
+};
 
 export default PlayIcon;

@@ -47,7 +47,7 @@ const StickerAlbum: React.FC<{ progress: Progress }> = ({ progress }) => {
             const has = progress.stickers.includes(id);
             return (
               <button key={id} type="button" className={`bb-sticker${has ? " is-owned" : ""}${wiggle === id ? " is-wiggle" : ""}`} style={{ "--i": i } as React.CSSProperties} onClick={() => tapSticker(id)} aria-label={has ? id : "?"}>
-                {has ? <Picto id={id} /> : <span className="bb-sticker-q">?</span>}
+                {has ? <Picto id={id} /> : <Picto id={id} className="bb-sticker-ghost" />}
               </button>
             );
           })}

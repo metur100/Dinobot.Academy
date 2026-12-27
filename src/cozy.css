@@ -1,0 +1,229 @@
+/* Babblebee — cozy storybook layer (loaded last).
+   Warm paper, honeycomb details, brown ink outlines, soft honey palette.
+   Every picture is a die-cut sticker; every button feels like a wooden toy. */
+
+:root {
+  --bb-ink: #4a3428;
+  --bb-ink-soft: #8a6f5c;
+  --bb-cream: #fbf3e4;
+  --bb-card: #fffcf5;
+  --bb-line: #ead9bf;
+  --bb-honey: #f4b942;
+  --bb-honey-deep: #d39a2e;
+  --bb-coral: #e98a6b;
+  --bb-green: #5fb38a;
+  --bb-green-deep: #3f8e68;
+  --bb-wrong: #e07a6a;
+  --ink: #4a3428;
+  --ink-soft: #8a6f5c;
+  --line: #ead9bf;
+  --card: #fffcf5;
+  --bg: #fbf3e4;
+  --cozy-edge: #e3cfb0;
+  --cozy-shadow: 0 5px 0 #e3cfb0;
+}
+
+/* Paper with a whisper of honeycomb. */
+body {
+  background-color: #fbf3e4 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0 L56 16 V48 L28 64 L0 48 V16 Z M28 64 V97' fill='none' stroke='%23efe2cb' stroke-width='1.6'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 0%, #fff8ea 0%, transparent 60%) !important;
+  background-size: 56px 97px, 100% 100% !important;
+  color: var(--bb-ink);
+}
+.ambient-bg { opacity: 0.45; }
+
+/* ------------------------------- Drawn icons ------------------------------- */
+.bb-icon { width: 100%; height: 100%; display: block; overflow: visible; }
+.play-icon--drawn { display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; filter: none !important; }
+.play-icon--drawn .bb-icon { width: 100%; height: 100%; }
+.picto-icon { display: block; position: relative; }
+.picto-icon > .bb-icon, .picto-icon > .bee { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bb-streak .picto-icon { width: 24px; height: 24px; }
+.bb-round-btn .bb-icon, .bb-next-btn .bb-icon { width: 30px; height: 30px; flex: none; }
+
+/* ------------------------------- Bibi the bee ------------------------------ */
+.bee { display: block; overflow: visible; }
+.bee-wing { transform-box: fill-box; transform-origin: 70% 80%; animation: bee-flap 0.32s ease-in-out infinite alternate; }
+.bee-wing--r { transform-origin: 30% 80%; animation-delay: 0.16s; }
+.bee--talk .bee-mouth--talk { transform-box: fill-box; transform-origin: center top; animation: bee-talk 0.28s ease-in-out infinite alternate; }
+.bee--cheer { animation: bee-hop 0.9s cubic-bezier(.3,1.5,.5,1) infinite; }
+.bee--happy { animation: bee-bob 2.6s ease-in-out infinite; }
+@keyframes bee-flap { from { transform: rotate(0deg) scaleY(1); } to { transform: rotate(-10deg) scaleY(0.82); } }
+@keyframes bee-talk { from { transform: scaleY(0.55); } to { transform: scaleY(1.1); } }
+@keyframes bee-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-9%); } }
+@keyframes bee-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4%) rotate(2deg); } }
+
+/* Brand tile: the bee on a honey hexagon. */
+.bb-brand-mark {
+  background: none !important; box-shadow: none !important; padding: 0 !important; width: 52px !important; height: 52px !important;
+  position: relative;
+}
+.bb-brand-mark::before {
+  content: ""; position: absolute; inset: 0;
+  background: #f4b942; clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+  filter: drop-shadow(0 3px 0 #c98a26);
+}
+.bb-brand-mark .picto { position: relative; width: 82% !important; height: 82% !important; margin: 9%; }
+.bb-topbar .brand-name { color: var(--bb-ink); }
+
+/* ------------------------------- Cozy surfaces ------------------------------ */
+.bb-card, .bb-daily, .bb-world-tile, .bb-album-page, .bb-say-card, .bb-hunt-item, .bb-spot-picture,
+.quiz-option, .find-item, .memory-card, .sort-item, .sort-bin, .count-panel, .bb-celebration-card, .bb-modal-card {
+  border: 2.5px solid var(--cozy-edge) !important;
+}
+.bb-world-tile { box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 55%, #b88f5a) !important; }
+.bb-world-tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5' viewBox='0 0 28 48.5'%3E%3Cpath d='M14 0 L28 8 V24 L14 32 L0 24 V8 Z M14 32 V48.5' fill='none' stroke='%23ffffff' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-size: 28px 48.5px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+  mask-image: linear-gradient(200deg, #000 0%, transparent 55%);
+}
+.bb-world-copy strong { color: var(--bb-ink); }
+.bb-daily {
+  background: linear-gradient(160deg, #f8cf6a 0%, #f2ad4a 100%) !important;
+  box-shadow: 0 6px 0 #c98a26 !important;
+}
+
+/* Pictures as stickers: a soft drop under the die-cut edge. */
+.picto-img { filter: drop-shadow(0 3px 0 rgba(90, 62, 46, 0.14)); }
+
+/* Bottom nav: wooden toy shelf. */
+.bb-nav { background: #fffaf0 !important; border-top: 2.5px solid var(--cozy-edge) !important; }
+.bb-nav-icon .picto, .bb-nav-icon .bb-icon { width: 100%; height: 100%; }
+
+/* Buttons */
+.bb-round-btn--go, .btn-green, .btn-primary { background: var(--bb-green) !important; box-shadow: 0 5px 0 var(--bb-green-deep) !important; color: #fff !important; }
+.bb-round-btn--go .play-icon:not(.play-icon--drawn) { filter: brightness(0) invert(1); }
+
+/* The big green "next" button (colouring and anywhere a step is finished). */
+.bb-next-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 74px; min-width: min(78%, 340px); padding: 0 34px;
+  border: 3px solid #fff; border-radius: 999px;
+  background: linear-gradient(180deg, #73c79b 0%, #4fa97c 100%);
+  box-shadow: 0 7px 0 #3a845f, 0 14px 26px rgba(63, 142, 104, 0.35);
+  color: #fff; font: 700 28px/1 var(--font-display); letter-spacing: 0.01em;
+  cursor: pointer; animation: bb-next-pulse 1.4s ease-in-out infinite;
+}
+.bb-next-btn:active { transform: translateY(5px); box-shadow: 0 2px 0 #3a845f; animation: none; }
+.bb-next-btn .bb-icon { width: 38px; height: 38px; }
+@keyframes bb-next-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+.bb-done-card { display: grid !important; place-items: center; min-height: 120px; background: #e9f5ec !important; border-color: #bfe0cb !important; animation: bb-pop-in 0.4s cubic-bezier(.2,1.3,.4,1) both; }
+.coloring-paper.is-complete { box-shadow: 0 0 0 5px #8fd1ad, 0 6px 0 #e3cfb0 !important; }
+.coloring-finish { background: rgba(255, 250, 239, 0.12) !important; }
+
+/* ----------------------------- Right and wrong ----------------------------- */
+/* Shake when wrong: every game plays the same feedback through the effects layer. */
+.bb-wrong, .bb-shake {
+  animation: bb-wrong-shake 0.56s cubic-bezier(.36,.07,.19,.97) both !important;
+  box-shadow: 0 0 0 4px rgba(224, 122, 106, 0.55), 0 5px 0 #e3b3a8 !important;
+  border-color: #e9a597 !important;
+}
+.bb-wrong::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: rgba(224, 122, 106, 0.18); animation: bb-fade-out 0.6s ease-out forwards;
+}
+.bb-wrong:not(svg) { position: relative; }
+@keyframes bb-wrong-shake {
+  10%, 90% { transform: translateX(-2px) rotate(-1deg); }
+  20%, 80% { transform: translateX(5px) rotate(1.5deg); }
+  30%, 50%, 70% { transform: translateX(-9px) rotate(-2deg); }
+  40%, 60% { transform: translateX(9px) rotate(2deg); }
+}
+@keyframes bb-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Bounce and glow when right. */
+.bb-right, .bb-cheer {
+  animation: bb-right-bounce 0.6s cubic-bezier(.2,1.6,.4,1) both !important;
+  box-shadow: 0 0 0 5px rgba(95, 179, 138, 0.6), 0 5px 0 #b5d9c3 !important;
+  border-color: #8fd1ad !important;
+}
+@keyframes bb-right-bounce { 0% { transform: scale(1); } 35% { transform: scale(1.1) rotate(-1.5deg); } 65% { transform: scale(0.97); } 100% { transform: scale(1); } }
+.fx-burst--miss i { border-radius: 50% !important; }
+
+/* ------------------------------- Say it ------------------------------------ */
+.bb-say-card { position: relative; }
+.bb-say-stamp {
+  position: absolute; right: 14px; top: 14px; width: 64px; height: 64px; padding: 10px; border-radius: 50%;
+  background: var(--bb-green); border: 3px solid #fff; box-shadow: 0 4px 0 var(--bb-green-deep);
+  animation: bb-stamp 0.45s cubic-bezier(.2,1.6,.4,1) both;
+}
+@keyframes bb-stamp { from { transform: scale(2.2) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+.bb-say-heard { margin: 0; text-align: center; font-weight: 800; font-size: 14px; color: var(--bb-ink-soft); }
+.bb-say--retry .bb-mic-label, .bb-say--silent .bb-mic-label { color: #c0604f; }
+.bb-say-fallback { display: inline-flex; align-items: center; gap: 8px; }
+.bb-say-fallback .bb-icon { width: 22px; height: 22px; }
+.bb-mic-core .bb-icon { width: 58%; height: 58%; }
+
+/* ListenBuddy is now Bibi. */
+.bb-listen-mascot.bee { width: 100%; height: 100%; padding: 6%; }
+.bb-listen-speaker .bb-icon { width: 70%; height: 70%; }
+
+/* Celebration: one happy bee. */
+.celebration-friends { display: grid; place-items: center; }
+.celebration-bee { width: 120px; height: 120px; margin: -70px auto 0; filter: drop-shadow(0 6px 0 rgba(90, 62, 46, 0.15)); }
+
+/* --------------------------- Sorting into places --------------------------- */
+.sort-bin--scene { position: relative; overflow: hidden; padding: 0 !important; justify-content: flex-end !important; }
+.sort-bin--scene .sort-bin-scene { position: absolute; inset: 0; display: block; }
+.sort-bin--scene .sort-bin-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sort-bin--scene .sort-bin-label {
+  position: relative; z-index: 1; margin: 0 auto 8px; padding: 4px 14px; border-radius: 999px;
+  background: rgba(255, 252, 245, 0.94); border: 2px solid var(--cozy-edge); color: var(--bb-ink);
+  font: 700 17px/1.1 var(--font-display);
+}
+.sort-bin--scene .sort-bin-count {
+  position: absolute; z-index: 1; top: 6px; right: 6px; padding: 2px 8px; border-radius: 999px;
+  background: rgba(255, 252, 245, 0.94); font-weight: 800;
+}
+
+.sort-bin-placed {
+  position: absolute; z-index: 1; left: 6%; right: 6%; top: 16%; bottom: 16%;
+  display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px;
+}
+.sort-bin-sticker {
+  width: clamp(44px, 42%, 74px); aspect-ratio: 1; display: grid; place-items: center;
+  transform: rotate(var(--tilt)); animation: bb-sticker-land 0.5s cubic-bezier(.2,1.5,.4,1) both;
+}
+.sort-bin-sticker .picto { width: 100%; height: 100%; }
+@keyframes bb-sticker-land { from { transform: translateY(60%) scale(0.3) rotate(0); opacity: 0; } to { transform: translateY(0) scale(1) rotate(var(--tilt)); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bee-wing, .bee--cheer, .bee--happy, .bee--talk .bee-mouth--talk, .bb-next-btn { animation: none !important; }
+  .bb-wrong, .bb-shake, .bb-right, .bb-cheer { animation-duration: 0.01s !important; }
+}
+
+/* Level badge on game cards: a small honey hexagon. */
+.bb-card-art { position: relative; }
+.bb-card-level {
+  position: absolute; right: 4px; top: 4px; width: 30px; height: 33px; display: grid; place-items: center;
+  background: #f4b942; color: #4a3428; font: 700 16px/1 var(--font-display);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  filter: drop-shadow(0 2px 0 #c98a26);
+}
+
+/* Combo badge: "3 in a row!" */
+.fx-combo {
+  position: fixed; left: 50%; top: calc(86px + var(--safe-top)); z-index: 60; transform: translateX(-50%);
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px 8px 10px; border-radius: 999px;
+  background: #fffaf0; border: 3px solid #f4b942; box-shadow: 0 5px 0 #d39a2e, 0 10px 24px rgba(160, 110, 30, 0.25);
+  font: 700 20px/1 var(--font-display); color: #4a3428; pointer-events: none;
+  animation: fx-combo-in 1.6s cubic-bezier(.2,1.4,.4,1) both;
+}
+.fx-combo .bb-icon { width: 34px; height: 34px; }
+.fx-combo b { color: #d0702c; font-size: 26px; }
+@keyframes fx-combo-in {
+  0% { transform: translate(-50%, -30px) scale(0.6); opacity: 0; }
+  15% { transform: translate(-50%, 0) scale(1.08); opacity: 1; }
+  25% { transform: translate(-50%, 0) scale(1); }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, -10px) scale(0.96); opacity: 0; }
+}
+
+/* Album: the stickers still to win are faint silhouettes, so there is always something to look forward to. */
+.bb-sticker-ghost.picto-img, .bb-sticker-ghost .picto-img { filter: brightness(0) opacity(0.1) !important; }
+.bb-album-pager .pager-arrow:not(:disabled) { background: #f4b942 !important; border-color: #fff !important; box-shadow: 0 4px 0 #c98a26 !important; }
+.bb-album-pager .pager-arrow:disabled { background: #efe3cf !important; box-shadow: none !important; }

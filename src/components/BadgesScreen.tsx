@@ -20,7 +20,7 @@ const BadgesScreen: React.FC<{ progress: Progress }> = ({ progress }) => {
     <main className="bb-screen bb-badges">
       <header className="bb-screen-head">
         <h1>{a.badges.title}</h1>
-        <span className="bb-pill"><Picto token="f:trophy" /> <b>{unlocked}</b>/{BADGES.length}</span>
+        <span className="bb-pill"><Picto token="i:trophy" /> <b>{unlocked}</b>/{BADGES.length}</span>
       </header>
 
       <section className="bb-stats-row">
