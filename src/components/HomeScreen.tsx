@@ -1,9 +1,9 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { sounds } from "../audio/sound";
 import { GROUP_META, GROUP_ORDER, missionsFor, type GroupId, type Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
 import { APP_TEXT } from "../data/appText";
-import { SPEECH_SOUNDS, CUE_PICTURE } from "../data/speech";
+import { SPEECH_SOUNDS, CUE_PICTURE, alphabet, type SpeechSound } from "../data/speech";
 import { SOUND_ACTS, SOUND_ACT_META, soundMissionId } from "../data/catalog";
 import {
   dailyClaimed, dailyDoneIds, dailyPlan, levelInfo, liveStreak, soundMastery, type Progress,
@@ -14,6 +14,10 @@ import StarRating from "./StarRating";
 import { MissionArt } from "./art";
 import Picto from "./Picto";
 import PlayIcon from "./PlayIcon";
+import { BeeMascot } from "./art/Bee";
+
+type Bridge = { postMessage: (msg: string) => void };
+const nativeBridge = () => (window as unknown as { ReactNativeWebView?: Bridge }).ReactNativeWebView;
 
 interface Props {
   progress: Progress;
@@ -35,19 +39,18 @@ const HomeScreen: React.FC<Props> = ({
   const a = APP_TEXT[lang];
   const missions = useMemo(() => missionsFor(lang), [lang]);
   const streak = liveStreak(progress);
+  const [askExit, setAskExit] = useState(false);
 
   useEffect(() => {
     const onHomeBack = () => {
       if (soundId) onSoundChange(null);
       else if (category) onCategoryChange(null);
-      else {
-        const bridge = (window as unknown as { ReactNativeWebView?: { postMessage: (msg: string) => void } }).ReactNativeWebView;
-        bridge?.postMessage("exit-app");
-      }
+      else if (askExit) setAskExit(false);
+      else if (nativeBridge()) setAskExit(true);
     };
     window.addEventListener("tala-home-back", onHomeBack);
     return () => window.removeEventListener("tala-home-back", onHomeBack);
-  }, [category, onCategoryChange, soundId, onSoundChange]);
+  }, [category, onCategoryChange, soundId, onSoundChange, askExit]);
 
   const open = (m: Mission) => { sounds.play("tap"); onSelect(m); };
   const starsIn = (list: Mission[]) => list.reduce((s, m) => s + (progress.stars[m.id] ?? 0), 0);
@@ -80,6 +83,23 @@ const HomeScreen: React.FC<Props> = ({
             ))}
           </div>
         </section>
+      )}
+      {askExit && (
+        <div className="exit-modal bb-exit" role="dialog" aria-modal="true" aria-labelledby="bb-exit-title">
+          <div className="exit-card">
+            <BeeMascot className="bb-exit-bee" mood="sleep" />
+            <h2 id="bb-exit-title">{a.home.exitTitle}</h2>
+            <p>{a.home.exitText}</p>
+            <div className="exit-actions">
+              <button type="button" className="btn btn-large bb-exit-stay" onClick={() => { sounds.play("tap"); setAskExit(false); }} autoFocus>
+                {a.home.exitStay}
+              </button>
+              <button type="button" className="btn btn-large bb-exit-go" onClick={() => { setAskExit(false); nativeBridge()?.postMessage("exit-app"); }}>
+                {a.home.exitGo}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
@@ -200,6 +220,16 @@ const SoundGrid: React.FC<{ progress: Progress; onBack: () => void; onPick: (id:
   const { lang } = useLang();
   const a = APP_TEXT[lang];
   const meta = GROUP_META.sounds;
+  const tile = (s: SpeechSound, i: number, small = false) => {
+    const mastery = soundMastery(progress, lang, s.id);
+    return (
+      <button key={s.id} type="button" className={`bb-sound-tile${small ? " bb-sound-tile--small" : ""}${mastery >= 9 ? " is-mastered" : ""}`} style={{ "--accent": s.color, "--i": i } as React.CSSProperties} onClick={() => onPick(s.id)}>
+        <span className="bb-sound-letter">{s.label}</span>
+        <span className="bb-sound-cue"><Picto token={CUE_PICTURE[s.cue] ?? s.cue} /></span>
+        <span className="bb-sound-meter"><i style={{ width: `${(mastery / 9) * 100}%` }} /></span>
+      </button>
+    );
+  };
   return (
     <section className="bb-world" style={{ "--accent": meta.color, "--tint": meta.tint } as React.CSSProperties}>
       <header className="bb-section-head">
@@ -210,17 +240,15 @@ const SoundGrid: React.FC<{ progress: Progress; onBack: () => void; onPick: (id:
           <p>{a.sounds.pick}</p>
         </div>
       </header>
+      <div className="bb-sound-scroll">
+      <h2 className="bb-sound-group">{a.sounds.tricky}</h2>
       <div className="bb-sound-grid">
-        {SPEECH_SOUNDS[lang].map((s, i) => {
-          const mastery = soundMastery(progress, lang, s.id);
-          return (
-            <button key={s.id} type="button" className={`bb-sound-tile${mastery >= 9 ? " is-mastered" : ""}`} style={{ "--accent": s.color, "--i": i } as React.CSSProperties} onClick={() => onPick(s.id)}>
-              <span className="bb-sound-letter">{s.label}</span>
-              <span className="bb-sound-cue"><Picto token={CUE_PICTURE[s.cue] ?? s.cue} /></span>
-              <span className="bb-sound-meter"><i style={{ width: `${(mastery / 9) * 100}%` }} /></span>
-            </button>
-          );
-        })}
+        {SPEECH_SOUNDS[lang].filter((s) => s.core).map((s, i) => tile(s, i))}
+      </div>
+      <h2 className="bb-sound-group">{a.sounds.more}</h2>
+      <div className="bb-sound-grid bb-sound-grid--letters">
+        {alphabet(lang).filter((s) => !s.core).map((s, i) => tile(s, i, true))}
+      </div>
       </div>
     </section>
   );

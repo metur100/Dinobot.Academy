@@ -6,6 +6,8 @@ import Icon, { LEGACY_ICON, type IconName } from "./Icon";
 import { BeeMascot, type BeeMood } from "./art/Bee";
 
 const PICTO = pictoData as Record<string, string>;
+/** Colours that are named in games but not in the colouring palette. */
+const EXTRA_COLORS: Record<string, string> = { brown: "#A87550" };
 const BASE = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 
 export const resolvePicto = (idOrToken?: string): string => {
@@ -49,8 +51,9 @@ const Picto: React.FC<{ id?: string; token?: string; className?: string; alt?: s
     );
   }
   if (value.startsWith("color:")) {
-    const color = PALETTE.find((c) => c.id === value.slice(6));
-    return <span className={`${cls} picto-color`} style={{ background: color?.hex ?? "#F08A72" }} role={alt ? "img" : undefined} aria-label={alt} />;
+    const id = value.slice(6);
+    const hex = PALETTE.find((c) => c.id === id)?.hex ?? EXTRA_COLORS[id] ?? "#F08A72";
+    return <span className={`${cls} picto-color`} style={{ background: hex }} role={alt ? "img" : undefined} aria-label={alt} />;
   }
   if (value === "css:bubble") return <span className={`${cls} picto-css picto-bubble`} aria-hidden="true"><i /><b /></span>;
   if (value === "css:firefly") return <span className={`${cls} picto-css picto-firefly`} aria-hidden="true"><i /></span>;

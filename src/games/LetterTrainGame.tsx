@@ -41,7 +41,7 @@ const LetterTrainGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
   useEffect(() => {
     timers.current.forEach((id) => window.clearTimeout(id));
     timers.current = [];
-    const id = window.setTimeout(() => sounds.say(`word.${current.vocab}`, lang), 520);
+    const id = window.setTimeout(() => sounds.cue(`word.${current.vocab}`, lang), 520);
     return () => window.clearTimeout(id);
   }, [roundIndex, current.vocab, lang]);
 

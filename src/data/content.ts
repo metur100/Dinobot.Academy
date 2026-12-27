@@ -3,7 +3,7 @@ import { CATALOG } from "./catalog";
 
 export type GameId = string;
 export type GroupId = "sounds" | "mouth" | "listen" | "words" | "think" | "create";
-export type EngineKind = "quiz" | "memory" | "sort" | "count" | "spell" | "find" | "pop" | "sticker" | "say" | "spot" | "hunt" | "mouth" | "blow" | "drum" | "shop" | "where";
+export type EngineKind = "quiz" | "memory" | "sort" | "count" | "spell" | "find" | "pop" | "sticker" | "say" | "spot" | "hunt" | "mouth" | "blow" | "drum" | "shop" | "where" | "catch" | "fly" | "maze" | "number";
 export type LocalizedText = { en: string; de: string; bs: string };
 
 export interface Mission {

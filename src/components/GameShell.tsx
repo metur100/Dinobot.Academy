@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef } from "react";
 import { sounds } from "../audio/sound";
 import type { Mission } from "../data/content";
 import { useLang } from "../data/LangContext";
@@ -31,8 +31,11 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
   const { t, lang } = useLang();
   const chrome = useContext(GameChromeContext);
   const title = mission.title[lang];
-  const [confirmExit, setConfirmExit] = useState(false);
   const lastSignal = useRef(chrome.backSignal);
+  const leave = () => {
+    sounds.stopVoice();
+    onBack();
+  };
 
   useEffect(() => {
     return () => sounds.stopVoice();
@@ -41,9 +44,9 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
   useEffect(() => {
     if (chrome.backSignal !== lastSignal.current) {
       lastSignal.current = chrome.backSignal;
-      sounds.stopVoice();
-      setConfirmExit(true);
+      leave();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chrome.backSignal]);
 
   const replayIntro = () => {
@@ -62,7 +65,7 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
           className="game-icon-btn game-home"
           onClick={() => {
             sounds.play("tap");
-            setConfirmExit(true);
+            leave();
           }}
           aria-label={t.topbar.home}
           title={t.common.home}
@@ -99,31 +102,6 @@ const GameShell: React.FC<Props> = ({ mission, current, total, onBack, children,
 
       <main className="game-main">{children}</main>
 
-      {confirmExit && (
-        <div className="exit-modal" role="dialog" aria-modal="true" aria-labelledby="exit-title">
-          <div className="exit-card">
-            <div className="exit-faces" aria-hidden="true"><span>?</span></div>
-            <h2 id="exit-title">{t.common.pauseTitle}</h2>
-            <p>{t.common.pauseText}</p>
-            <div className="exit-actions">
-              <button type="button" className="btn btn-green btn-large" onClick={() => setConfirmExit(false)} autoFocus>
-                <span className="exit-play-glyph" aria-hidden="true">▶</span> {t.common.keepPlaying}
-              </button>
-              <button
-                type="button"
-                className="btn btn-primary btn-large"
-                onClick={() => {
-                  sounds.play("tap");
-                  setConfirmExit(false);
-                  onBack();
-                }}
-              >
-                <PlayIcon name="left-arrow" /> {t.common.leave}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

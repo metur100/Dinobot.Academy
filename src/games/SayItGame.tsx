@@ -62,7 +62,7 @@ const SayItGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComp
     setPhase("model");
     let live = true;
     const t = window.setTimeout(() => {
-      void sounds.sayAsync(`word.${id}`, lang).then(() => { if (live) setPhase((p) => (p === "model" ? "ready" : p)); });
+      void sounds.cueAsync(`word.${id}`, lang).then(() => { if (live) setPhase((p) => (p === "model" ? "ready" : p)); });
     }, 380);
     const safety = window.setTimeout(() => setPhase((p) => (p === "model" ? "ready" : p)), 3200);
     return () => { live = false; clearTimeout(t); clearTimeout(safety); };
@@ -84,7 +84,7 @@ const SayItGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComp
     setRecording(rec);
     setPhase("praise");
     sounds.play("success");
-    if (naming) later(() => sounds.say(`word.${id}`, lang), 380);
+    if (naming) later(() => sounds.cue(`word.${id}`, lang), 380);
     later(() => goNext(true), naming ? PRAISE_MS + 900 : PRAISE_MS);
   };
 
@@ -107,7 +107,7 @@ const SayItGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComp
       setPhase("retry");
       sounds.play("soft");
       // Hear the model again, then try again.
-      later(() => void sounds.sayAsync(`word.${id}`, lang).then(() => setPhase((p) => (p === "retry" ? "ready" : p))), 650);
+      later(() => void sounds.cueAsync(`word.${id}`, lang).then(() => setPhase((p) => (p === "retry" ? "ready" : p))), 650);
     } else {
       setPhase("silent");
       sounds.play("hint");

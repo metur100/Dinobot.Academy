@@ -268,5 +268,20 @@
   "scooter": "f:kick-scooter",
   "sled": "f:sled",
   "cactus": "f:cactus",
-  "nest": "f:basket"
+  "nest": "f:basket",
+  "chick": "f:baby-chick",
+  "night": "f:night-with-stars",
+  "angel": "f:baby-angel",
+  "birthday_cake": "f:birthday-cake",
+  "jeep": "f:sport-utility-vehicle",
+  "juggler": "f:person-juggling",
+  "joystick": "f:joystick",
+  "yarn": "f:yarn",
+  "pizza": "f:pizza",
+  "lizard": "f:lizard",
+  "dove": "f:dove",
+  "olive": "f:olive",
+  "brown": "color:brown",
+  "crayon": "f:crayon",
+  "boy": "f:boy"
 }

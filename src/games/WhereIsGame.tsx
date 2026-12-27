@@ -54,7 +54,7 @@ const WhereIsGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCo
 
   useEffect(() => {
     setPicked(null);
-    const t = window.setTimeout(() => sounds.say(key, lang), 450);
+    const t = window.setTimeout(() => sounds.cue(key, lang), 450);
     return () => clearTimeout(t);
   }, [key, lang]);
 

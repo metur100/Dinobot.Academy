@@ -12,7 +12,7 @@ const GiftModal: React.FC<{ sticker: string | null; badges: string[]; onClose: (
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const id = window.setTimeout(() => { setOpen(true); sounds.play("sparkle"); if (sticker && !sticker.includes(":")) sounds.say(`word.${sticker}`, lang); }, 1100);
+    const id = window.setTimeout(() => { setOpen(true); sounds.play("sparkle"); if (sticker && !sticker.includes(":")) sounds.cue(`word.${sticker}`, lang); }, 1100);
     return () => window.clearTimeout(id);
   }, [sticker, lang]);
 

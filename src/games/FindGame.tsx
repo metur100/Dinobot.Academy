@@ -35,7 +35,7 @@ const FindGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
   useEffect(() => { setFound(false); setWrong(null); setLocked(false); }, [roundIndex, lang]);
   useEffect(() => {
     if (!round) return;
-    const id = window.setTimeout(() => sounds.say(`word.${round.target}`, lang), 460);
+    const id = window.setTimeout(() => sounds.cue(`word.${round.target}`, lang), 460);
     return () => window.clearTimeout(id);
   }, [roundIndex, lang, round]);
 

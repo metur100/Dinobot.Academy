@@ -34,7 +34,7 @@ const SoundSpotGame: React.FC<GameProps & { mission: Mission }> = ({ mission, on
 
   useEffect(() => {
     if (!round) return;
-    const t = window.setTimeout(() => sounds.say(`word.${round.id}`, lang), 420);
+    const t = window.setTimeout(() => sounds.cue(`word.${round.id}`, lang), 420);
     return () => clearTimeout(t);
   }, [round, lang]);
 
@@ -49,13 +49,13 @@ const SoundSpotGame: React.FC<GameProps & { mission: Mission }> = ({ mission, on
       setWrong(pos);
       setMistakes((m) => m + 1);
       later(() => setWrong(null), 520);
-      later(() => sounds.say(`word.${round.id}`, lang), 600);
+      later(() => sounds.cue(`word.${round.id}`, lang), 600);
       return;
     }
     setPicked(pos);
     sounds.play("success");
     sounds.play("sparkle");
-    later(() => sounds.say(`word.${round.id}`, lang), 380);
+    later(() => sounds.cue(`word.${round.id}`, lang), 380);
     const n = index + 1;
     later(() => {
       if (n >= rounds.length) {

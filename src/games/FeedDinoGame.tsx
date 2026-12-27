@@ -35,7 +35,7 @@ const FeedDinoGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
 
   // A single target word is the only speech in each round.
   useEffect(() => {
-    const id = window.setTimeout(() => sounds.say(`word.${round.food}`, lang), 560);
+    const id = window.setTimeout(() => sounds.cue(`word.${round.food}`, lang), 560);
     return () => window.clearTimeout(id);
   }, [round.food, lang]);
 

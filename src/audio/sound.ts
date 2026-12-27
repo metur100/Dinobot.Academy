@@ -412,15 +412,61 @@ async function playOne(key: string, lang: Lang, run: number): Promise<void> {
   await speakWithDevice(fallbackText(key, lang), lang);
 }
 
-async function sayKeys(keys: string[], lang: Lang, gap = 70): Promise<void> {
+/* The clip that is playing now, so automatic prompts can wait for it instead of cutting it off. */
+let playing = false;
+let current: Promise<void> = Promise.resolve();
+/** Bumped only by a real stop (leaving a game, muting): queued prompts are then dropped. */
+let stopGen = 0;
+
+function sayKeys(keys: string[], lang: Lang, gap = 70): Promise<void> {
   cancelVoice();
-  if (!enabled || keys.length === 0) return;
-  const run = voiceRun;
-  for (let i = 0; i < keys.length; i++) {
-    if (!enabled || run !== voiceRun) return;
-    await playOne(keys[i], lang, run);
-    if (i < keys.length - 1) await wait(gap);
+  if (!enabled || keys.length === 0) {
+    playing = false;
+    return Promise.resolve();
   }
+  const run = voiceRun;
+  playing = true;
+  const job = (async () => {
+    try {
+      for (let i = 0; i < keys.length; i++) {
+        if (!enabled || run !== voiceRun) return;
+        await playOne(keys[i], lang, run);
+        if (i < keys.length - 1) await wait(gap);
+      }
+    } finally {
+      if (current === job) playing = false;
+    }
+  })();
+  current = job;
+  return job;
+}
+
+/**
+ * Automatic prompts (next word, next round, an instruction) wait until the voice
+ * that is playing has finished, so a word is never cut off in the middle.
+ * Taps still use say(), which answers at once.
+ */
+async function cueKeys(keys: string[], lang: Lang, gap = 70): Promise<void> {
+  const gen = stopGen;
+  const until = Date.now() + 12000;
+  let waited = false;
+  while (playing && Date.now() < until) {
+    waited = true;
+    // Never wait on a clip that might not report its end: check again every 250 ms.
+    await Promise.race([current, new Promise((r) => window.setTimeout(r, 250))]);
+    if (gen !== stopGen) return;
+  }
+  if (waited) await new Promise((r) => window.setTimeout(r, 160));
+  if (gen !== stopGen || !enabled) return;
+  // Something new started during the short pause: wait for that too.
+  if (playing) return cueKeys(keys, lang, gap);
+  return sayKeys(keys, lang, gap);
+}
+
+function stopAll() {
+  stopGen++;
+  playing = false;
+  cancelVoice();
 }
 
 /* --------------------------------- Public API -------------------------------- */
@@ -436,7 +482,7 @@ export const sounds = {
     } catch {
       // ignore
     }
-    if (!v) cancelVoice();
+    if (!v) stopAll();
   },
 
   setVoiceSpeed(v: number) {
@@ -542,11 +588,29 @@ export const sounds = {
     return sayKeys([key], lang);
   },
 
+  /** Automatic prompt: waits for the current voice to finish instead of cutting it off. */
+  cue(key: string, lang: Lang) {
+    void cueKeys([key], lang);
+  },
+
+  cueKeys(keys: string[], lang: Lang, gap = 70) {
+    void cueKeys(keys, lang, gap);
+  },
+
+  /** Like cue(), but resolves when the prompt has finished playing. */
+  cueAsync(key: string, lang: Lang): Promise<void> {
+    return cueKeys([key], lang);
+  },
+
+  /** True while a voice clip is playing. */
+  isSpeaking: () => playing,
+
   speak(text: string, lang: Lang) {
     cancelVoice();
+    playing = false;
     if (!enabled) return;
     void speakWithDevice(text, lang);
   },
 
-  stopVoice: cancelVoice,
+  stopVoice: stopAll,
 };

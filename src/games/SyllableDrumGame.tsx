@@ -34,7 +34,7 @@ const SyllableDrumGame: React.FC<GameProps & { mission: Mission }> = ({ mission,
   useEffect(() => {
     if (!round) return;
     setTaps(0); setState("play"); setLit(-1);
-    const t = window.setTimeout(() => sounds.say(`word.${round.id}`, lang), 420);
+    const t = window.setTimeout(() => sounds.cue(`word.${round.id}`, lang), 420);
     return () => clearTimeout(t);
   }, [round, lang]);
 
@@ -51,7 +51,7 @@ const SyllableDrumGame: React.FC<GameProps & { mission: Mission }> = ({ mission,
   // Show the syllables one by one with a drum beat each.
   const playChunks = (then: () => void) => {
     round.parts.forEach((_, i) => later(() => { setLit(i); sounds.play("bump"); }, 250 + i * 520));
-    later(() => { sounds.say(`word.${round.id}`, lang); }, 300 + round.parts.length * 520);
+    later(() => { sounds.cue(`word.${round.id}`, lang); }, 300 + round.parts.length * 520);
     later(then, 1400 + round.parts.length * 520);
   };
 

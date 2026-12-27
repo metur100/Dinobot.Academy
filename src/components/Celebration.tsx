@@ -57,6 +57,13 @@ const Celebration: React.FC<{
           {reward.levelUp && <span className="bb-chip bb-chip--level">{a.home.level} {reward.levelUp}</span>}
         </div>
 
+        {reward.gameLevelUp && stage >= 4 && (
+          <div className="bb-reward-gamelevel">
+            <span className="bb-reward-gamelevel-hex">{reward.gameLevelUp}</span>
+            <span><b>{a.reward.gameLevel} {reward.gameLevelUp}</b> {a.reward.gameLevelText}</span>
+          </div>
+        )}
+
         {reward.sticker && stage >= 4 && (
           <div className="bb-reward-sticker">
             <span className="bb-reward-sticker-art"><Picto id={reward.sticker} /></span>

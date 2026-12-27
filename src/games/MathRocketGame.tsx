@@ -42,7 +42,7 @@ const MathRocketGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
   // One compact number question per round, never praise or "try again" chatter.
   useEffect(() => {
     if (pause || launching) return;
-    const id = window.setTimeout(() => sounds.sayKeys(questionKeys(), lang, 45), 480);
+    const id = window.setTimeout(() => sounds.cueKeys(questionKeys(), lang, 45), 480);
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [planetIndex, questionIndex, lang, pause, launching]);
@@ -100,7 +100,7 @@ const MathRocketGame: React.FC<GameProps> = ({ onComplete, onBack }) => {
       setWrong(value);
       sounds.play("soft");
       later(() => setWrong(null), 650);
-      later(() => sounds.sayKeys(questionKeys(), lang, 45), 900);
+      later(() => sounds.cueKeys(questionKeys(), lang, 45), 900);
     }
   };
 

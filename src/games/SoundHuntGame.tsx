@@ -24,14 +24,20 @@ const SoundHuntGame: React.FC<GameProps & { mission: Mission }> = ({ mission, on
   const sound = findSound(lang, cfg.sound);
   const rounds = useMemo(() => {
     if (!sound) return [];
-    const others = Array.from(new Set(SPEECH_SOUNDS[lang].flatMap((s) => s.words))).filter((w) => !hasSound(lang, sound, w));
-    let targets = shuffle([...sound.words]);
+    const pool = Array.from(new Set(SPEECH_SOUNDS[lang].flatMap((s) => s.words)));
+    // Vowels are in almost every word, so for them the hunt is about the first sound.
+    const startRe = new RegExp(`^(?:${sound.match})`);
+    const starts = (w: string) => startRe.test((vocabulary[w]?.[lang] ?? w).toLowerCase());
+    const byStart = !!sound.vowel && sound.words.filter(starts).length >= 4;
+    const hits = byStart ? sound.words.filter(starts) : sound.words;
+    const others = pool.filter((w) => (byStart ? !starts(w) : !hasSound(lang, sound, w)));
+    let targets = shuffle([...hits]);
     return Array.from({ length: ROUNDS }, (_, r) => {
-      if (targets.length < targetCount) targets = shuffle([...sound.words]);
-      const hits = targets.splice(0, targetCount);
+      if (targets.length < targetCount) targets = shuffle([...hits]);
+      const picked = targets.splice(0, targetCount);
       const misses = shuffle(others).slice(0, fieldSize - targetCount);
       void r;
-      return shuffle([...hits.map((id) => ({ id, hit: true })), ...misses.map((id) => ({ id, hit: false }))]);
+      return shuffle([...picked.map((id) => ({ id, hit: true })), ...misses.map((id) => ({ id, hit: false }))]);
     });
   }, [sound, lang, fieldSize, targetCount]);
   const [index, setIndex] = useState(0);

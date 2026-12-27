@@ -46,7 +46,7 @@ const MouthGymGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onC
     clearAll();
     setPhase("show");
     setCount(0);
-    later(() => sounds.say(`mouth.${move}`, lang), 350);
+    later(() => sounds.cue(`mouth.${move}`, lang), 350);
     later(() => {
       setPhase("count");
       if (NOISY.includes(move) && voice.hasMic) void voice.listen({ maxMs: beats * 1000 + 400, record: false, minVoicedMs: 99999 });

@@ -13,7 +13,7 @@ export function useNarrate(keys: string[], signature: string | number) {
 
   useEffect(() => {
     const id = window.setTimeout(() => {
-      sounds.sayKeys(keysRef.current, lang);
+      sounds.cueKeys(keysRef.current, lang);
     }, 420);
     return () => window.clearTimeout(id);
   }, [signature, lang]);

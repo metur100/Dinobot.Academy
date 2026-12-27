@@ -12,7 +12,7 @@ import { ListenBuddy } from "../components/GameBits";
 import { APP_TEXT } from "../data/appText";
 import { RHYME_PAIRS } from "../data/speech";
 
-type Mode = "word" | "shadow" | "initial" | "letter" | "odd" | "pattern" | "pair" | "rhyme";
+type Mode = "word" | "shadow" | "initial" | "letter" | "odd" | "pattern" | "pair" | "rhyme" | "number";
 interface Config { mode: Mode; items?: string[]; symbols?: string[]; groups?: string[][]; rounds?: number; options?: number; }
 interface Round { target?: string; correct: string; options: string[]; seq?: string[]; }
 
@@ -116,22 +116,23 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
   const timers = useRef<number[]>([]);
   const round = rounds[roundIndex];
   const mode = config.mode;
-  const textOptions = mode === "initial" || mode === "letter";
+  const textOptions = mode === "initial" || mode === "letter" || mode === "number";
+  const voiceKey = (id: string) => (mode === "number" ? `number.${id}` : `word.${id}`);
 
   useEffect(() => () => timers.current.forEach((id) => window.clearTimeout(id)), []);
   useEffect(() => { setRoundIndex(0); setWrong(null); setCorrect(null); setLocked(false); }, [lang]);
   const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
 
   useEffect(() => {
-    if (!round || (mode !== "word" && mode !== "initial" && mode !== "pair" && mode !== "rhyme") || !round.target) return;
-    const id = window.setTimeout(() => sounds.say(`word.${round.target}`, lang), 470);
+    if (!round || (mode !== "word" && mode !== "initial" && mode !== "pair" && mode !== "rhyme" && mode !== "number") || !round.target) return;
+    const id = window.setTimeout(() => sounds.cue(voiceKey(round.target!), lang), 470);
     return () => window.clearTimeout(id);
   }, [roundIndex, mode, lang, round]);
 
   if (!round) return null;
 
   const replay = () => {
-    if (round.target) { sounds.play("tap"); sounds.say(`word.${round.target}`, lang); }
+    if (round.target) { sounds.play("tap"); sounds.say(voiceKey(round.target), lang); }
   };
 
   const answer = (option: string) => {
@@ -146,7 +147,7 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
     setLocked(true);
     setCorrect(option);
     sounds.play("success");
-    if (mode === "rhyme") later(() => sounds.sayKeys([`word.${round.target}`, `word.${option}`], lang, 250), 250);
+    if (mode === "rhyme") later(() => sounds.cueKeys([`word.${round.target}`, `word.${option}`], lang, 250), 250);
     sounds.play("sparkle");
     const nextIndex = roundIndex + 1;
     if (nextIndex >= rounds.length) {
@@ -161,7 +162,7 @@ const QuizGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onCompl
   };
 
   const renderPrompt = () => {
-    if (mode === "word" || mode === "pair") {
+    if (mode === "word" || mode === "pair" || mode === "number") {
       return (
         <div className="bb-quiz-ask">
           <ListenBuddy onClick={replay} label={t.generic.listen} />

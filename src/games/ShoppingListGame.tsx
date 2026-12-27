@@ -35,15 +35,15 @@ const ShoppingListGame: React.FC<GameProps & { mission: Mission }> = ({ mission,
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   const round = rounds[index];
 
-  const sayList = () => {
+  const sayList = (auto = false) => {
     setTalking(true);
-    sounds.sayKeys(round.list.map((id) => `word.${id}`), lang, 380);
+    (auto ? sounds.cueKeys : sounds.sayKeys)(round.list.map((id) => `word.${id}`), lang, 380);
     later(() => setTalking(false), 900 * round.list.length);
   };
 
   useEffect(() => {
     setBasket([]);
-    const t = window.setTimeout(sayList, 500);
+    const t = window.setTimeout(() => sayList(true), 500);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, lang]);

@@ -5,6 +5,8 @@ import BuddyFace from "./BuddyFace";
 import ObjectIcon from "./ObjectIcon";
 import ShapeGlyph from "./ShapeGlyph";
 import { MunchMascot, PipMascot, TikoMascot } from "./Mascots";
+import { BeeMascot } from "./Bee";
+import Picto from "../Picto";
 
 /** Small, hand-built cover scenes for the game cards. No photo or licensed art. */
 const MissionArt: React.FC<{ game: GameId; className?: string }> = ({ game, className }) => {
@@ -100,6 +102,28 @@ const MissionArt: React.FC<{ game: GameId; className?: string }> = ({ game, clas
               <span className="art-sticker art-sticker--d"><ObjectIcon name="heart" /></span>
             </div>
             <span className="art-sparkle art-sparkle--b">✦</span>
+          </>
+        );
+      case "maze":
+        return (
+          <>
+            <svg className="art-maze" viewBox="0 0 60 60" aria-hidden="true">
+              <rect x="3" y="3" width="54" height="54" rx="8" fill="#e9f6d8" stroke="#6f8f4e" strokeWidth="4" />
+              <path d="M18 3V33M18 45V57M33 15V45M33 15H45M45 27V57M3 33H12" fill="none" stroke="#6f8f4e" strokeWidth="4" strokeLinecap="round" />
+              <path d="M10 10V40H26V22H40V50H51" fill="none" stroke="#f2b93b" strokeWidth="2.6" strokeDasharray="1 4" strokeLinecap="round" />
+            </svg>
+            <BeeMascot className="art-maze-bee" mood="happy" />
+            <span className="art-maze-goal"><Picto id="flower" /></span>
+          </>
+        );
+      case "beeFlight":
+        return (
+          <>
+            <ObjectIcon name="cloud" className="art-cloud art-cloud--a" />
+            <span className="art-fly-flower art-fly-flower--a"><Picto id="flower" /></span>
+            <span className="art-fly-flower art-fly-flower--b"><Picto id="rose" /></span>
+            <BeeMascot className="art-fly-bee" mood="talk" />
+            <span className="art-fly-wave" aria-hidden="true"><i /><i /><i /></span>
           </>
         );
       case "cloudHop":

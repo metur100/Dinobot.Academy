@@ -49,9 +49,12 @@ import RoboCodeGame from "./games/RoboCodeGame";
 import MathRocketGame from "./games/MathRocketGame";
 import CloudHopGame from "./games/CloudHopGame";
 import StickerStudioGame from "./games/StickerStudioGame";
+import QuickCatchGame from "./games/QuickCatchGame";
+import BeeFlightGame from "./games/BeeFlightGame";
+import MazeGame from "./games/MazeGame";
 
 export type CompleteFn = (stars: number, opts?: { silent?: boolean; practice?: Practice }) => void;
-export type GameProps = { onComplete: CompleteFn; onBack: () => void };
+export type GameProps = { onComplete: CompleteFn; onBack: () => void; level?: number };
 
 type View = "tabs" | "game";
 
@@ -180,13 +183,15 @@ const Inner: React.FC = () => {
     return dailyPlan(lang).find((m) => !done.includes(m.id) && m.id !== celebration.game) ?? null;
   }, [celebration, progress.daily.done, lang]);
 
-  const gp: GameProps = { onComplete: handleComplete, onBack: handleBack };
   // The level is fixed when a game opens, so finishing it never reshuffles the board.
+  const openLevel = useMemo(() => gameLevel(progressRef.current, missionId),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [missionId, playKey, view]);
+  const gp: GameProps = { onComplete: handleComplete, onBack: handleBack, level: openLevel };
   const currentMission = useMemo(() => {
     const base = findMission(missionId);
-    return base ? withLevel(base, gameLevel(progressRef.current, base.id)) : undefined;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [missionId, playKey, view]);
+    return base ? withLevel(base, openLevel) : undefined;
+  }, [missionId, openLevel]);
   const game = (() => {
     if (!currentMission || view !== "game") return null;
     const props = { ...gp, mission: currentMission };
@@ -207,6 +212,7 @@ const Inner: React.FC = () => {
       case "drum": return <SyllableDrumGame key={playKey} {...props} />;
       case "shop": return <ShoppingListGame key={playKey} {...props} />;
       case "where": return <WhereIsGame key={playKey} {...props} />;
+      case "catch": return <QuickCatchGame key={playKey} {...props} />;
       default: break;
     }
     switch (currentMission.id) {
@@ -224,6 +230,8 @@ const Inner: React.FC = () => {
       case "coloring": return <ColoringGame key={playKey} {...gp} />;
       case "cloudHop": return <CloudHopGame key={playKey} {...gp} />;
       case "stickerStudio": return <StickerStudioGame key={playKey} {...gp} />;
+      case "beeFlight": return <BeeFlightGame key={playKey} {...gp} />;
+      case "maze": return <MazeGame key={playKey} {...gp} />;
       default: return null;
     }
   })();

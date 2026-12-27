@@ -15,7 +15,7 @@ const CozyPause: React.FC<{ onDone: () => void }> = ({ onDone }) => {
 
   useEffect(() => {
     sounds.play("soft");
-    sounds.say("pause.body", lang);
+    sounds.cue("pause.body", lang);
     const started = Date.now();
     const timer = window.setInterval(() => {
       const remaining = Math.max(0, PAUSE_MS - (Date.now() - started));

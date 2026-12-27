@@ -100,6 +100,13 @@ npm run preview               # preview production build
 
 The build uses relative paths and works at a domain root, under a GitHub Pages sub-path, or in the mobile shell. The PWA precaches the compact bundle (about 5 MB, ~1061 entries, including 801 voice clips and 12 animal sounds) for offline play after first visit.
 
+## Landing page (GitHub Pages)
+
+`site/` is a static landing page (EN/DE/BS, no build step). The Pages workflow builds the app and runs
+`node scripts/build-site.mjs`, which puts the landing page at the site root and the web app under `/app/`.
+Preview locally with `npm run build && node scripts/build-site.mjs && npx vite preview --outDir _site`.
+Screenshots in `site/img/` come from `.tools/site-shots.mjs` (local helper).
+
 ## Android APK — local offline test build
 
 The final offline APK is built by `scripts/build-apk.ps1` and copied to `release/LearnAndPlay-3.0.0.apk`.

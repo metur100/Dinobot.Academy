@@ -5,7 +5,7 @@
 import type { Lang } from "./i18n";
 import { MISSIONS, missionsFor, type GroupId, type Mission } from "./content";
 import { SPEECH_SOUNDS } from "./speech";
-import { SOUND_ACTS, soundMissionId } from "./catalog";
+import { MASTERY_ACTS, SOUND_ACTS, soundMissionId } from "./catalog";
 
 const KEY = "babblebee-progress-v1";
 const OLD_STARS_KEY = "learnplay-stars-v3";
@@ -134,7 +134,7 @@ const totalStars = (p: Progress) => Object.values(p.stars).reduce((a, b) => a + 
 const playedIn = (p: Progress, group: GroupId) => MISSIONS.filter((m) => m.group === group && (p.plays[m.id] ?? 0) > 0).length;
 const groupsTried = (p: Progress) => (["sounds", "mouth", "listen", "words", "think", "create"] as GroupId[]).filter((g) => playedIn(p, g) > 0).length;
 export const soundMastery = (p: Progress, lang: Lang, sound: string) =>
-  SOUND_ACTS.reduce((sum, act) => sum + (p.stars[soundMissionId(lang, sound, act)] ?? 0), 0);
+  MASTERY_ACTS.reduce((sum, act) => sum + (p.stars[soundMissionId(lang, sound, act)] ?? 0), 0);
 const masteredSounds = (p: Progress, lang: Lang) => SPEECH_SOUNDS[lang].filter((s) => soundMastery(p, lang, s.id) >= 9).length;
 
 export const BADGES: BadgeDef[] = [
@@ -179,7 +179,8 @@ export function dailyPlan(lang: Lang, day = dayKey()): Mission[] {
   const pool = missionsFor(lang);
   const mouth = pick(pool.filter((m) => m.group === "mouth" && m.engine));
   // Rotate through every speech sound, one per day, so the plan never changes during a day.
-  const sounds = SPEECH_SOUNDS[lang];
+  // The tricky sounds are what speech practice is about, so the daily plan rotates through them.
+  const sounds = SPEECH_SOUNDS[lang].filter((s) => s.core);
   const dayNumber = Math.floor(new Date(`${day}T12:00:00`).getTime() / 86400000);
   const target = sounds[((dayNumber % sounds.length) + sounds.length) % sounds.length];
   const act = pick(SOUND_ACTS);
@@ -201,6 +202,8 @@ export interface Reward {
   dailyTotal: number;
   dailyComplete: boolean;
   levelUp: number | null;
+  /** The game itself reached a new level (harder, more rounds next time). */
+  gameLevelUp: number | null;
 }
 
 export interface Practice { words?: number; blows?: number; moves?: number }
@@ -211,6 +214,7 @@ export function completeGame(prev: Progress, missionId: string, stars: number, l
   const today = dayKey();
   const firstPlay = !(p.plays[missionId] > 0);
   const oldLevel = levelInfo(p.xp).level;
+  const oldGameLevel = levelForPlays(p.plays[missionId] ?? 0);
 
   p.plays[missionId] = (p.plays[missionId] ?? 0) + 1;
   p.stars[missionId] = Math.max(p.stars[missionId] ?? 0, stars);
@@ -256,6 +260,7 @@ export function completeGame(prev: Progress, missionId: string, stars: number, l
       stars, xp, sticker, badges, streak: p.streak, streakUp,
       dailyDone: plan.filter((id) => p.daily.done.includes(id)).length, dailyTotal: plan.length, dailyComplete,
       levelUp: newLevel > oldLevel ? newLevel : null,
+      gameLevelUp: levelForPlays(p.plays[missionId]) > oldGameLevel ? levelForPlays(p.plays[missionId]) : null,
     },
   };
 }
@@ -292,9 +297,26 @@ export function lastWeek(p: Progress) {
 /* ---------------------------------- Levels ---------------------------------- */
 
 /** Games grow with the child: level 2 after two finishes, level 3 after five. */
-export const gameLevel = (p: Progress, id: string): 1 | 2 | 3 => {
+/** Plays needed for each game level (level 1 is free). */
+export const LEVEL_PLAYS = [0, 2, 4, 7, 11] as const;
+export const MAX_GAME_LEVEL = LEVEL_PLAYS.length;
+
+export const levelForPlays = (n: number) => {
+  let level = 1;
+  LEVEL_PLAYS.forEach((need, i) => { if (n >= need) level = i + 1; });
+  return level;
+};
+
+export const gameLevel = (p: Progress, id: string) => levelForPlays(p.plays[id] ?? 0);
+
+/** 0..1 progress towards the next game level (1 when the top level is reached). */
+export const gameLevelProgress = (p: Progress, id: string) => {
   const n = p.plays[id] ?? 0;
-  return n >= 5 ? 3 : n >= 2 ? 2 : 1;
+  const level = levelForPlays(n);
+  if (level >= MAX_GAME_LEVEL) return 1;
+  const from = LEVEL_PLAYS[level - 1];
+  const to = LEVEL_PLAYS[level];
+  return (n - from) / (to - from);
 };
 
 /** A copy of the mission with a harder setup for higher levels (more choices, more rounds). */
@@ -309,7 +331,7 @@ export function withLevel(m: Mission, level: number): Mission {
       c.rounds = num("rounds", 8) + up * 2;
       break;
     case "sort":
-      c.perBin = num("perBin", 4) + up;
+      c.perBin = num("perBin", 4) + Math.min(up, 3);
       break;
     case "count":
     case "say":
@@ -318,7 +340,11 @@ export function withLevel(m: Mission, level: number): Mission {
       c.rounds = num("rounds", 8) + up * 2;
       break;
     case "hunt":
-      c.field = 6 + up * 2;
+      c.field = Math.min(10, 6 + up * 2);
+      break;
+    case "catch":
+      c.speed = 1 + up * 0.18;
+      c.goal = 8 + up * 2;
       break;
     default:
       break;

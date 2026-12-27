@@ -91,9 +91,9 @@
       "bs": "Izaberi boju, pa tapni sliku."
     },
     "game.hop": {
-      "en": "Move left and right. Collect the stars!",
-      "de": "Bewege dich links und rechts. Sammle die Sterne!",
-      "bs": "Pomjeraj se lijevo i desno. Skupljaj zvjezdice!"
+      "en": "Catch the stars, but watch out for the grey storm clouds!",
+      "de": "Fang die Sterne, aber pass auf die grauen Gewitterwolken auf!",
+      "bs": "Hvataj zvijezde, ali pazi na sive olujne oblake!"
     },
     "game.music": {
       "en": "Tap the friends to make music.",
@@ -392,6 +392,195 @@
       "en": "The teddy bear is next to the table.",
       "de": "Der Teddy ist neben dem Tisch.",
       "bs": "Medo je pored stola."
+    },
+    "ins.catch": {
+      "en": "Quick! Tap the pictures with this sound before they hide.",
+      "de": "Schnell! Tippe die Bilder mit diesem Laut, bevor sie sich verstecken.",
+      "bs": "Brzo! Dodirni slike s ovim glasom prije nego što se sakriju."
+    },
+    "ins.fly": {
+      "en": "Make a long sound, like aaaa, and Bibi flies up. Catch the flowers!",
+      "de": "Mach einen langen Laut, wie aaaa, und Bibi fliegt hoch. Sammle die Blumen!",
+      "bs": "Izgovori dugi glas, kao aaaa, i Bibi leti gore. Skupi cvijeće!"
+    },
+    "ins.maze": {
+      "en": "Help Bibi find the way to the flower.",
+      "de": "Hilf Bibi, den Weg zur Blume zu finden.",
+      "bs": "Pomozi Bibi da pronađe put do cvijeta."
+    },
+    "snd.en.a": {
+      "en": "A, like ant."
+    },
+    "snd.en.b": {
+      "en": "B, like bed."
+    },
+    "snd.en.d": {
+      "en": "D, like dog."
+    },
+    "snd.en.e": {
+      "en": "E, like egg."
+    },
+    "snd.en.h": {
+      "en": "H, like hat."
+    },
+    "snd.en.i": {
+      "en": "I, like ice cream."
+    },
+    "snd.en.j": {
+      "en": "J, like jeep."
+    },
+    "snd.en.m": {
+      "en": "M, like moon."
+    },
+    "snd.en.n": {
+      "en": "N, like nest."
+    },
+    "snd.en.o": {
+      "en": "O, like owl."
+    },
+    "snd.en.p": {
+      "en": "P, like pig."
+    },
+    "snd.en.t": {
+      "en": "T, like tea."
+    },
+    "snd.en.u": {
+      "en": "U, like unicorn."
+    },
+    "snd.en.v": {
+      "en": "V, like violin."
+    },
+    "snd.en.w": {
+      "en": "W, like wind."
+    },
+    "snd.en.y": {
+      "en": "Y, like yarn."
+    },
+    "snd.en.z": {
+      "en": "Z, like zebra."
+    },
+    "snd.de.a": {
+      "de": "A wie Affe."
+    },
+    "snd.de.ae": {
+      "de": "Ä wie Bär."
+    },
+    "snd.de.b": {
+      "de": "B wie Bär."
+    },
+    "snd.de.ch": {
+      "de": "Ch wie Buch."
+    },
+    "snd.de.d": {
+      "de": "D wie Donut."
+    },
+    "snd.de.e": {
+      "de": "E wie Ente."
+    },
+    "snd.de.ei": {
+      "de": "Ei wie Ei."
+    },
+    "snd.de.au": {
+      "de": "Au wie Auto."
+    },
+    "snd.de.h": {
+      "de": "H wie Hut."
+    },
+    "snd.de.i": {
+      "de": "I wie Igel."
+    },
+    "snd.de.j": {
+      "de": "J wie Jeep."
+    },
+    "snd.de.m": {
+      "de": "M wie Mond."
+    },
+    "snd.de.n": {
+      "de": "N wie Nest."
+    },
+    "snd.de.o": {
+      "de": "O wie Oval."
+    },
+    "snd.de.oe": {
+      "de": "Ö wie Löwe."
+    },
+    "snd.de.p": {
+      "de": "P wie Pilz."
+    },
+    "snd.de.t": {
+      "de": "T wie Tee."
+    },
+    "snd.de.u": {
+      "de": "U wie Uhr."
+    },
+    "snd.de.ue": {
+      "de": "Ü wie Tür."
+    },
+    "snd.de.w": {
+      "de": "W wie Wal."
+    },
+    "snd.bs.a": {
+      "bs": "A, kao auto."
+    },
+    "snd.bs.b": {
+      "bs": "B, kao brod."
+    },
+    "snd.bs.cc": {
+      "bs": "Ć, kao ćuran."
+    },
+    "snd.bs.d": {
+      "bs": "D, kao duga."
+    },
+    "snd.bs.dzh": {
+      "bs": "Dž, kao džip."
+    },
+    "snd.bs.dj": {
+      "bs": "Đ, kao anđeo."
+    },
+    "snd.bs.e": {
+      "bs": "E, kao zec."
+    },
+    "snd.bs.f": {
+      "bs": "F, kao foka."
+    },
+    "snd.bs.g": {
+      "bs": "G, kao golub."
+    },
+    "snd.bs.h": {
+      "bs": "H, kao hljeb."
+    },
+    "snd.bs.i": {
+      "bs": "I, kao iskrice."
+    },
+    "snd.bs.j": {
+      "bs": "J, kao jež."
+    },
+    "snd.bs.lj": {
+      "bs": "Lj, kao ljestve."
+    },
+    "snd.bs.m": {
+      "bs": "M, kao med."
+    },
+    "snd.bs.n": {
+      "bs": "N, kao nos."
+    },
+    "snd.bs.nj": {
+      "bs": "Nj, kao konj."
+    },
+    "snd.bs.o": {
+      "bs": "O, kao ovca."
+    },
+    "snd.bs.p": {
+      "bs": "P, kao pas."
+    },
+    "snd.bs.t": {
+      "bs": "T, kao tuš."
+    },
+    "snd.bs.u": {
+      "bs": "U, kao usta."
+    },
+    "snd.bs.v": {
+      "bs": "V, kao voz."
     }
   },
   "vocab": {
@@ -1754,6 +1943,81 @@
       "en": "cactus",
       "de": "Kaktus",
       "bs": "kaktus"
+    },
+    "chick": {
+      "en": "chick",
+      "de": "Küken",
+      "bs": "pilić"
+    },
+    "night": {
+      "en": "night",
+      "de": "Nacht",
+      "bs": "noć"
+    },
+    "angel": {
+      "en": "angel",
+      "de": "Engel",
+      "bs": "anđeo"
+    },
+    "birthday_cake": {
+      "en": "birthday cake",
+      "de": "Geburtstagstorte",
+      "bs": "rođendanska torta"
+    },
+    "jeep": {
+      "en": "jeep",
+      "de": "Jeep",
+      "bs": "džip"
+    },
+    "juggler": {
+      "en": "juggler",
+      "de": "Jongleur",
+      "bs": "žongler"
+    },
+    "joystick": {
+      "en": "joystick",
+      "de": "Joystick",
+      "bs": "džojstik"
+    },
+    "yarn": {
+      "en": "yarn",
+      "de": "Wolle",
+      "bs": "vuna"
+    },
+    "pizza": {
+      "en": "pizza",
+      "de": "Pizza",
+      "bs": "pica"
+    },
+    "lizard": {
+      "en": "lizard",
+      "de": "Eidechse",
+      "bs": "gušter"
+    },
+    "dove": {
+      "en": "dove",
+      "de": "Taube",
+      "bs": "golub"
+    },
+    "olive": {
+      "en": "olive",
+      "de": "Olive",
+      "bs": "maslina"
+    },
+    "brown": {
+      "en": "brown",
+      "de": "Braun",
+      "bs": "smeđe"
+    },
+    "crayon": {
+      "en": "crayon",
+      "de": "Wachsmalstift",
+      "bs": "bojica"
+    },
+    "boy": {
+      "en": "boy",
+      "de": "Junge",
+      "bs": "dječak"
     }
   },
   "numbers": {

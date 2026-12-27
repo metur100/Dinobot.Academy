@@ -33,7 +33,7 @@ const SpellGame: React.FC<GameProps & { mission: Mission }> = ({ mission, onComp
   useEffect(() => { setRoundIndex(0); setPlaced([]); setWrong(null); setLocked(false); }, [lang]);
   useEffect(() => {
     if (!target) return;
-    const id = window.setTimeout(() => sounds.say(`word.${target}`, lang), 520);
+    const id = window.setTimeout(() => sounds.cue(`word.${target}`, lang), 520);
     return () => window.clearTimeout(id);
   }, [roundIndex, target, lang]);
 
