@@ -79,7 +79,7 @@ powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1 -OutputName Tikit
 powershell -ExecutionPolicy Bypass -File scripts/build-apk.ps1 -OutputName Tikitoo-3.6.1.aab -Bundle
 ```
 
-**EAS (Android and iOS):** from `mobile/`, run `npx eas-cli build -p ios --profile production` (or `-p android`). The `eas-build-post-install` hook builds the web app in the cloud. Bump `version` and `versionCode` in `mobile/app.json` for every store build.
+**EAS (Android and iOS):** from `mobile/`, run `npx eas-cli build -p ios --profile production` (or `-p android`). The `eas-build-pre-install` hook builds the web app in the cloud before prebuild bundles it. Bump `version` and `versionCode` in `mobile/app.json` for every store build.
 
 ## Store
 

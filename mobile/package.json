@@ -9,7 +9,7 @@
     "ios": "expo run:ios",
     "typecheck": "tsc --noEmit",
     "prebuild": "expo prebuild",
-    "eas-build-post-install": "cd .. && npm ci && npm run build"
+    "eas-build-pre-install": "cd .. && npm ci && npm run build"
   },
   "dependencies": {
     "expo": "~58.1.5",
