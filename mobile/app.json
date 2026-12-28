@@ -13,7 +13,7 @@
         "expo-speech-recognition",
         {
           "microphonePermission": "Tikitoo uses the microphone so your child can practise speaking. Sound is checked on the device and never saved by the app.",
-          "speechRecognitionPermission": "Tikitoo checks whether a practice word was said correctly.",
+          "speechRecognitionPermission": "Tikitoo uses Apple speech recognition to check whether a practice word was said correctly. Tikitoo only receives the recognised text and does not keep it.",
           "androidSpeechServicePackages": [
             "com.google.android.googlequicksearchbox",
             "com.google.android.as",
@@ -28,8 +28,8 @@
       "bundleIdentifier": "com.certidevelopment.tikitoo",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSMicrophoneUsageDescription": "Tikitoo uses the microphone so your child can practise speaking and blowing. Sound is checked on the device and never saved or sent.",
-        "NSSpeechRecognitionUsageDescription": "Tikitoo checks whether a practice word was said correctly."
+        "NSMicrophoneUsageDescription": "Tikitoo uses the microphone so your child can practise speaking and blowing. Tikitoo never saves or uploads recordings.",
+        "NSSpeechRecognitionUsageDescription": "Tikitoo uses Apple speech recognition to check whether a practice word was said correctly. Tikitoo only receives the recognised text and does not keep it."
       },
       "buildNumber": "1"
     },

@@ -18,16 +18,16 @@
   },
   "apple": {
     "primaryCategory": "Education",
-    "secondaryCategory": "Kids (optional — see PUBLISHING.md for the parental-gate caveat)",
+    "secondaryCategory": "Kids — Ages 5 & Under",
     "ageRating": "4+",
-    "kidsCategory": "Not recommended until the external privacy link sits behind a parental gate",
+    "kidsCategory": "Yes: the grown-ups' corner is behind a hold-to-open gate, the privacy page is bundled in the app and the app never opens external links (mail/browser/store).",
     "appPrivacy": "Data Not Collected",
     "tracking": "No",
     "inAppPurchases": "None",
     "ads": "None",
     "appIcon": "store/assets/app-store-icon-1024.png",
-    "iphoneScreenshots": "store/screenshots/apple-phone/ (1290×2796, 8 images)",
-    "ipadScreenshots": "store/screenshots/apple-tablet/ (2048×2732, 8 images)",
+    "iphoneScreenshots": "store/screenshots/apple-phone/<en|de|bs>/ (1320×2868, iPhone 6.9\", 6 images per language)",
+    "ipadScreenshots": "store/screenshots/apple-tablet/<en|de|bs>/ (2064×2752, iPad 13\", 6 images per language)",
     "keywordsRule": "Apple keywords field: max 100 characters including commas; do not repeat title/subtitle words."
   },
   "google": {
@@ -36,12 +36,12 @@
     "targetAudience": "Children 3–6; Families programme Yes",
     "ads": "No",
     "inAppPurchases": "No",
-    "dataSafety": "No data collected or shared; no data types; no tracking; no third-party SDKs",
+    "dataSafety": "No data collected or shared. Microphone permission is used on-device; word checks use the device's own speech recognition service (Google), Tikitoo receives only the recognised text and keeps nothing.",
     "governmentApp": "No",
     "appIcon": "store/assets/play-store-icon-512.png",
     "featureGraphic": "store/assets/feature-graphic-1024x500.png",
-    "phoneScreenshots": "store/screenshots/phone/ (1080×1920, 8 images)",
-    "tabletScreenshots": "store/screenshots/tablet/ (1600×2560, 8 images)",
+    "phoneScreenshots": "store/screenshots/play-phone/<en|de|bs>/ (1080×1920, 6 images per language)",
+    "tabletScreenshots": "store/screenshots/play-tablet/<en|de|bs>/ (1600×2560, 6 images per language; use for 7\" and 10\")",
     "shortDescriptionRule": "max 80 characters"
   },
   "locales": {
@@ -79,9 +79,7 @@
     "bs": "Upoznaj Tikitoo! Novo ime, tukan Tiko, 10 svjetova i 60+ mini igara, življe animacije i bolji labirint."
   },
   "whatToAddBeforeSubmitting": [
-    "Fresh Tikitoo screenshots (phone + tablet, both stores) and a new feature graphic.",
-    "Google Play Console app record for com.certidevelopment.tikitoo; first AAB uploaded by hand.",
-    "App Store Connect app record for com.certidevelopment.tikitoo; build via EAS (eas build -p ios).",
-    "Licence check for the neural voice clips before commercial release."
+    "Google Play Console app record for com.certidevelopment.tikitoo; upload release/Tikitoo-3.6.1.aab to internal testing by hand.",
+    "App Store Connect app record for com.certidevelopment.tikitoo; build via EAS (eas build -p ios) and test on TestFlight before review."
   ]
 }

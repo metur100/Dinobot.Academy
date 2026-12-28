@@ -4,7 +4,6 @@ import {
   Image,
   AppState,
   BackHandler,
-  Linking,
   Platform,
   Pressable,
   SafeAreaView,
@@ -232,7 +231,8 @@ export default function App() {
               ) {
                 return true;
               }
-              Linking.openURL(url).catch(() => undefined);
+              // Kids-category rule: never leave the app (mail, browser, store) without a
+              // parental gate. External links simply do nothing; addresses stay readable.
               return false;
             }}
           />

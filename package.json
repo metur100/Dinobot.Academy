@@ -1,15 +1,14 @@
 {
-  "name": "learn-and-play",
+  "name": "tikitoo",
   "private": true,
-  "version": "3.0.0",
+  "version": "3.6.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "voice": "node scripts/generate-voice.mjs",
-    "store:copy": "python scripts/build_store_copy.py",
-    "store:assets": "python scripts/finalize-store-assets.py"
+    "store:shots": "node scripts/store-shots.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

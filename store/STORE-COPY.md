@@ -6,7 +6,7 @@ Ready to paste into Google Play Console and App Store Connect. English is the ma
 
 - **App name:** Tikitoo
 - **Application ID / Bundle ID:** `com.certidevelopment.tikitoo`
-- **Version:** 3.6.0
+- **Version:** 3.6.1 (versionCode 10)
 - **Developer / contact:** Certi Development · certidevelopment@gmail.com
 - **Platforms:** Android phone & tablet, iPhone, iPad
 - **Languages:** English, Deutsch, Bosanski (UI, recorded voices and speech recognition)
@@ -148,4 +148,25 @@ Tikitoo je vježba kroz igru kod kuće i ne zamjenjuje logopeda.
 
 **App Store — Age rating:** 4+. Kids category: 5 and Under. No third-party analytics or advertising, no external links outside the parental gate.
 
-**App Review notes (Apple):** "Tikitoo is an offline learning app for children aged 3–6. All content is bundled in the app. The microphone and speech recognition are only used in the speaking games (Speech Sounds world) to check whether the child said a practice word; nothing is recorded or sent by the app. The grown-ups' corner opens with a press-and-hold gate. No account is needed."
+**App Review notes (Apple):** "Tikitoo is an offline learning app for children aged 3–6. All content is bundled in the app. The microphone is only used in the speaking and blowing games, after the permission prompt. Word checks use Apple's built-in speech recognition; Tikitoo receives only the recognised text and discards it. A short replay clip of the child's voice is kept in memory only while the game is open and is never saved or uploaded. Every microphone game also works with a button. The grown-ups' corner opens with a press-and-hold gate, the privacy policy is bundled in the app, and the app never opens external links. No account is needed. Contact: certidevelopment@gmail.com"
+
+## Screenshots and graphics
+
+Made with `node scripts/store-shots.mjs` from real app screens (see the script header). Upload the folder that matches each store locale (`en`, `de`, `bs`).
+
+| Store | Folder | Size |
+| --- | --- | --- |
+| Google Play phone | `store/screenshots/play-phone/<lang>/` | 1080×1920 |
+| Google Play 7" and 10" tablet | `store/screenshots/play-tablet/<lang>/` | 1600×2560 |
+| App Store iPhone 6.9" | `store/screenshots/apple-phone/<lang>/` | 1320×2868 |
+| App Store iPad 13" | `store/screenshots/apple-tablet/<lang>/` | 2064×2752 |
+| Google Play feature graphic | `store/assets/feature-graphic-1024x500.png` | 1024×500 |
+
+Order and captions (EN / DE / BS):
+
+1. **Home**: 60+ games in 10 worlds / 60+ Spiele in 10 Welten / 60+ igara u 10 svjetova
+2. **Say it**: Say it out loud / Laut für Laut sprechen / Reci to naglas
+3. **Sing & Fly**: Sing and fly / Singen und fliegen / Pjevaj i leti
+4. **Cloud Hop**: Quick games for little hands / Schnelle Spiele für kleine Hände / Brze igre za male ruke
+5. **Maze**: Puzzles that grow along / Rätsel, die mitwachsen / Zagonetke koje rastu s djetetom
+6. **Sticker album**: Stickers, stars & badges / Sticker, Sterne & Abzeichen / Sličice, zvjezdice i značke
