@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="whaleSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6BE"/><stop offset="1" stop-color="#BCEBF1"/></linearGradient>
+    <linearGradient id="whaleSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AD6DF"/><stop offset="1" stop-color="#54AFC8"/></linearGradient>
+    <linearGradient id="whaleBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78C3DE"/><stop offset="1" stop-color="#5AA6CC"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#whaleSky)"/>
+  <circle cx="101" cy="103" r="58" fill="#F9D16A" stroke="#4D4755" stroke-width="12"/>
+  <g stroke="#F9D16A" stroke-width="11" stroke-linecap="round"><path d="M101 17v-6M176 62l10-9M26 62l-10-9M180 145l10 8M22 145l-10 8"/></g>
+  <g fill="#FFFDF6" opacity=".9"><ellipse cx="434" cy="98" rx="80" ry="29"/><circle cx="386" cy="85" r="31"/><circle cx="446" cy="68" r="41"/><circle cx="489" cy="91" r="27"/></g>
+  <path d="M0 344 Q83 312 157 341 T307 339 T465 333 T600 343 V600 H0Z" fill="url(#whaleSea)"/>
+  <path d="M0 427 Q84 386 158 420 T320 415 T481 417 T600 411" fill="none" stroke="#C4ECF0" stroke-width="17" stroke-linecap="round" opacity=".7"/>
+  <path d="M0 518 Q95 478 176 511 T360 505 T600 505" fill="none" stroke="#74C8D7" stroke-width="16" stroke-linecap="round" opacity=".7"/>
+  <g transform="translate(309 351)">
+    <path d="M-221 -43 Q-214 -100 -136 -109 Q-72 -155 -3 -122 Q79 -151 139 -93 Q186 -108 219 -159 Q224 -95 264 -35 Q224 23 171 10 Q155 76 88 84 Q18 125 -48 83 Q-118 91 -149 28 Q-204 37 -221 -43Z" fill="url(#whaleBody)" stroke="#473F55" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M-144 50 Q-66 105 28 90 Q96 81 138 24 Q105 111 21 121 Q-79 125 -144 50Z" fill="#F8E8CB"/>
+    <path d="M-120 25 Q-94 42 -68 28" fill="none" stroke="#4B7F99" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <path d="M-62 22 Q-36 40 -10 26" fill="none" stroke="#4B7F99" stroke-width="8" stroke-linecap="round" opacity=".75"/>
+    <circle cx="-25" cy="-48" r="23" fill="#FFFDF6" stroke="#473F55" stroke-width="10"/>
+    <circle cx="-17" cy="-45" r="12" fill="#3D384B"/>
+    <circle cx="-12" cy="-51" r="5" fill="#FFFFFF"/>
+    <circle cx="49" cy="-37" r="16" fill="#F09AA7" opacity=".62"/>
+    <path d="M72 5 Q25 47 -22 28" fill="none" stroke="#473F55" stroke-width="10" stroke-linecap="round"/>
+    <path d="M-136 -26 Q-172 0 -151 48 Q-116 29 -98 3Z" fill="#62ABD0" stroke="#473F55" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M39 -118 Q20 -198 -15 -164 Q-7 -143 16 -131 M39 -118 Q55 -209 88 -163 Q73 -143 54 -128" fill="none" stroke="#8BD2E7" stroke-width="17" stroke-linecap="round"/>
+    <path d="M-6 -145 Q-27 -190 -58 -173 M86 -143 Q106 -190 138 -172" fill="none" stroke="#8BD2E7" stroke-width="11" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g fill="none" stroke="#F7FCFA" stroke-width="9"><circle cx="92" cy="307" r="17"/><circle cx="53" cy="259" r="10"/><circle cx="497" cy="295" r="14"/><circle cx="532" cy="247" r="8"/></g>
+  <g transform="translate(111 500) rotate(-15)"><path d="M-38 0 Q-8 -37 30 -29 Q65 -18 68 0 Q45 19 8 23 Q-22 25 -38 0Z" fill="#F6BF62" stroke="#473F55" stroke-width="9"/><path d="M-34 0 L-64 -26 Q-56 0 -66 24Z" fill="#F19A52" stroke="#473F55" stroke-width="9" stroke-linejoin="round"/><circle cx="42" cy="-5" r="5" fill="#3E3848"/></g>
+  <g transform="translate(502 523) rotate(12)"><path d="M-30 0 Q-5 -29 25 -22 Q50 -13 53 0 Q35 16 7 18 Q-17 19 -30 0Z" fill="#F18DA5" stroke="#473F55" stroke-width="8"/><path d="M-27 0 L-52 -20 Q-45 0 -53 20Z" fill="#E37793" stroke="#473F55" stroke-width="8" stroke-linejoin="round"/><circle cx="31" cy="-4" r="4" fill="#3E3848"/></g>
+  <g stroke="#52895E" stroke-width="10" stroke-linecap="round"><path d="M54 564 Q60 518 51 488 M54 558 Q35 537 24 539 M56 542 Q75 520 86 522"/></g>
+</svg>

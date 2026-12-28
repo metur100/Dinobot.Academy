@@ -1,0 +1,61 @@
+{
+  "expo": {
+    "name": "Tikitoo",
+    "slug": "tikitoo",
+    "scheme": "tikitoo",
+    "version": "3.6.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "backgroundColor": "#FBF3E4",
+    "primaryColor": "#E0A23A",
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Tikitoo uses the microphone so your child can practise speaking. Sound is checked on the device and never saved by the app.",
+          "speechRecognitionPermission": "Tikitoo checks whether a practice word was said correctly.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox",
+            "com.google.android.as",
+            "com.google.android.tts"
+          ]
+        }
+      ],
+      "./plugins/with-pippity-android.cjs"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.certidevelopment.tikitoo",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSMicrophoneUsageDescription": "Tikitoo uses the microphone so your child can practise speaking and blowing. Sound is checked on the device and never saved or sent.",
+        "NSSpeechRecognitionUsageDescription": "Tikitoo checks whether a practice word was said correctly."
+      },
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "com.certidevelopment.tikitoo",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "backgroundColor": "#3FBDB1"
+      },
+      "softwareKeyboardLayoutMode": "resize",
+      "predictiveBackGestureEnabled": true,
+      "versionCode": 9,
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "androidStatusBar": {
+      "barStyle": "dark-content",
+      "backgroundColor": "#FBF3E4",
+      "translucent": true
+    },
+    "owner": "certi-development"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "masterLanguage": "en",
+  "appName": "Tikitoo",
+  "storeTitle": "Tikitoo: Kids Learning Fun",
+  "bundleId": "com.certidevelopment.tikitoo",
+  "version": "3.6.0",
+  "developerName": "Certi Development",
+  "supportEmail": "certidevelopment@gmail.com",
+  "supportedUiLanguages": [
+    "English",
+    "Deutsch",
+    "Bosanski"
+  ],
+  "linksToReplace": {
+    "privacyPolicyUrl": "https://metur100.github.io/Dinobot.Academy/privacy.html",
+    "supportUrl": "mailto:certidevelopment@gmail.com",
+    "marketingUrl": "https://metur100.github.io/Dinobot.Academy/"
+  },
+  "apple": {
+    "primaryCategory": "Education",
+    "secondaryCategory": "Kids (optional — see PUBLISHING.md for the parental-gate caveat)",
+    "ageRating": "4+",
+    "kidsCategory": "Not recommended until the external privacy link sits behind a parental gate",
+    "appPrivacy": "Data Not Collected",
+    "tracking": "No",
+    "inAppPurchases": "None",
+    "ads": "None",
+    "appIcon": "store/assets/app-store-icon-1024.png",
+    "iphoneScreenshots": "store/screenshots/apple-phone/ (1290×2796, 8 images)",
+    "ipadScreenshots": "store/screenshots/apple-tablet/ (2048×2732, 8 images)",
+    "keywordsRule": "Apple keywords field: max 100 characters including commas; do not repeat title/subtitle words."
+  },
+  "google": {
+    "primaryCategory": "Education",
+    "ageRating": "Everyone / PEGI 3 (confirm questionnaire)",
+    "targetAudience": "Children 3–6; Families programme Yes",
+    "ads": "No",
+    "inAppPurchases": "No",
+    "dataSafety": "No data collected or shared; no data types; no tracking; no third-party SDKs",
+    "governmentApp": "No",
+    "appIcon": "store/assets/play-store-icon-512.png",
+    "featureGraphic": "store/assets/feature-graphic-1024x500.png",
+    "phoneScreenshots": "store/screenshots/phone/ (1080×1920, 8 images)",
+    "tabletScreenshots": "store/screenshots/tablet/ (1600×2560, 8 images)",
+    "shortDescriptionRule": "max 80 characters"
+  },
+  "locales": {
+    "en": {
+      "googlePlayTitle": "Tikitoo: Kids Learning Fun",
+      "appleName": "Tikitoo",
+      "appleSubtitle": "Kids learning games, ages 3–6",
+      "shortDescription": "60+ playful games for kids 3–6: talk, letters, numbers, puzzles, music & more",
+      "promotionalText": "Meet Tiko the toucan! 60+ cozy mini games: talk, listen, trace letters, count, solve puzzles, cook pizza and play music. No ads, offline.",
+      "keywords": "kids,toddler,preschool,learning,abc,letters,numbers,speech,puzzle,maze,phonics,counting,kindergarten",
+      "fullDescription": "Tikitoo is a cozy box of more than 60 mini games for children aged 3 to 6. Tiko the toucan and Bibi the bee play along, cheer when your child gets it right and help when something is tricky.\n\nTEN WORLDS TO EXPLORE\n• Speech Sounds — say S, R, L, Sh and every letter of the alphabet with real words and pictures\n• Words & Sentences — name things, follow simple sentences, colours and opposites\n• Listening Ears — rhymes, syllable drums, sound-alikes, picture bingo\n• Mouth Gym — playful warm-ups for lips, tongue and breath\n• Letters & Reading — trace letters with a finger, letter balloons, first sounds, spelling\n• Numbers & Shapes — count, trace numbers, connect the dots, small to big, shapes and colours\n• Puzzles & Logic — mazes, picture sudoku, spot the difference, what's missing, patterns, memory\n• Quick Games — dino run, fruit catch, fishing, cloud hop, balloons and bubbles\n• Pretend Play — little pizza chef, dress for the weather, bath time for pets, snack time\n• Create & Relax — drawing pad with stamps, rainbow xylophone with songs, colouring, stickers\n\nMADE FOR SMALL HANDS\nBig pictures, clear voices in English, German and Bosnian, gentle feedback (a little shake when it's not right yet, stars when it is), and games that level up as your child plays. Daily adventures, streaks, stickers and badges keep it exciting.\n\nSAFE FOR KIDS\nNo ads. No in-app purchases. No accounts. No tracking. Everything works offline. Progress stays on the device. The microphone is only used in speaking games after you allow it, and recordings are never stored or sent by Tikitoo.\n\nA grown-ups' corner behind a hold-to-open gate shows what your child practised.\n\nTikitoo is playful practice for home. It does not replace a speech and language therapist."
+    },
+    "de": {
+      "googlePlayTitle": "Tikitoo: Lernspiele Kinder",
+      "appleName": "Tikitoo",
+      "appleSubtitle": "Lernspiele für Kinder 3–6",
+      "shortDescription": "Über 60 Lernspiele für 3–6: Sprechen, Buchstaben, Zahlen, Rätsel, Musik & mehr",
+      "promotionalText": "Lerne Tukan Tiko kennen! Über 60 Minispiele: sprechen, hören, Buchstaben spuren, zählen, rätseln, Pizza backen und musizieren. Werbefrei.",
+      "keywords": "kinder,kleinkind,vorschule,lernen,abc,buchstaben,zahlen,sprechen,rätsel,labyrinth,zählen,kita",
+      "fullDescription": "Tikitoo ist eine gemütliche Kiste mit über 60 Minispielen für Kinder von 3 bis 6 Jahren. Tukan Tiko und Biene Bibi spielen mit, freuen sich über jede richtige Antwort und helfen, wenn es knifflig wird.\n\nZEHN WELTEN ZUM ENTDECKEN\n• Sprachlaute — S, R, L, Sch und jeden Buchstaben mit echten Wörtern und Bildern sprechen\n• Wörter & Sätze — Dinge benennen, einfache Sätze verstehen, Farben und Gegensätze\n• Gute Ohren — Reime, Silbentrommel, ähnliche Laute, Bilder-Bingo\n• Mund-Turnen — spielerisches Aufwärmen für Lippen, Zunge und Atem\n• Buchstaben & Lesen — Buchstaben mit dem Finger nachspuren, Buchstabenballons, Anlaute\n• Zahlen & Formen — zählen, Zahlen spuren, Punkte verbinden, von klein nach groß\n• Rätsel & Logik — Labyrinthe, Bilder-Sudoku, Fehlersuche, Was fehlt?, Muster, Memo\n• Schnelle Spiele — Dino-Lauf, Obst fangen, Angeln, Wolkenhüpfen, Ballons und Seifenblasen\n• Rollenspiel — kleiner Pizzabäcker, wetterfest anziehen, Badezeit für Tiere, Jausenzeit\n• Gestalten & Entspannen — Malblock mit Stempeln, Regenbogen-Xylofon mit Liedern, Ausmalen, Sticker\n\nFÜR KLEINE HÄNDE GEMACHT\nGroße Bilder, klare Stimmen auf Deutsch, Englisch und Bosnisch, sanftes Feedback und Spiele, die mitwachsen. Tägliche Abenteuer, Serien, Sticker und Abzeichen machen Lust auf mehr.\n\nSICHER FÜR KINDER\nKeine Werbung. Keine In-App-Käufe. Kein Konto. Kein Tracking. Alles funktioniert offline, der Fortschritt bleibt auf dem Gerät. Das Mikrofon wird nur in Sprechspielen und nur nach Ihrer Erlaubnis genutzt; Tikitoo speichert oder sendet keine Aufnahmen.\n\nTikitoo ist spielerisches Üben für zu Hause und ersetzt keine Logopädie."
+    },
+    "bs": {
+      "googlePlayTitle": "Tikitoo: Igre za učenje djece",
+      "appleName": "Tikitoo",
+      "appleSubtitle": "Igre za učenje, djeca 3–6",
+      "shortDescription": "60+ igara za djecu 3–6: govor, slova, brojevi, mozgalice, muzika i još mnogo",
+      "promotionalText": "Upoznaj tukana Tika! 60+ mini igara: pričaj, slušaj, piši slova, broji, rješavaj mozgalice, pravi pizzu i sviraj. Bez reklama, offline.",
+      "keywords": "djeca,vrtić,predškolsko,učenje,abeceda,slova,brojevi,govor,mozgalice,labirint,brojanje,igre",
+      "fullDescription": "Tikitoo je ugodna kutija s više od 60 mini igara za djecu od 3 do 6 godina. Tukan Tiko i pčelica Bibi igraju se s djetetom, raduju se svakom tačnom odgovoru i pomažu kad je nešto teško.\n\nDESET SVJETOVA ZA ISTRAŽIVANJE\n• Glasovi — izgovori S, R, L, Š i svako slovo abecede uz prave riječi i slike\n• Riječi i rečenice — imenuj, razumij jednostavne rečenice, boje i suprotnosti\n• Pažljive uši — rime, bubanj slogova, slični glasovi, bingo sa slikama\n• Gimnastika usta — vesele vježbe za usne, jezik i dah\n• Slova i čitanje — piši slova prstom, baloni sa slovima, prvi glas\n• Brojevi i oblici — brojanje, pisanje brojeva, spoji tačke, od malog do velikog\n• Mozgalice — labirinti, sudoku sa slikama, pronađi razlike, šta nedostaje, nizovi, memorija\n• Brze igre — dino trka, hvataj voće, pecanje, skakanje po oblacima, baloni i mjehurići\n• Igra uloga — mali pizza majstor, obuci se za vrijeme, kupanje ljubimaca, užina\n• Stvaraj i opusti se — crtanka s pečatima, dugin ksilofon s pjesmicama, bojanka, naljepnice\n\nNAPRAVLJENO ZA MALE RUKE\nVelike slike, jasni glasovi na bosanskom, njemačkom i engleskom, nježne povratne informacije i igre koje rastu s djetetom. Dnevne avanture, nizovi, naljepnice i značke.\n\nSIGURNO ZA DJECU\nBez reklama. Bez kupovina u aplikaciji. Bez naloga. Bez praćenja. Sve radi bez interneta, a napredak ostaje na uređaju. Mikrofon se koristi samo u igrama govora i samo uz vašu dozvolu; Tikitoo ne čuva niti šalje snimke.\n\nTikitoo je vježba kroz igru kod kuće i ne zamjenjuje logopeda."
+    }
+  },
+  "releaseNotes": {
+    "en": "Meet Tikitoo! New name, Tiko the toucan, 10 worlds and 60+ mini games, livelier animations and a better maze.",
+    "de": "Das ist Tikitoo! Neuer Name, Tukan Tiko, 10 Welten mit über 60 Minispielen, lebendigere Animationen und ein besseres Labyrinth.",
+    "bs": "Upoznaj Tikitoo! Novo ime, tukan Tiko, 10 svjetova i 60+ mini igara, življe animacije i bolji labirint."
+  },
+  "whatToAddBeforeSubmitting": [
+    "Merge to master so https://metur100.github.io/Dinobot.Academy/privacy.html is live.",
+    "Fresh Tikitoo screenshots (phone + tablet, both stores) and a new feature graphic.",
+    "Google Play Console app record for com.certidevelopment.tikitoo; first AAB uploaded by hand.",
+    "App Store Connect app record for com.certidevelopment.tikitoo; build via EAS (eas build -p ios).",
+    "Licence check for the neural voice clips before commercial release."
+  ]
+}

@@ -1,0 +1,2141 @@
+{
+  "lines": {
+    "hello": {
+      "en": "Hi!",
+      "de": "Hallo!",
+      "bs": "Zdravo!"
+    },
+    "pause.body": {
+      "en": "Breathe in... and out.",
+      "de": "Einatmen... und ausatmen.",
+      "bs": "Udahni... i izdahni."
+    },
+    "math.plus": {
+      "en": "plus",
+      "de": "plus",
+      "bs": "plus"
+    },
+    "math.minus": {
+      "en": "minus",
+      "de": "minus",
+      "bs": "minus"
+    },
+    "math.howMany": {
+      "en": "How many?",
+      "de": "Wie viele?",
+      "bs": "Koliko?"
+    },
+    "game.animals": {
+      "en": "Tap an animal to hear its voice.",
+      "de": "Tippe ein Tier an und höre seine Stimme.",
+      "bs": "Tapni životinju i poslušaj njen glas."
+    },
+    "game.memory": {
+      "en": "Find the matching pairs.",
+      "de": "Finde die gleichen Paare.",
+      "bs": "Pronađi iste parove."
+    },
+    "game.puzzle": {
+      "en": "Drag the pieces into place.",
+      "de": "Ziehe die Teile an ihren Platz.",
+      "bs": "Prevuci dijelove na mjesto."
+    },
+    "game.echo": {
+      "en": "Watch, listen, then tap the same order.",
+      "de": "Schau zu, hör zu, dann tippe in der gleichen Reihenfolge.",
+      "bs": "Gledaj, slušaj, pa tapni istim redom."
+    },
+    "game.letters": {
+      "en": "Listen to the word, then choose its first letter.",
+      "de": "Hör das Wort und wähle dann den ersten Buchstaben.",
+      "bs": "Slušaj riječ, pa izaberi njeno prvo slovo."
+    },
+    "game.story": {
+      "en": "Drag the pictures into the right order.",
+      "de": "Ziehe die Bilder in die richtige Reihenfolge.",
+      "bs": "Prevuci slike u pravi red."
+    },
+    "game.shapes": {
+      "en": "Drag each shape into its hole.",
+      "de": "Ziehe jede Form in ihr Loch.",
+      "bs": "Prevuci svaki oblik u njegovu rupu."
+    },
+    "game.patterns": {
+      "en": "What comes next? Drag the answer into place.",
+      "de": "Was kommt als Nächstes? Ziehe die Antwort an ihren Platz.",
+      "bs": "Šta je sljedeće? Prevuci odgovor na mjesto."
+    },
+    "game.balloons": {
+      "en": "Pop the balloons!",
+      "de": "Lass die Ballons platzen!",
+      "bs": "Pucaj balone!"
+    },
+    "game.feed": {
+      "en": "Drag the right snack to your friend.",
+      "de": "Ziehe den richtigen Snack zu deinem Freund.",
+      "bs": "Prevuci pravu užinu svom prijatelju."
+    },
+    "game.robo": {
+      "en": "Plan a path for Pip, then press Go.",
+      "de": "Plane einen Weg für Pip und drücke dann Los.",
+      "bs": "Napravi put za Pipa, pa pritisni Kreni."
+    },
+    "game.math": {
+      "en": "Solve the problem and choose the answer.",
+      "de": "Löse die Aufgabe und wähle die Antwort.",
+      "bs": "Riješi zadatak i izaberi odgovor."
+    },
+    "game.coloring": {
+      "en": "Pick a color, then tap the picture.",
+      "de": "Wähle eine Farbe und tippe dann auf das Bild.",
+      "bs": "Izaberi boju, pa tapni sliku."
+    },
+    "game.hop": {
+      "en": "Catch the stars, but watch out for the grey storm clouds!",
+      "de": "Fang die Sterne, aber pass auf die grauen Gewitterwolken auf!",
+      "bs": "Hvataj zvijezde, ali pazi na sive olujne oblake!"
+    },
+    "game.music": {
+      "en": "Tap the friends to make music.",
+      "de": "Tippe die Freunde an und mach Musik.",
+      "bs": "Tapni prijatelje i pravi muziku."
+    },
+    "game.stickers": {
+      "en": "Drag stickers onto the picture.",
+      "de": "Ziehe Sticker auf das Bild.",
+      "bs": "Prevuci naljepnice na sliku."
+    },
+    "snd.en.s": {
+      "en": "Sss, like a snake."
+    },
+    "snd.en.r": {
+      "en": "Rrr, like a tiger."
+    },
+    "snd.en.l": {
+      "en": "La la la, let's sing."
+    },
+    "snd.en.k": {
+      "en": "K, k, k, like a ticking clock."
+    },
+    "snd.en.g": {
+      "en": "G, g, g. Glug glug, says the bottle."
+    },
+    "snd.en.f": {
+      "en": "Fff, like the wind."
+    },
+    "snd.en.sh": {
+      "en": "Shhh, be quiet."
+    },
+    "snd.en.ch": {
+      "en": "Ch, ch, choo choo, says the train."
+    },
+    "snd.en.th": {
+      "en": "Th. Put your tongue between your teeth."
+    },
+    "snd.de.s": {
+      "de": "Sss, wie eine Schlange."
+    },
+    "snd.de.sch": {
+      "de": "Schhh, ganz leise."
+    },
+    "snd.de.r": {
+      "de": "Rrr, wie ein Tiger."
+    },
+    "snd.de.l": {
+      "de": "La la la, wir singen."
+    },
+    "snd.de.k": {
+      "de": "K, k, k, wie eine tickende Uhr."
+    },
+    "snd.de.g": {
+      "de": "G, g, g. Gluck gluck, macht die Flasche."
+    },
+    "snd.de.f": {
+      "de": "Fff, wie der Wind."
+    },
+    "snd.de.z": {
+      "de": "Z wie Zahn: ts, ts, ts."
+    },
+    "snd.bs.s": {
+      "bs": "Sss, kao zmija."
+    },
+    "snd.bs.z": {
+      "bs": "Zzz, kao pčela."
+    },
+    "snd.bs.c": {
+      "bs": "C, c, c, cvrkuće ptičica."
+    },
+    "snd.bs.sh": {
+      "bs": "Šššš, tiho."
+    },
+    "snd.bs.zh": {
+      "bs": "Žžž, zuji buba."
+    },
+    "snd.bs.ch": {
+      "bs": "Ču ču, vozi voz."
+    },
+    "snd.bs.r": {
+      "bs": "Rrr, kao tigar."
+    },
+    "snd.bs.l": {
+      "bs": "La la la, pjevamo."
+    },
+    "snd.bs.k": {
+      "bs": "K, k, k, kvoca koka."
+    },
+    "mouth.smile": {
+      "en": "Big smile!",
+      "de": "Ganz breit lächeln!",
+      "bs": "Veliki osmijeh!"
+    },
+    "mouth.kiss": {
+      "en": "Make fish lips!",
+      "de": "Mach einen Fischmund!",
+      "bs": "Napravi usne kao ribica!"
+    },
+    "mouth.open": {
+      "en": "Open wide: aaah!",
+      "de": "Mund weit auf: aaah!",
+      "bs": "Otvori usta široko: aaa!"
+    },
+    "mouth.puff": {
+      "en": "Puff your cheeks like a balloon!",
+      "de": "Puste die Backen auf wie ein Ballon!",
+      "bs": "Napuši obraze kao balon!"
+    },
+    "mouth.smilekiss": {
+      "en": "Smile, then fish lips!",
+      "de": "Lächeln, dann Fischmund!",
+      "bs": "Osmijeh, pa ribica!"
+    },
+    "mouth.up": {
+      "en": "Tongue up to your nose!",
+      "de": "Zunge hoch zur Nase!",
+      "bs": "Jezik gore do nosa!"
+    },
+    "mouth.down": {
+      "en": "Tongue down to your chin!",
+      "de": "Zunge runter zum Kinn!",
+      "bs": "Jezik dolje do brade!"
+    },
+    "mouth.side": {
+      "en": "Tongue left and right, like a clock!",
+      "de": "Zunge links und rechts, wie eine Uhr!",
+      "bs": "Jezik lijevo, pa desno, kao sat!"
+    },
+    "mouth.lick": {
+      "en": "Lick all around your lips!",
+      "de": "Leck einmal rund um die Lippen!",
+      "bs": "Obliži usne ukrug!"
+    },
+    "mouth.horse": {
+      "en": "Click your tongue like a horse!",
+      "de": "Schnalze mit der Zunge wie ein Pferd!",
+      "bs": "Klopaj jezikom kao konjić!"
+    },
+    "mouth.snake": {
+      "en": "Hiss like a snake: sss!",
+      "de": "Zisch wie eine Schlange: sss!",
+      "bs": "Sikći kao zmija: sss!"
+    },
+    "mouth.bee": {
+      "en": "Buzz like a bee: zzz!",
+      "de": "Summ wie eine Biene: sss!",
+      "bs": "Zuji kao pčela: zzz!"
+    },
+    "mouth.lion": {
+      "en": "Roar like a lion: rrr!",
+      "de": "Brüll wie ein Löwe: rrr!",
+      "bs": "Riči kao lav: rrr!"
+    },
+    "mouth.cow": {
+      "en": "Moo like a cow: mooo!",
+      "de": "Muh wie eine Kuh: muuuh!",
+      "bs": "Muči kao krava: muuu!"
+    },
+    "ins.say": {
+      "en": "Listen, then say the word.",
+      "de": "Hör zu und sag das Wort.",
+      "bs": "Slušaj, pa izgovori riječ."
+    },
+    "ins.spot": {
+      "en": "Where is the sound: at the beginning, in the middle, or at the end?",
+      "de": "Wo ist der Laut: am Anfang, in der Mitte oder am Ende?",
+      "bs": "Gdje je glas: na početku, u sredini ili na kraju?"
+    },
+    "ins.hunt": {
+      "en": "Find the pictures with this sound.",
+      "de": "Finde die Bilder mit diesem Laut.",
+      "bs": "Pronađi slike s ovim glasom."
+    },
+    "ins.mouth": {
+      "en": "Watch Tala and copy!",
+      "de": "Schau Tala zu und mach es nach!",
+      "bs": "Gledaj Talu i ponovi!"
+    },
+    "ins.blow": {
+      "en": "Take a deep breath and blow!",
+      "de": "Tief einatmen und pusten!",
+      "bs": "Duboko udahni i puhni!"
+    },
+    "ins.drum": {
+      "en": "Tap the drum for each part of the word.",
+      "de": "Trommle für jede Silbe einmal.",
+      "bs": "Udari bubanj za svaki slog."
+    },
+    "ins.shop": {
+      "en": "Listen, and put the things in the basket.",
+      "de": "Hör gut zu und leg die Sachen in den Korb.",
+      "bs": "Slušaj i stavi stvari u korpu."
+    },
+    "ins.rhyme": {
+      "en": "Which one rhymes?",
+      "de": "Was reimt sich?",
+      "bs": "Šta se rimuje?"
+    },
+    "ins.pair": {
+      "en": "Listen carefully. Which word do you hear?",
+      "de": "Hör genau hin. Welches Wort hörst du?",
+      "bs": "Slušaj pažljivo. Koju riječ čuješ?"
+    },
+    "ins.where": {
+      "en": "Listen, and find the right picture.",
+      "de": "Hör zu und finde das richtige Bild.",
+      "bs": "Slušaj i pronađi pravu sliku."
+    },
+    "ins.name": {
+      "en": "What is it? Say it out loud!",
+      "de": "Was ist das? Sag es laut!",
+      "bs": "Šta je ovo? Reci naglas!"
+    },
+    "yourTurn": {
+      "en": "Your turn!",
+      "de": "Jetzt du!",
+      "bs": "Sad ti!"
+    },
+    "prep.cat.in": {
+      "en": "The cat is in the box.",
+      "de": "Die Katze ist in der Kiste.",
+      "bs": "Mačka je u kutiji."
+    },
+    "prep.cat.on": {
+      "en": "The cat is on the table.",
+      "de": "Die Katze ist auf dem Tisch.",
+      "bs": "Mačka je na stolu."
+    },
+    "prep.cat.under": {
+      "en": "The cat is under the table.",
+      "de": "Die Katze ist unter dem Tisch.",
+      "bs": "Mačka je ispod stola."
+    },
+    "prep.cat.next": {
+      "en": "The cat is next to the table.",
+      "de": "Die Katze ist neben dem Tisch.",
+      "bs": "Mačka je pored stola."
+    },
+    "prep.dog.in": {
+      "en": "The dog is in the box.",
+      "de": "Der Hund ist in der Kiste.",
+      "bs": "Pas je u kutiji."
+    },
+    "prep.dog.on": {
+      "en": "The dog is on the table.",
+      "de": "Der Hund ist auf dem Tisch.",
+      "bs": "Pas je na stolu."
+    },
+    "prep.dog.under": {
+      "en": "The dog is under the table.",
+      "de": "Der Hund ist unter dem Tisch.",
+      "bs": "Pas je ispod stola."
+    },
+    "prep.dog.next": {
+      "en": "The dog is next to the table.",
+      "de": "Der Hund ist neben dem Tisch.",
+      "bs": "Pas je pored stola."
+    },
+    "prep.ball.in": {
+      "en": "The ball is in the box.",
+      "de": "Der Ball ist in der Kiste.",
+      "bs": "Lopta je u kutiji."
+    },
+    "prep.ball.on": {
+      "en": "The ball is on the table.",
+      "de": "Der Ball ist auf dem Tisch.",
+      "bs": "Lopta je na stolu."
+    },
+    "prep.ball.under": {
+      "en": "The ball is under the table.",
+      "de": "Der Ball ist unter dem Tisch.",
+      "bs": "Lopta je ispod stola."
+    },
+    "prep.ball.next": {
+      "en": "The ball is next to the table.",
+      "de": "Der Ball ist neben dem Tisch.",
+      "bs": "Lopta je pored stola."
+    },
+    "prep.teddy.in": {
+      "en": "The teddy bear is in the box.",
+      "de": "Der Teddy ist in der Kiste.",
+      "bs": "Medo je u kutiji."
+    },
+    "prep.teddy.on": {
+      "en": "The teddy bear is on the table.",
+      "de": "Der Teddy ist auf dem Tisch.",
+      "bs": "Medo je na stolu."
+    },
+    "prep.teddy.under": {
+      "en": "The teddy bear is under the table.",
+      "de": "Der Teddy ist unter dem Tisch.",
+      "bs": "Medo je ispod stola."
+    },
+    "prep.teddy.next": {
+      "en": "The teddy bear is next to the table.",
+      "de": "Der Teddy ist neben dem Tisch.",
+      "bs": "Medo je pored stola."
+    },
+    "ins.catch": {
+      "en": "Quick! Tap the pictures with this sound before they hide.",
+      "de": "Schnell! Tippe die Bilder mit diesem Laut, bevor sie sich verstecken.",
+      "bs": "Brzo! Dodirni slike s ovim glasom prije nego što se sakriju."
+    },
+    "ins.fly": {
+      "en": "Make a long sound, like aaaa, and Bibi flies up. Catch the flowers!",
+      "de": "Mach einen langen Laut, wie aaaa, und Bibi fliegt hoch. Sammle die Blumen!",
+      "bs": "Izgovori dugi glas, kao aaaa, i Bibi leti gore. Skupi cvijeće!"
+    },
+    "ins.maze": {
+      "en": "Help Bibi find the way to the flower.",
+      "de": "Hilf Bibi, den Weg zur Blume zu finden.",
+      "bs": "Pomozi Bibi da pronađe put do cvijeta."
+    },
+    "snd.en.a": {
+      "en": "A, like ant."
+    },
+    "snd.en.b": {
+      "en": "B, like bed."
+    },
+    "snd.en.d": {
+      "en": "D, like dog."
+    },
+    "snd.en.e": {
+      "en": "E, like egg."
+    },
+    "snd.en.h": {
+      "en": "H, like hat."
+    },
+    "snd.en.i": {
+      "en": "I, like ice cream."
+    },
+    "snd.en.j": {
+      "en": "J, like jeep."
+    },
+    "snd.en.m": {
+      "en": "M, like moon."
+    },
+    "snd.en.n": {
+      "en": "N, like nest."
+    },
+    "snd.en.o": {
+      "en": "O, like owl."
+    },
+    "snd.en.p": {
+      "en": "P, like pig."
+    },
+    "snd.en.t": {
+      "en": "T, like tea."
+    },
+    "snd.en.u": {
+      "en": "U, like unicorn."
+    },
+    "snd.en.v": {
+      "en": "V, like violin."
+    },
+    "snd.en.w": {
+      "en": "W, like wind."
+    },
+    "snd.en.y": {
+      "en": "Y, like yarn."
+    },
+    "snd.en.z": {
+      "en": "Z, like zebra."
+    },
+    "snd.de.a": {
+      "de": "A wie Affe."
+    },
+    "snd.de.ae": {
+      "de": "Ä wie Bär."
+    },
+    "snd.de.b": {
+      "de": "B wie Bär."
+    },
+    "snd.de.ch": {
+      "de": "Ch wie Buch."
+    },
+    "snd.de.d": {
+      "de": "D wie Donut."
+    },
+    "snd.de.e": {
+      "de": "E wie Ente."
+    },
+    "snd.de.ei": {
+      "de": "Ei wie Ei."
+    },
+    "snd.de.au": {
+      "de": "Au wie Auto."
+    },
+    "snd.de.h": {
+      "de": "H wie Hut."
+    },
+    "snd.de.i": {
+      "de": "I wie Igel."
+    },
+    "snd.de.j": {
+      "de": "J wie Jeep."
+    },
+    "snd.de.m": {
+      "de": "M wie Mond."
+    },
+    "snd.de.n": {
+      "de": "N wie Nest."
+    },
+    "snd.de.o": {
+      "de": "O wie Oval."
+    },
+    "snd.de.oe": {
+      "de": "Ö wie Löwe."
+    },
+    "snd.de.p": {
+      "de": "P wie Pilz."
+    },
+    "snd.de.t": {
+      "de": "T wie Tee."
+    },
+    "snd.de.u": {
+      "de": "U wie Uhr."
+    },
+    "snd.de.ue": {
+      "de": "Ü wie Tür."
+    },
+    "snd.de.w": {
+      "de": "W wie Wal."
+    },
+    "snd.bs.a": {
+      "bs": "A, kao auto."
+    },
+    "snd.bs.b": {
+      "bs": "B, kao brod."
+    },
+    "snd.bs.cc": {
+      "bs": "Ć, kao ćuran."
+    },
+    "snd.bs.d": {
+      "bs": "D, kao duga."
+    },
+    "snd.bs.dzh": {
+      "bs": "Dž, kao džip."
+    },
+    "snd.bs.dj": {
+      "bs": "Đ, kao anđeo."
+    },
+    "snd.bs.e": {
+      "bs": "E, kao zec."
+    },
+    "snd.bs.f": {
+      "bs": "F, kao foka."
+    },
+    "snd.bs.g": {
+      "bs": "G, kao golub."
+    },
+    "snd.bs.h": {
+      "bs": "H, kao hljeb."
+    },
+    "snd.bs.i": {
+      "bs": "I, kao iskrice."
+    },
+    "snd.bs.j": {
+      "bs": "J, kao jež."
+    },
+    "snd.bs.lj": {
+      "bs": "Lj, kao ljestve."
+    },
+    "snd.bs.m": {
+      "bs": "M, kao med."
+    },
+    "snd.bs.n": {
+      "bs": "N, kao nos."
+    },
+    "snd.bs.nj": {
+      "bs": "Nj, kao konj."
+    },
+    "snd.bs.o": {
+      "bs": "O, kao ovca."
+    },
+    "snd.bs.p": {
+      "bs": "P, kao pas."
+    },
+    "snd.bs.t": {
+      "bs": "T, kao tuš."
+    },
+    "snd.bs.u": {
+      "bs": "U, kao usta."
+    },
+    "snd.bs.v": {
+      "bs": "V, kao voz."
+    },
+    "ins.trace": {
+      "en": "Paint over it with your finger.",
+      "de": "Male mit dem Finger darüber.",
+      "bs": "Oboji ga prstom."
+    },
+    "ins.letterpop": {
+      "en": "Pop the balloons with this letter.",
+      "de": "Lass die Ballons mit diesem Buchstaben platzen.",
+      "bs": "Pucaj balone s ovim slovom."
+    },
+    "ins.dots": {
+      "en": "Tap the dots in order. One, two, three!",
+      "de": "Tippe die Punkte der Reihe nach. Eins, zwei, drei!",
+      "bs": "Dodiruj tačke redom. Jedan, dva, tri!"
+    },
+    "ins.size": {
+      "en": "Put them in order, from small to big.",
+      "de": "Ordne sie, von klein bis groß.",
+      "bs": "Poredaj ih, od malog do velikog."
+    },
+    "ins.diff": {
+      "en": "Find what is different in the bottom picture.",
+      "de": "Finde, was im unteren Bild anders ist.",
+      "bs": "Pronađi šta je drugačije na donjoj slici."
+    },
+    "ins.sudoku": {
+      "en": "Each picture only once in every row and column.",
+      "de": "Jedes Bild nur einmal in jeder Reihe und Spalte.",
+      "bs": "Svaka slika samo jednom u svakom redu i koloni."
+    },
+    "ins.look": {
+      "en": "Look carefully!",
+      "de": "Schau genau hin!",
+      "bs": "Pogledaj dobro!"
+    },
+    "ins.missing": {
+      "en": "What is missing?",
+      "de": "Was fehlt?",
+      "bs": "Šta nedostaje?"
+    },
+    "ins.bingo": {
+      "en": "Listen and find the picture. Make a line for Bingo!",
+      "de": "Hör zu und finde das Bild. Eine Reihe ist Bingo!",
+      "bs": "Slušaj i pronađi sliku. Cijeli red je Bingo!"
+    },
+    "ins.fruit": {
+      "en": "Catch the fruit, but watch out for the cactus!",
+      "de": "Fang das Obst, aber pass auf den Kaktus auf!",
+      "bs": "Hvataj voće, ali pazi na kaktus!"
+    },
+    "ins.fishing": {
+      "en": "Move the boat and tap the water to fish.",
+      "de": "Bewege das Boot und tippe aufs Wasser zum Angeln.",
+      "bs": "Pomjeri čamac i dodirni vodu da pecaš."
+    },
+    "ins.runner": {
+      "en": "Tap to jump over the obstacles!",
+      "de": "Tippe, um über die Hindernisse zu springen!",
+      "bs": "Dodirni da skočiš preko prepreka!"
+    },
+    "ins.music": {
+      "en": "Tap the glowing bar to play a song.",
+      "de": "Tippe auf den leuchtenden Stab und spiel ein Lied.",
+      "bs": "Dodirni pločicu koja svijetli i sviraj pjesmu."
+    },
+    "ins.pizza": {
+      "en": "Make the pizza the guest ordered.",
+      "de": "Mach die Pizza, die der Gast bestellt hat.",
+      "bs": "Napravi pizzu koju je gost naručio."
+    },
+    "ins.dress": {
+      "en": "What should we wear in this weather?",
+      "de": "Was ziehen wir bei diesem Wetter an?",
+      "bs": "Šta da obučemo po ovom vremenu?"
+    },
+    "ins.bath": {
+      "en": "Scrub with soap, then rinse with water.",
+      "de": "Schrubb mit Seife, dann spül mit Wasser.",
+      "bs": "Istrljaj sapunom, pa isperi vodom."
+    }
+  },
+  "vocab": {
+    "apple": {
+      "en": "apple",
+      "de": "Apfel",
+      "bs": "jabuka"
+    },
+    "ball": {
+      "en": "ball",
+      "de": "Ball",
+      "bs": "lopta"
+    },
+    "balloon": {
+      "en": "balloon",
+      "de": "Ballon",
+      "bs": "balon"
+    },
+    "banana": {
+      "en": "banana",
+      "de": "Banane",
+      "bs": "banana"
+    },
+    "bear": {
+      "en": "bear",
+      "de": "Bär",
+      "bs": "medvjed"
+    },
+    "berry": {
+      "en": "berry",
+      "de": "Beere",
+      "bs": "bobica"
+    },
+    "bird": {
+      "en": "bird",
+      "de": "Vogel",
+      "bs": "ptica"
+    },
+    "blue": {
+      "en": "blue",
+      "de": "Blau",
+      "bs": "plavo"
+    },
+    "boat": {
+      "en": "boat",
+      "de": "Boot",
+      "bs": "brod"
+    },
+    "book": {
+      "en": "book",
+      "de": "Buch",
+      "bs": "knjiga"
+    },
+    "butterfly": {
+      "en": "butterfly",
+      "de": "Schmetterling",
+      "bs": "leptir"
+    },
+    "cake": {
+      "en": "cake",
+      "de": "Kuchen",
+      "bs": "kolač"
+    },
+    "car": {
+      "en": "car",
+      "de": "Auto",
+      "bs": "auto"
+    },
+    "carrot": {
+      "en": "carrot",
+      "de": "Karotte",
+      "bs": "šargarepa"
+    },
+    "cat": {
+      "en": "cat",
+      "de": "Katze",
+      "bs": "mačka"
+    },
+    "circle": {
+      "en": "circle",
+      "de": "Kreis",
+      "bs": "krug"
+    },
+    "cloud": {
+      "en": "cloud",
+      "de": "Wolke",
+      "bs": "oblak"
+    },
+    "cookie": {
+      "en": "cookie",
+      "de": "Keks",
+      "bs": "keks"
+    },
+    "cow": {
+      "en": "cow",
+      "de": "Kuh",
+      "bs": "krava"
+    },
+    "diamond": {
+      "en": "diamond",
+      "de": "Raute",
+      "bs": "romb"
+    },
+    "dog": {
+      "en": "dog",
+      "de": "Hund",
+      "bs": "pas"
+    },
+    "duck": {
+      "en": "duck",
+      "de": "Ente",
+      "bs": "patka"
+    },
+    "elephant": {
+      "en": "elephant",
+      "de": "Elefant",
+      "bs": "slon"
+    },
+    "fish": {
+      "en": "fish",
+      "de": "Fisch",
+      "bs": "riba"
+    },
+    "flower": {
+      "en": "flower",
+      "de": "Blume",
+      "bs": "cvijet"
+    },
+    "frog": {
+      "en": "frog",
+      "de": "Frosch",
+      "bs": "žaba"
+    },
+    "green": {
+      "en": "green",
+      "de": "Grün",
+      "bs": "zeleno"
+    },
+    "hat": {
+      "en": "hat",
+      "de": "Hut",
+      "bs": "šešir"
+    },
+    "heart": {
+      "en": "heart",
+      "de": "Herz",
+      "bs": "srce"
+    },
+    "horse": {
+      "en": "horse",
+      "de": "Pferd",
+      "bs": "konj"
+    },
+    "house": {
+      "en": "house",
+      "de": "Haus",
+      "bs": "kuća"
+    },
+    "leaf": {
+      "en": "leaf",
+      "de": "Blatt",
+      "bs": "list"
+    },
+    "moon": {
+      "en": "moon",
+      "de": "Mond",
+      "bs": "mjesec"
+    },
+    "nest": {
+      "en": "nest",
+      "de": "Nest",
+      "bs": "gnijezdo"
+    },
+    "orange": {
+      "en": "orange",
+      "de": "Orange",
+      "bs": "narandža"
+    },
+    "owl": {
+      "en": "owl",
+      "de": "Eule",
+      "bs": "sova"
+    },
+    "pear": {
+      "en": "pear",
+      "de": "Birne",
+      "bs": "kruška"
+    },
+    "pig": {
+      "en": "pig",
+      "de": "Schwein",
+      "bs": "svinja"
+    },
+    "pink": {
+      "en": "pink",
+      "de": "Rosa",
+      "bs": "roza"
+    },
+    "purple": {
+      "en": "purple",
+      "de": "Lila",
+      "bs": "ljubičasto"
+    },
+    "rabbit": {
+      "en": "rabbit",
+      "de": "Hase",
+      "bs": "zec"
+    },
+    "rainbow": {
+      "en": "rainbow",
+      "de": "Regenbogen",
+      "bs": "duga"
+    },
+    "red": {
+      "en": "red",
+      "de": "Rot",
+      "bs": "crveno"
+    },
+    "rocket": {
+      "en": "rocket",
+      "de": "Rakete",
+      "bs": "raketa"
+    },
+    "sheep": {
+      "en": "sheep",
+      "de": "Schaf",
+      "bs": "ovca"
+    },
+    "square": {
+      "en": "square",
+      "de": "Quadrat",
+      "bs": "kvadrat"
+    },
+    "star": {
+      "en": "star",
+      "de": "Stern",
+      "bs": "zvijezda"
+    },
+    "sun": {
+      "en": "sun",
+      "de": "Sonne",
+      "bs": "sunce"
+    },
+    "teal": {
+      "en": "teal",
+      "de": "Türkis",
+      "bs": "tirkizno"
+    },
+    "tree": {
+      "en": "tree",
+      "de": "Baum",
+      "bs": "drvo"
+    },
+    "triangle": {
+      "en": "triangle",
+      "de": "Dreieck",
+      "bs": "trougao"
+    },
+    "umbrella": {
+      "en": "umbrella",
+      "de": "Regenschirm",
+      "bs": "kišobran"
+    },
+    "whale": {
+      "en": "whale",
+      "de": "Wal",
+      "bs": "kit"
+    },
+    "yellow": {
+      "en": "yellow",
+      "de": "Gelb",
+      "bs": "žuto"
+    },
+    "cheese": {
+      "en": "cheese",
+      "de": "Käse",
+      "bs": "sir"
+    },
+    "bread": {
+      "en": "bread",
+      "de": "Brot",
+      "bs": "hljeb"
+    },
+    "milk": {
+      "en": "milk",
+      "de": "Milch",
+      "bs": "mlijeko"
+    },
+    "monkey": {
+      "en": "monkey",
+      "de": "Affe",
+      "bs": "majmun"
+    },
+    "rooster": {
+      "en": "rooster",
+      "de": "Hahn",
+      "bs": "pijetao"
+    },
+    "oval": {
+      "en": "oval",
+      "de": "Oval",
+      "bs": "oval"
+    },
+    "rectangle": {
+      "en": "rectangle",
+      "de": "Rechteck",
+      "bs": "pravougaonik"
+    },
+    "pentagon": {
+      "en": "pentagon",
+      "de": "Fünfeck",
+      "bs": "petougao"
+    },
+    "hexagon": {
+      "en": "hexagon",
+      "de": "Sechseck",
+      "bs": "šestougao"
+    },
+    "cross": {
+      "en": "cross",
+      "de": "Kreuz",
+      "bs": "krst"
+    },
+    "stone": {
+      "en": "stone",
+      "de": "Stein",
+      "bs": "kamen"
+    },
+    "strawberry": {
+      "en": "strawberry",
+      "de": "Erdbeere",
+      "bs": "jagoda"
+    },
+    "watermelon": {
+      "en": "watermelon",
+      "de": "Wassermelone",
+      "bs": "lubenica"
+    },
+    "grapes": {
+      "en": "grapes",
+      "de": "Trauben",
+      "bs": "grožđe"
+    },
+    "tangerine": {
+      "en": "tangerine",
+      "de": "Mandarine",
+      "bs": "mandarina"
+    },
+    "blueberries": {
+      "en": "blueberries",
+      "de": "Heidelbeeren",
+      "bs": "borovnice"
+    },
+    "broccoli": {
+      "en": "broccoli",
+      "de": "Brokkoli",
+      "bs": "brokula"
+    },
+    "tomato": {
+      "en": "tomato",
+      "de": "Tomate",
+      "bs": "paradajz"
+    },
+    "corn": {
+      "en": "corn",
+      "de": "Mais",
+      "bs": "kukuruz"
+    },
+    "bell_pepper": {
+      "en": "bell pepper",
+      "de": "Paprika",
+      "bs": "paprika"
+    },
+    "mushroom": {
+      "en": "mushroom",
+      "de": "Pilz",
+      "bs": "gljiva"
+    },
+    "avocado": {
+      "en": "avocado",
+      "de": "Avocado",
+      "bs": "avokado"
+    },
+    "eggplant": {
+      "en": "eggplant",
+      "de": "Aubergine",
+      "bs": "patlidžan"
+    },
+    "potato": {
+      "en": "potato",
+      "de": "Kartoffel",
+      "bs": "krompir"
+    },
+    "doughnut": {
+      "en": "doughnut",
+      "de": "Donut",
+      "bs": "krofna"
+    },
+    "cupcake": {
+      "en": "cupcake",
+      "de": "Cupcake",
+      "bs": "cupcake"
+    },
+    "pretzel": {
+      "en": "pretzel",
+      "de": "Brezel",
+      "bs": "perec"
+    },
+    "ice_cream": {
+      "en": "ice cream",
+      "de": "Eis",
+      "bs": "sladoled"
+    },
+    "lollipop": {
+      "en": "lollipop",
+      "de": "Lutscher",
+      "bs": "lizalica"
+    },
+    "honey": {
+      "en": "honey",
+      "de": "Honig",
+      "bs": "med"
+    },
+    "popcorn": {
+      "en": "popcorn",
+      "de": "Popcorn",
+      "bs": "kokice"
+    },
+    "pancakes": {
+      "en": "pancakes",
+      "de": "Pfannkuchen",
+      "bs": "palačinke"
+    },
+    "croissant": {
+      "en": "croissant",
+      "de": "Croissant",
+      "bs": "kroasan"
+    },
+    "waffle": {
+      "en": "waffle",
+      "de": "Waffel",
+      "bs": "vafl"
+    },
+    "egg": {
+      "en": "egg",
+      "de": "Ei",
+      "bs": "jaje"
+    },
+    "butter": {
+      "en": "butter",
+      "de": "Butter",
+      "bs": "maslac"
+    },
+    "tea": {
+      "en": "tea",
+      "de": "Tee",
+      "bs": "čaj"
+    },
+    "juice": {
+      "en": "juice",
+      "de": "Saft",
+      "bs": "sok"
+    },
+    "teddy": {
+      "en": "teddy bear",
+      "de": "Teddybär",
+      "bs": "medvjedić"
+    },
+    "kite": {
+      "en": "kite",
+      "de": "Drachen",
+      "bs": "zmaj"
+    },
+    "yo_yo": {
+      "en": "yo-yo",
+      "de": "Jo-Jo",
+      "bs": "jojo"
+    },
+    "puzzle_piece": {
+      "en": "puzzle piece",
+      "de": "Puzzleteil",
+      "bs": "dio slagalice"
+    },
+    "game_die": {
+      "en": "game die",
+      "de": "Würfel",
+      "bs": "kocka"
+    },
+    "art_palette": {
+      "en": "paint palette",
+      "de": "Malerpalette",
+      "bs": "paleta"
+    },
+    "robot": {
+      "en": "robot",
+      "de": "Roboter",
+      "bs": "robot"
+    },
+    "pinata": {
+      "en": "pinata",
+      "de": "Pinata",
+      "bs": "pinata"
+    },
+    "video_game": {
+      "en": "video game",
+      "de": "Videospiel",
+      "bs": "videoigra"
+    },
+    "bed": {
+      "en": "bed",
+      "de": "Bett",
+      "bs": "krevet"
+    },
+    "bathtub": {
+      "en": "bathtub",
+      "de": "Badewanne",
+      "bs": "kada"
+    },
+    "toilet": {
+      "en": "toilet",
+      "de": "Toilette",
+      "bs": "toalet"
+    },
+    "toothbrush": {
+      "en": "toothbrush",
+      "de": "Zahnbürste",
+      "bs": "četkica za zube"
+    },
+    "alarm_clock": {
+      "en": "alarm clock",
+      "de": "Wecker",
+      "bs": "budilnik"
+    },
+    "chair": {
+      "en": "chair",
+      "de": "Stuhl",
+      "bs": "stolica"
+    },
+    "door": {
+      "en": "door",
+      "de": "Tür",
+      "bs": "vrata"
+    },
+    "window": {
+      "en": "window",
+      "de": "Fenster",
+      "bs": "prozor"
+    },
+    "broom": {
+      "en": "broom",
+      "de": "Besen",
+      "bs": "metla"
+    },
+    "bucket": {
+      "en": "bucket",
+      "de": "Eimer",
+      "bs": "kanta"
+    },
+    "sofa": {
+      "en": "sofa",
+      "de": "Sofa",
+      "bs": "sofa"
+    },
+    "plate": {
+      "en": "plate",
+      "de": "Teller",
+      "bs": "tanjir"
+    },
+    "spoon": {
+      "en": "spoon",
+      "de": "Löffel",
+      "bs": "kašika"
+    },
+    "fork": {
+      "en": "fork",
+      "de": "Gabel",
+      "bs": "viljuška"
+    },
+    "bowl": {
+      "en": "bowl",
+      "de": "Schüssel",
+      "bs": "činija"
+    },
+    "cup": {
+      "en": "cup",
+      "de": "Tasse",
+      "bs": "šolja"
+    },
+    "teapot": {
+      "en": "teapot",
+      "de": "Teekanne",
+      "bs": "čajnik"
+    },
+    "basket": {
+      "en": "basket",
+      "de": "Korb",
+      "bs": "korpa"
+    },
+    "t_shirt": {
+      "en": "T-shirt",
+      "de": "T-Shirt",
+      "bs": "majica"
+    },
+    "jeans": {
+      "en": "jeans",
+      "de": "Jeans",
+      "bs": "farmerke"
+    },
+    "socks": {
+      "en": "socks",
+      "de": "Socken",
+      "bs": "čarape"
+    },
+    "coat": {
+      "en": "coat",
+      "de": "Mantel",
+      "bs": "kaput"
+    },
+    "scarf": {
+      "en": "scarf",
+      "de": "Schal",
+      "bs": "šal"
+    },
+    "gloves": {
+      "en": "gloves",
+      "de": "Handschuhe",
+      "bs": "rukavice"
+    },
+    "dress": {
+      "en": "dress",
+      "de": "Kleid",
+      "bs": "haljina"
+    },
+    "glasses": {
+      "en": "glasses",
+      "de": "Brille",
+      "bs": "naočale"
+    },
+    "sunglasses": {
+      "en": "sunglasses",
+      "de": "Sonnenbrille",
+      "bs": "sunčane naočale"
+    },
+    "running_shoe": {
+      "en": "sneaker",
+      "de": "Turnschuh",
+      "bs": "patika"
+    },
+    "boots": {
+      "en": "boots",
+      "de": "Stiefel",
+      "bs": "čizme"
+    },
+    "crown": {
+      "en": "crown",
+      "de": "Krone",
+      "bs": "kruna"
+    },
+    "top_hat": {
+      "en": "top hat",
+      "de": "Zylinder",
+      "bs": "cilindar"
+    },
+    "bus": {
+      "en": "bus",
+      "de": "Bus",
+      "bs": "autobus"
+    },
+    "train": {
+      "en": "train",
+      "de": "Zug",
+      "bs": "voz"
+    },
+    "airplane": {
+      "en": "airplane",
+      "de": "Flugzeug",
+      "bs": "avion"
+    },
+    "bicycle": {
+      "en": "bicycle",
+      "de": "Fahrrad",
+      "bs": "bicikl"
+    },
+    "ship": {
+      "en": "ship",
+      "de": "Schiff",
+      "bs": "brod"
+    },
+    "tractor": {
+      "en": "tractor",
+      "de": "Traktor",
+      "bs": "traktor"
+    },
+    "taxi": {
+      "en": "taxi",
+      "de": "Taxi",
+      "bs": "taksi"
+    },
+    "helicopter": {
+      "en": "helicopter",
+      "de": "Hubschrauber",
+      "bs": "helikopter"
+    },
+    "fire_engine": {
+      "en": "fire engine",
+      "de": "Feuerwehrauto",
+      "bs": "vatrogasno vozilo"
+    },
+    "ambulance": {
+      "en": "ambulance",
+      "de": "Krankenwagen",
+      "bs": "hitna pomoć"
+    },
+    "police_car": {
+      "en": "police car",
+      "de": "Polizeiauto",
+      "bs": "policijski auto"
+    },
+    "minibus": {
+      "en": "minibus",
+      "de": "Kleinbus",
+      "bs": "minibus"
+    },
+    "truck": {
+      "en": "truck",
+      "de": "Lastwagen",
+      "bs": "kamion"
+    },
+    "snowflake": {
+      "en": "snowflake",
+      "de": "Schneeflocke",
+      "bs": "pahuljica"
+    },
+    "rain_cloud": {
+      "en": "rain cloud",
+      "de": "Regenwolke",
+      "bs": "kišni oblak"
+    },
+    "rain": {
+      "en": "rain",
+      "de": "Regen",
+      "bs": "kiša"
+    },
+    "wind": {
+      "en": "wind",
+      "de": "Wind",
+      "bs": "vjetar"
+    },
+    "thermometer": {
+      "en": "thermometer",
+      "de": "Thermometer",
+      "bs": "termometar"
+    },
+    "fire": {
+      "en": "fire",
+      "de": "Feuer",
+      "bs": "vatra"
+    },
+    "snowman": {
+      "en": "snowman",
+      "de": "Schneemann",
+      "bs": "snjegović"
+    },
+    "seedling": {
+      "en": "sprout",
+      "de": "Setzling",
+      "bs": "mladica"
+    },
+    "volcano": {
+      "en": "volcano",
+      "de": "Vulkan",
+      "bs": "vulkan"
+    },
+    "earth": {
+      "en": "Earth",
+      "de": "Erde",
+      "bs": "Zemlja"
+    },
+    "compass": {
+      "en": "compass",
+      "de": "Kompass",
+      "bs": "kompas"
+    },
+    "turkey": {
+      "en": "turkey",
+      "de": "Truthahn",
+      "bs": "ćuran"
+    },
+    "chicken": {
+      "en": "chicken",
+      "de": "Huhn",
+      "bs": "kokoš"
+    },
+    "deer": {
+      "en": "deer",
+      "de": "Hirsch",
+      "bs": "jelen"
+    },
+    "hedgehog": {
+      "en": "hedgehog",
+      "de": "Igel",
+      "bs": "jež"
+    },
+    "hamster": {
+      "en": "hamster",
+      "de": "Hamster",
+      "bs": "hrčak"
+    },
+    "dolphin": {
+      "en": "dolphin",
+      "de": "Delfin",
+      "bs": "delfin"
+    },
+    "octopus": {
+      "en": "octopus",
+      "de": "Oktopus",
+      "bs": "hobotnica"
+    },
+    "crab": {
+      "en": "crab",
+      "de": "Krabbe",
+      "bs": "rak"
+    },
+    "jellyfish": {
+      "en": "jellyfish",
+      "de": "Qualle",
+      "bs": "meduza"
+    },
+    "shark": {
+      "en": "shark",
+      "de": "Hai",
+      "bs": "ajkula"
+    },
+    "turtle": {
+      "en": "turtle",
+      "de": "Schildkröte",
+      "bs": "kornjača"
+    },
+    "parrot": {
+      "en": "parrot",
+      "de": "Papagei",
+      "bs": "papagaj"
+    },
+    "eagle": {
+      "en": "eagle",
+      "de": "Adler",
+      "bs": "orao"
+    },
+    "snail": {
+      "en": "snail",
+      "de": "Schnecke",
+      "bs": "puž"
+    },
+    "ladybug": {
+      "en": "ladybug",
+      "de": "Marienkäfer",
+      "bs": "bubamara"
+    },
+    "bee": {
+      "en": "bee",
+      "de": "Biene",
+      "bs": "pčela"
+    },
+    "ant": {
+      "en": "ant",
+      "de": "Ameise",
+      "bs": "mrav"
+    },
+    "spider": {
+      "en": "spider",
+      "de": "Spinne",
+      "bs": "pauk"
+    },
+    "beetle": {
+      "en": "beetle",
+      "de": "Käfer",
+      "bs": "buba"
+    },
+    "bat": {
+      "en": "bat",
+      "de": "Fledermaus",
+      "bs": "šišmiš"
+    },
+    "guitar": {
+      "en": "guitar",
+      "de": "Gitarre",
+      "bs": "gitara"
+    },
+    "drum": {
+      "en": "drum",
+      "de": "Trommel",
+      "bs": "bubanj"
+    },
+    "piano": {
+      "en": "piano",
+      "de": "Klavier",
+      "bs": "klavir"
+    },
+    "trumpet": {
+      "en": "trumpet",
+      "de": "Trompete",
+      "bs": "truba"
+    },
+    "violin": {
+      "en": "violin",
+      "de": "Geige",
+      "bs": "violina"
+    },
+    "saxophone": {
+      "en": "saxophone",
+      "de": "Saxophon",
+      "bs": "saksofon"
+    },
+    "flute": {
+      "en": "flute",
+      "de": "Flöte",
+      "bs": "flauta"
+    },
+    "banjo": {
+      "en": "banjo",
+      "de": "Banjo",
+      "bs": "banjo"
+    },
+    "accordion": {
+      "en": "accordion",
+      "de": "Akkordeon",
+      "bs": "harmonika"
+    },
+    "baseball": {
+      "en": "baseball",
+      "de": "Baseball",
+      "bs": "bejzbol"
+    },
+    "tennis": {
+      "en": "tennis",
+      "de": "Tennis",
+      "bs": "tenis"
+    },
+    "american_football": {
+      "en": "American football",
+      "de": "American Football",
+      "bs": "američki fudbal"
+    },
+    "bowling": {
+      "en": "bowling",
+      "de": "Bowling",
+      "bs": "kuglanje"
+    },
+    "badminton": {
+      "en": "badminton",
+      "de": "Badminton",
+      "bs": "badminton"
+    },
+    "boxing_glove": {
+      "en": "boxing glove",
+      "de": "Boxhandschuh",
+      "bs": "bokserska rukavica"
+    },
+    "volleyball": {
+      "en": "volleyball",
+      "de": "Volleyball",
+      "bs": "odbojka"
+    },
+    "ping_pong": {
+      "en": "table tennis",
+      "de": "Tischtennis",
+      "bs": "stoni tenis"
+    },
+    "skateboard": {
+      "en": "skateboard",
+      "de": "Skateboard",
+      "bs": "skejtbord"
+    },
+    "playground_slide": {
+      "en": "slide",
+      "de": "Rutsche",
+      "bs": "tobogan"
+    },
+    "carousel": {
+      "en": "carousel",
+      "de": "Karussell",
+      "bs": "vrtuljak"
+    },
+    "ferris_wheel": {
+      "en": "Ferris wheel",
+      "de": "Riesenrad",
+      "bs": "panoramski točak"
+    },
+    "circus_tent": {
+      "en": "circus tent",
+      "de": "Zirkuszelt",
+      "bs": "cirkuski šator"
+    },
+    "castle": {
+      "en": "castle",
+      "de": "Burg",
+      "bs": "dvorac"
+    },
+    "tent": {
+      "en": "tent",
+      "de": "Zelt",
+      "bs": "šator"
+    },
+    "school": {
+      "en": "school",
+      "de": "Schule",
+      "bs": "škola"
+    },
+    "hospital": {
+      "en": "hospital",
+      "de": "Krankenhaus",
+      "bs": "bolnica"
+    },
+    "bank": {
+      "en": "bank",
+      "de": "Bank",
+      "bs": "banka"
+    },
+    "post_office": {
+      "en": "post office",
+      "de": "Post",
+      "bs": "pošta"
+    },
+    "department_store": {
+      "en": "department store",
+      "de": "Kaufhaus",
+      "bs": "robna kuća"
+    },
+    "convenience_store": {
+      "en": "shop",
+      "de": "Laden",
+      "bs": "prodavnica"
+    },
+    "bus_stop": {
+      "en": "bus stop",
+      "de": "Bushaltestelle",
+      "bs": "autobuska stanica"
+    },
+    "hammer": {
+      "en": "hammer",
+      "de": "Hammer",
+      "bs": "čekić"
+    },
+    "wrench": {
+      "en": "wrench",
+      "de": "Schraubenschlüssel",
+      "bs": "ključ"
+    },
+    "screwdriver": {
+      "en": "screwdriver",
+      "de": "Schraubendreher",
+      "bs": "odvijač"
+    },
+    "gear": {
+      "en": "gear",
+      "de": "Zahnrad",
+      "bs": "zupčanik"
+    },
+    "bolt": {
+      "en": "bolt",
+      "de": "Schraube",
+      "bs": "vijak"
+    },
+    "magnet": {
+      "en": "magnet",
+      "de": "Magnet",
+      "bs": "magnet"
+    },
+    "light_bulb": {
+      "en": "light bulb",
+      "de": "Glühbirne",
+      "bs": "sijalica"
+    },
+    "key": {
+      "en": "key",
+      "de": "Schlüssel",
+      "bs": "ključ"
+    },
+    "toolbox": {
+      "en": "toolbox",
+      "de": "Werkzeugkasten",
+      "bs": "kutija za alat"
+    },
+    "ladder": {
+      "en": "ladder",
+      "de": "Leiter",
+      "bs": "ljestve"
+    },
+    "farmer": {
+      "en": "farmer",
+      "de": "Landwirt",
+      "bs": "poljoprivrednik"
+    },
+    "firefighter": {
+      "en": "firefighter",
+      "de": "Feuerwehrmann",
+      "bs": "vatrogasac"
+    },
+    "doctor": {
+      "en": "doctor",
+      "de": "Arzt",
+      "bs": "liječnik"
+    },
+    "cook": {
+      "en": "cook",
+      "de": "Koch",
+      "bs": "kuhar"
+    },
+    "artist": {
+      "en": "artist",
+      "de": "Künstler",
+      "bs": "umjetnik"
+    },
+    "astronaut": {
+      "en": "astronaut",
+      "de": "Astronaut",
+      "bs": "astronaut"
+    },
+    "pilot": {
+      "en": "pilot",
+      "de": "Pilot",
+      "bs": "pilot"
+    },
+    "teacher": {
+      "en": "teacher",
+      "de": "Lehrer",
+      "bs": "učitelj"
+    },
+    "bubble": {
+      "en": "bubble",
+      "de": "Blase",
+      "bs": "mjehurić"
+    },
+    "firefly": {
+      "en": "firefly",
+      "de": "Glühwürmchen",
+      "bs": "krijesnica"
+    },
+    "snowball": {
+      "en": "snowball",
+      "de": "Schneeball",
+      "bs": "snježna gruda"
+    },
+    "sparkles": {
+      "en": "sparkles",
+      "de": "Funken",
+      "bs": "iskrice"
+    },
+    "penguin": {
+      "en": "penguin",
+      "de": "Pinguin",
+      "bs": "pingvin"
+    },
+    "fox": {
+      "en": "fox",
+      "de": "Fuchs",
+      "bs": "lisica"
+    },
+    "lion": {
+      "en": "lion",
+      "de": "Löwe",
+      "bs": "lav"
+    },
+    "tiger": {
+      "en": "tiger",
+      "de": "Tiger",
+      "bs": "tigar"
+    },
+    "dragon": {
+      "en": "dragon",
+      "de": "Drache",
+      "bs": "zmaj"
+    },
+    "unicorn": {
+      "en": "unicorn",
+      "de": "Einhorn",
+      "bs": "jednorog"
+    },
+    "basketball": {
+      "en": "basketball",
+      "de": "Basketball",
+      "bs": "košarka"
+    },
+    "mouse": {
+      "en": "mouse",
+      "de": "Maus",
+      "bs": "miš"
+    },
+    "nose": {
+      "en": "nose",
+      "de": "Nase",
+      "bs": "nos"
+    },
+    "tooth": {
+      "en": "tooth",
+      "de": "Zahn",
+      "bs": "zub"
+    },
+    "mouth": {
+      "en": "mouth",
+      "de": "Mund",
+      "bs": "usta"
+    },
+    "hand": {
+      "en": "hand",
+      "de": "Hand",
+      "bs": "ruka"
+    },
+    "watch": {
+      "en": "watch",
+      "de": "Uhr",
+      "bs": "sat"
+    },
+    "coconut": {
+      "en": "coconut",
+      "de": "Kokosnuss",
+      "bs": "kokos"
+    },
+    "zebra": {
+      "en": "zebra",
+      "de": "Zebra",
+      "bs": "zebra"
+    },
+    "goat": {
+      "en": "goat",
+      "de": "Ziege",
+      "bs": "koza"
+    },
+    "giraffe": {
+      "en": "giraffe",
+      "de": "Giraffe",
+      "bs": "žirafa"
+    },
+    "rose": {
+      "en": "rose",
+      "de": "Rose",
+      "bs": "ruža"
+    },
+    "shoe": {
+      "en": "shoe",
+      "de": "Schuh",
+      "bs": "cipela"
+    },
+    "candle": {
+      "en": "candle",
+      "de": "Kerze",
+      "bs": "svijeća"
+    },
+    "soap": {
+      "en": "soap",
+      "de": "Seife",
+      "bs": "sapun"
+    },
+    "shower": {
+      "en": "shower",
+      "de": "Dusche",
+      "bs": "tuš"
+    },
+    "bottle": {
+      "en": "bottle",
+      "de": "Fläschchen",
+      "bs": "flašica"
+    },
+    "bag": {
+      "en": "bag",
+      "de": "Tasche",
+      "bs": "torba"
+    },
+    "lemon": {
+      "en": "lemon",
+      "de": "Zitrone",
+      "bs": "limun"
+    },
+    "bell": {
+      "en": "bell",
+      "de": "Glocke",
+      "bs": "zvono"
+    },
+    "shell": {
+      "en": "shell",
+      "de": "Muschel",
+      "bs": "školjka"
+    },
+    "feather": {
+      "en": "feather",
+      "de": "Feder",
+      "bs": "pero"
+    },
+    "cherries": {
+      "en": "cherries",
+      "de": "Kirschen",
+      "bs": "trešnje"
+    },
+    "peach": {
+      "en": "peach",
+      "de": "Pfirsich",
+      "bs": "breskva"
+    },
+    "sandwich": {
+      "en": "sandwich",
+      "de": "Sandwich",
+      "bs": "sendvič"
+    },
+    "thumb": {
+      "en": "thumb",
+      "de": "Daumen",
+      "bs": "palac"
+    },
+    "salad": {
+      "en": "salad",
+      "de": "Salat",
+      "bs": "salata"
+    },
+    "backpack": {
+      "en": "backpack",
+      "de": "Rucksack",
+      "bs": "ruksak"
+    },
+    "ring": {
+      "en": "ring",
+      "de": "Ring",
+      "bs": "prsten"
+    },
+    "seal": {
+      "en": "seal",
+      "de": "Robbe",
+      "bs": "foka"
+    },
+    "dinosaur": {
+      "en": "dinosaur",
+      "de": "Dinosaurier",
+      "bs": "dinosaurus"
+    },
+    "snake": {
+      "en": "snake",
+      "de": "Schlange",
+      "bs": "zmija"
+    },
+    "box": {
+      "en": "box",
+      "de": "Kiste",
+      "bs": "kutija"
+    },
+    "salt": {
+      "en": "salt",
+      "de": "Salz",
+      "bs": "so"
+    },
+    "scooter": {
+      "en": "scooter",
+      "de": "Roller",
+      "bs": "romobil"
+    },
+    "sled": {
+      "en": "sled",
+      "de": "Schlitten",
+      "bs": "sanke"
+    },
+    "cactus": {
+      "en": "cactus",
+      "de": "Kaktus",
+      "bs": "kaktus"
+    },
+    "chick": {
+      "en": "chick",
+      "de": "Küken",
+      "bs": "pilić"
+    },
+    "night": {
+      "en": "night",
+      "de": "Nacht",
+      "bs": "noć"
+    },
+    "angel": {
+      "en": "angel",
+      "de": "Engel",
+      "bs": "anđeo"
+    },
+    "birthday_cake": {
+      "en": "birthday cake",
+      "de": "Geburtstagstorte",
+      "bs": "rođendanska torta"
+    },
+    "jeep": {
+      "en": "jeep",
+      "de": "Jeep",
+      "bs": "džip"
+    },
+    "juggler": {
+      "en": "juggler",
+      "de": "Jongleur",
+      "bs": "žongler"
+    },
+    "joystick": {
+      "en": "joystick",
+      "de": "Joystick",
+      "bs": "džojstik"
+    },
+    "yarn": {
+      "en": "yarn",
+      "de": "Wolle",
+      "bs": "vuna"
+    },
+    "pizza": {
+      "en": "pizza",
+      "de": "Pizza",
+      "bs": "pica"
+    },
+    "lizard": {
+      "en": "lizard",
+      "de": "Eidechse",
+      "bs": "gušter"
+    },
+    "dove": {
+      "en": "dove",
+      "de": "Taube",
+      "bs": "golub"
+    },
+    "olive": {
+      "en": "olive",
+      "de": "Olive",
+      "bs": "maslina"
+    },
+    "brown": {
+      "en": "brown",
+      "de": "Braun",
+      "bs": "smeđe"
+    },
+    "crayon": {
+      "en": "crayon",
+      "de": "Wachsmalstift",
+      "bs": "bojica"
+    },
+    "boy": {
+      "en": "boy",
+      "de": "Junge",
+      "bs": "dječak"
+    }
+  },
+  "numbers": {
+    "en": [
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+    ],
+    "de": [
+      "eins",
+      "zwei",
+      "drei",
+      "vier",
+      "fünf",
+      "sechs",
+      "sieben",
+      "acht",
+      "neun",
+      "zehn"
+    ],
+    "bs": [
+      "jedan",
+      "dva",
+      "tri",
+      "četiri",
+      "pet",
+      "šest",
+      "sedam",
+      "osam",
+      "devet",
+      "deset"
+    ]
+  }
+}
