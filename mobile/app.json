@@ -3,7 +3,7 @@
     "name": "Tikitoo",
     "slug": "tikitoo",
     "scheme": "tikitoo",
-    "version": "3.6.0",
+    "version": "3.6.1",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "backgroundColor": "#FBF3E4",
@@ -42,7 +42,7 @@
       },
       "softwareKeyboardLayoutMode": "resize",
       "predictiveBackGestureEnabled": true,
-      "versionCode": 9,
+      "versionCode": 10,
       "permissions": [
         "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS"

@@ -77,11 +77,14 @@ Data for all missions is in [src/data/expanded.ts](src/data/expanded.ts) and com
 - **No background music.** Sound effects are synthesised locally with Web Audio; animal calls and voices are short local MP3s.
 - Art: original SVG characters, puzzle scenes, mascots and colouring pictures, plus **209 MIT-licensed Fluent Emoji vocabulary pictures** and **26 Fluent interface/category glyphs**. See [docs/FLUENT-EMOJI.md](docs/FLUENT-EMOJI.md) and [docs/PLAYROOM-REDESIGN.md](docs/PLAYROOM-REDESIGN.md). Fonts: Fredoka & Nunito under the SIL Open Font License.
 
-**Voice licensing before a commercial store release:** the TTS clips were generated with `edge-tts` voices. Confirm your provider’s terms allow redistribution, or regenerate the pack with your own licensed voices. Instructions: edit `src/data/voice-source.json` (and `src/data/picto.json` for the picture map), then:
+**Voice licensing:** the clips are generated with **Azure AI Speech** neural voices (en-US-AvaNeural, de-DE-KatjaNeural, bs-BA-VesnaNeural), whose terms allow use of the generated audio in a commercial app. To change or add lines, edit `src/data/voice-source.json` (and `src/data/picto.json` for the picture map), then:
 
 ```powershell
-python -m pip install edge-tts
-npm run voice                 # generate + trim
+# key + region from an Azure "Speech" resource (F0 free tier is enough)
+$env:AZURE_SPEECH_KEY = "..."; $env:AZURE_SPEECH_REGION = "westeurope"
+# or put {"key":"...","region":"..."} in %USERPROFILE%\Tikitoo-signing\azure-speech.json
+npm run voice                 # only missing clips (generate + trim)
+npm run voice -- --force      # regenerate the whole pack
 npm run build
 ```
 

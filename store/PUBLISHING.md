@@ -26,7 +26,7 @@ This folder contains every **store-facing asset and text** that can be prepared 
 
 **Names / legal checks.** “Learn & Play” is a suggestion chosen for a searchable, playful brand. It is not a legal trademark clearance. There is an old WordPress popup product with the same name and a small metronome app called “Learn & Play Pop”, so run a proper trademark search in the countries where you will publish. A name like “Tala” was avoided because a children’s AAC app named Tala exists. Do not use medical claims such as “treats speech delay” in the listing or screenshots.
 
-**Voice licensing.** The spoken clips are generated with edge-tts neural voices. Downloading generated MP3s does not, by itself, settle commercial redistribution rights for every voice. Before a commercial release, confirm the terms for the voices you use (or regenerate the voice pack with a licensed TTS provider/your own recorded voices). The animal recordings are CC0 and credited in [../docs/ANIMAL-SOUNDS.md](../docs/ANIMAL-SOUNDS.md).
+**Voice licensing.** The spoken clips are generated with Azure AI Speech (paid/free-tier Azure subscription, prebuilt neural voices), whose terms allow shipping the generated audio inside a commercial app. Regenerate with `npm run voice -- --force` (see README). The animal recordings are CC0 and credited in [../docs/ANIMAL-SOUNDS.md](../docs/ANIMAL-SOUNDS.md).
 
 ## 1. What only you can provide
 
@@ -152,7 +152,7 @@ npx eas-cli submit --platform android --profile production
 - **App Icon:** `assets/app-store-icon-1024.png` (1024×1024, RGB, no alpha).
 - **iPhone screenshots:** `screenshots/apple-phone/` (1290×2796). **iPad screenshots:** `screenshots/apple-tablet/` (2048×2732).
 - **App Preview:** none.
-- **Content Rights:** does the app contain third-party content? Yes — CC0 animal recordings and OFL fonts (check “contains third-party content” and describe: CC0 animal sounds, OFL Fredoka/Nunito fonts, original art). Neural voice licence should be confirmed before release.
+- **Content Rights:** does the app contain third-party content? Yes — CC0 animal recordings and OFL fonts (check “contains third-party content” and describe: CC0 animal sounds, OFL Fredoka/Nunito fonts, original art). Voices: Azure AI Speech neural TTS, generated under the developer's Azure subscription.
 - **Age Rating 4+** content answers: no violence, sexual content, profanity, drugs, gambling, unrestricted web access, user-generated content or ads. Link to privacy policy in Settings is a controlled support page, not a browser.
 
 ### 4.3 App Privacy — Data Not Collected
@@ -216,7 +216,7 @@ Use the three bullets from `STORE-COPY.md` / `listing.json` (“What’s new —
 ### Product / content
 
 - [ ] Confirm “Learn & Play” trademark and store-name availability in your territories.
-- [ ] Confirm commercial licence for neural voice clips (or replace with licensed/own recordings); regenerate voice pack/manifest if you change it.
+- [ ] Regenerate the voice pack with Azure AI Speech (`npm run voice -- --force`) before the first store upload.
 - [ ] Update bundle ID (`com.learnandplay.kids`) if needed in `mobile/app.json`; update EAS project ID.
 - [ ] Confirm every game/level is appropriate for ages 3–6 in EN, DE and BS; have a native speaker proofread the UI/localisation.
 - [ ] Confirm no broken UI in all three languages, on a small phone, a tall phone and a tablet.
