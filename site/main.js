@@ -5,8 +5,8 @@ const T = {
   de: {
     skip: "Zum Inhalt", navGames: "Spiele", navParents: "Für Eltern", navFaq: "FAQ", play: "Jetzt spielen",
     eyebrow: "Lernspiele für 3–6 Jahre", h1a: "Spielen, sprechen", h1b: "& lernen.",
-    lead: "Tikitoo packt über 50 gemütliche Minispiele in eine App: Laute und Wörter sprechen, Buchstaben nachspuren, zählen, Bilderrätsel lösen, Obst fangen, Pizza backen, Xylofon spielen und malen. Tukan Tiko und Biene Bibi spielen mit.",
-    ctaWeb: "Im Browser spielen", ctaAndroid: "Android-App holen",
+    lead: "Tikitoo packt über 60 gemütliche Minispiele in eine App: Laute und Wörter sprechen, Buchstaben nachspuren, zählen, Bilderrätsel lösen, Obst fangen, Pizza backen, Xylofon spielen und malen. Tukan Tiko und Biene Bibi spielen mit.",
+    ctaWeb: "Im Browser spielen", soon: "Bald verfügbar",
     trust1: "Keine Werbung", trust2: "Kein Konto", trust3: "Funktioniert offline", chipStreak: "5 Tage am Stück!",
     stat1: "Spiele & Übungen", stat2: "Buchstaben & Laute pro Sprache", stat3: "Sprachen, echte Stimmen", stat4: "am Tag reichen",
     gamesEyebrow: "Was steckt drin", gamesTitle: "Zehn Welten voller Spiele",
@@ -39,8 +39,8 @@ const T = {
   bs: {
     skip: "Na sadržaj", navGames: "Igre", navParents: "Za roditelje", navFaq: "Pitanja", play: "Igraj sada",
     eyebrow: "Igre za učenje za djecu od 3 do 6 godina", h1a: "Igraj, pričaj", h1b: "i uči.",
-    lead: "Tikitoo ima više od 50 ugodnih mini igara u jednoj aplikaciji: izgovaraj glasove i riječi, piši slova, broji, rješavaj slikovne mozgalice, hvataj voće, pravi pizzu, sviraj ksilofon i crtaj. Tukan Tiko i pčelica Bibi igraju se s djecom.",
-    ctaWeb: "Igraj u pregledniku", ctaAndroid: "Preuzmi Android aplikaciju",
+    lead: "Tikitoo ima više od 60 ugodnih mini igara u jednoj aplikaciji: izgovaraj glasove i riječi, piši slova, broji, rješavaj slikovne mozgalice, hvataj voće, pravi pizzu, sviraj ksilofon i crtaj. Tukan Tiko i pčelica Bibi igraju se s djecom.",
+    ctaWeb: "Igraj u pregledniku", soon: "Uskoro",
     trust1: "Bez reklama", trust2: "Bez naloga", trust3: "Radi bez interneta", chipStreak: "5 dana zaredom!",
     stat1: "igara i aktivnosti", stat2: "slova i glasova po jeziku", stat3: "jezika, pravi glasovi", stat4: "dnevno je dovoljno",
     gamesEyebrow: "Šta je unutra", gamesTitle: "Deset svjetova punih igara",
@@ -95,6 +95,25 @@ if (!initial) {
   initial = nav === "de" ? "de" : ["bs", "hr", "sr"].includes(nav) ? "bs" : "en";
 }
 if (initial !== "en") setLang(initial);
+
+// Store links: paste the live listing URLs here once the apps are published.
+// While a value is empty the button shows "Coming soon" and does nothing.
+const STORES = {
+  ios: "", // e.g. https://apps.apple.com/app/tikitoo/id1234567890
+  android: "", // https://play.google.com/store/apps/details?id=com.certidevelopment.tikitoo
+};
+document.querySelectorAll(".store-btn").forEach((a) => {
+  const url = STORES[a.dataset.store];
+  if (url) {
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.removeAttribute("aria-disabled");
+    a.classList.add("is-live");
+  } else {
+    a.addEventListener("click", (e) => e.preventDefault());
+  }
+});
 
 // Reveal sections as they scroll into view.
 if ("IntersectionObserver" in window) {

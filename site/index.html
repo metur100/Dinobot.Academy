@@ -22,7 +22,7 @@
     "name": "Tikitoo: Kids Learning Games",
     "alternateName": "Tikitoo",
     "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Android, Web",
+    "operatingSystem": "iOS, Android, Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "inLanguage": ["en", "de", "bs"],
     "audience": { "@type": "PeopleAudience", "suggestedMinAge": 3, "suggestedMaxAge": 6 }
@@ -58,16 +58,24 @@
       <div class="hero-copy reveal">
         <p class="eyebrow"><span class="dot"></span> <span data-i18n="eyebrow">Learning games for ages 3–6</span></p>
         <h1><span data-i18n="h1a">Play, talk</span> <em data-i18n="h1b">&amp; learn.</em></h1>
-        <p class="lead" data-i18n="lead">Tikitoo packs more than 50 cozy mini games into one app: say sounds and words, trace letters, count, solve picture puzzles, catch fruit, cook pizza, play the xylophone and draw. Tiko the toucan and Bibi the bee play along.</p>
+        <p class="lead" data-i18n="lead">Tikitoo packs more than 60 cozy mini games into one app: say sounds and words, trace letters, count, solve picture puzzles, catch fruit, cook pizza, play the xylophone and draw. Tiko the toucan and Bibi the bee play along.</p>
         <div class="cta">
           <a class="btn" href="app/">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
             <span data-i18n="ctaWeb">Play in your browser</span>
           </a>
-          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.certidevelopment.tikitoo">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h10v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM9 6l-1.5-2.5M15 6l1.5-2.5M7 9a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-            <span data-i18n="ctaAndroid">Get the Android app</span>
-          </a>
+          <div class="store-row">
+            <a class="store-btn" data-store="ios" href="#" aria-disabled="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span class="store-txt"><small>iPhone &amp; iPad</small><b>App Store</b></span>
+              <span class="store-soon" data-i18n="soon">Coming soon</span>
+            </a>
+            <a class="store-btn" data-store="android" href="#" aria-disabled="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8v16.4c0 .6.6 1 1.2.7l13-7.6c.5-.3.5-1.1 0-1.4l-13-7.8c-.6-.3-1.2.1-1.2.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <span class="store-txt"><small>Android</small><b>Google Play</b></span>
+              <span class="store-soon" data-i18n="soon">Coming soon</span>
+            </a>
+          </div>
         </div>
         <ul class="trust">
           <li data-i18n="trust1">No ads</li>
@@ -202,7 +210,18 @@
       <h2 data-i18n="finalTitle">Ready to play?</h2>
       <div class="cta cta-center">
         <a class="btn" href="app/" data-i18n="ctaWeb">Play in your browser</a>
-        <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.certidevelopment.tikitoo" data-i18n="ctaAndroid">Get the Android app</a>
+        <div class="store-row">
+          <a class="store-btn" data-store="ios" href="#" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span class="store-txt"><small>iPhone &amp; iPad</small><b>App Store</b></span>
+            <span class="store-soon" data-i18n="soon">Coming soon</span>
+          </a>
+          <a class="store-btn" data-store="android" href="#" aria-disabled="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.8v16.4c0 .6.6 1 1.2.7l13-7.6c.5-.3.5-1.1 0-1.4l-13-7.8c-.6-.3-1.2.1-1.2.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <span class="store-txt"><small>Android</small><b>Google Play</b></span>
+            <span class="store-soon" data-i18n="soon">Coming soon</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
