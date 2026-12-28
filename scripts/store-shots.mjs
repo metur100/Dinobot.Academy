@@ -166,9 +166,33 @@ ${pics.map((src, i) => `<img class="pic" src="${src}" style="left:${spots[i][0]}
 </body></html>`;
 }
 
+// Large App Store artwork (5244×2950, 3840×1646): centred logo + title, pictures at the edges.
+function artworkHtml(w, h) {
+  const u = h / 100;
+  const names = ["lion", "strawberry", "balloon", "rainbow", "butterfly", "giraffe", "lion", "strawberry"];
+  const pics = names.map((p) => `data:image/svg+xml;base64,${fs.readFileSync(path.join(ROOT, "public/icons/cozy", `${p}.svg`)).toString("base64")}`);
+  const spots = [[7, 12, 14, -10], [88, 9, 13, 10], [6, 74, 13, 8], [89, 72, 15, -8], [31, 81, 10, 12], [69, 6, 11, -6], [72, 82, 11, 6], [27, 5, 10, 8]];
+  return `<!doctype html><html><head><style>${FONT_CSS}
+*{margin:0}body{width:${w}px;height:${h}px;overflow:hidden;position:relative;font-family:Fredoka,sans-serif;
+ background:radial-gradient(60% 80% at 50% 50%,#b4f5e8 0%,#5fd0c2 55%,#1fa197 100%)}
+.rays{position:absolute;left:50%;top:50%;width:${w * 1.6}px;height:${w * 1.6}px;transform:translate(-50%,-50%);border-radius:50%;
+ background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.12) 0 7deg,rgba(255,255,255,0) 7deg 14deg);
+ -webkit-mask:radial-gradient(circle,#000 0,#000 18%,transparent 45%)}
+.g{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:${6 * u}px}
+.icon{width:${44 * u}px;height:${44 * u}px;border-radius:${10 * u}px;box-shadow:0 ${3 * u}px ${7 * u}px rgba(0,60,55,.35)}
+.t{color:#fff;text-shadow:0 ${0.8 * u}px 0 rgba(0,80,72,.35)}
+.t h1{font-size:${25 * u}px;font-weight:700;line-height:1}
+.t p{font-family:Nunito,sans-serif;font-weight:900;font-size:${6.6 * u}px;margin-top:${2.6 * u}px;color:#fffbe9}
+.pic{position:absolute;filter:drop-shadow(0 ${1.4 * u}px ${1.8 * u}px rgba(0,60,55,.25))}
+</style></head><body><div class="rays"></div>
+${pics.map((src, i) => `<img class="pic" src="${src}" style="left:${spots[i][0]}%;top:${spots[i][1]}%;width:${spots[i][2] * u}px;transform:translate(-50%,0) rotate(${spots[i][3]}deg)">`).join("")}
+<div class="g"><img class="icon" src="${TOUCAN}"><div class="t"><h1>Tikitoo</h1><p>60+ learning games for kids 3–6</p></div></div>
+</body></html>`;
+}
+
 const browser = await chromium.launch({ executablePath: CHROME, args: ["--autoplay-policy=no-user-gesture-required"] });
 const langs = pick("--lang") ? [pick("--lang")] : LANGS;
-const formats = args.includes("--feature") ? [] : pick("--format") ? [pick("--format")] : Object.keys(FORMATS);
+const formats = args.includes("--feature") || args.includes("--artwork") ? [] : pick("--format") ? [pick("--format")] : Object.keys(FORMATS);
 for (const name of formats) {
   const fmt = FORMATS[name];
   for (const lang of langs) {
@@ -180,5 +204,10 @@ for (const name of formats) {
     }
   }
 }
-if (!pick("--format")) await render(browser, featureHtml(), [1024, 500], 1, path.join(ROOT, "store/assets/feature-graphic-1024x500.png"));
+if (!pick("--format") && !args.includes("--feature")) {
+  for (const [w, h] of [[5244, 2950], [3840, 1646]]) {
+    await render(browser, artworkHtml(w / 2, h / 2), [w / 2, h / 2], 2, path.join(ROOT, `store/assets/app-store-artwork-${w}x${h}.png`));
+  }
+}
+if (!pick("--format") && !args.includes("--artwork")) await render(browser, featureHtml(), [1024, 500], 1, path.join(ROOT, "store/assets/feature-graphic-1024x500.png"));
 await browser.close();

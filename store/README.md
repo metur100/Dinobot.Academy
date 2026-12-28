@@ -32,6 +32,7 @@ npm run store:shots                         # all formats, languages + feature g
 | `assets/play-store-icon-512.png` | Google Play icon (512², no alpha) |
 | `assets/feature-graphic-1024x500.png` | Google Play feature graphic |
 | `assets/app-store-icon-1024.png` | App Store icon (1024², RGB, no alpha) |
+| `assets/app-store-artwork-5244x2950.png`, `assets/app-store-artwork-3840x1646.png` | App Store large artwork (App Store Connect media upload); `npm run store:shots -- --artwork` |
 | `assets/icon-512.png`, `assets/android-adaptive-foreground.png` | Spare icon exports |
 
 Icons come from `node scripts/make-icons.mjs`.
