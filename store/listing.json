@@ -12,9 +12,9 @@
     "Bosanski"
   ],
   "linksToReplace": {
-    "privacyPolicyUrl": "https://metur100.github.io/Dinobot.Academy/privacy.html",
+    "privacyPolicyUrl": "https://metur100.github.io/tikitoo/privacy.html",
     "supportUrl": "mailto:certidevelopment@gmail.com",
-    "marketingUrl": "https://metur100.github.io/Dinobot.Academy/"
+    "marketingUrl": "https://metur100.github.io/tikitoo/"
   },
   "apple": {
     "primaryCategory": "Education",
@@ -79,7 +79,6 @@
     "bs": "Upoznaj Tikitoo! Novo ime, tukan Tiko, 10 svjetova i 60+ mini igara, življe animacije i bolji labirint."
   },
   "whatToAddBeforeSubmitting": [
-    "Merge to master so https://metur100.github.io/Dinobot.Academy/privacy.html is live.",
     "Fresh Tikitoo screenshots (phone + tablet, both stores) and a new feature graphic.",
     "Google Play Console app record for com.certidevelopment.tikitoo; first AAB uploaded by hand.",
     "App Store Connect app record for com.certidevelopment.tikitoo; build via EAS (eas build -p ios).",

@@ -26,7 +26,7 @@ import { Paths } from "expo-file-system";
  * ../dist. The shell adds what a WebView cannot do alone: the system speech
  * recognizer for the speaking games (bridged as `bb-stt` events).
  */
-const FALLBACK_URL = "https://metur100.github.io/Dinobot.Academy/app/";
+const FALLBACK_URL = "https://metur100.github.io/tikitoo/app/";
 const envUrl = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
   ?.EXPO_PUBLIC_WEB_URL;
 const WEB_URL = envUrl && /^https?:\/\//.test(envUrl) ? envUrl : FALLBACK_URL;

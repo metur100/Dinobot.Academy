@@ -15,7 +15,8 @@ Ready to paste into Google Play Console and App Store Connect. English is the ma
 - **Age group:** 3–6 (Play target audience "Ages 5 & under" and "Ages 6–8"; App Store Kids category "5 and Under")
 - **Content:** 10 worlds, 60+ mini games, full alphabets (EN 26, DE 28, BS 30 sounds)
 - **Offline:** everything (pictures, voices, games) is inside the app. No internet needed.
-- **Privacy policy URL:** `https://metur100.github.io/Dinobot.Academy/privacy.html` (goes live once the branch is merged to `master`)
+- **Privacy policy URL:** `https://metur100.github.io/tikitoo/privacy.html` (live, repo metur100/tikitoo)
+- **Website / marketing URL:** `https://metur100.github.io/tikitoo/`
 - **Not medical:** playful practice, not speech therapy or diagnosis. Never claim it treats or cures speech delays.
 
 ## Google Play

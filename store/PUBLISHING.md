@@ -36,7 +36,7 @@ Replace these placeholders in `listing.json`, `STORE-COPY.md`, `public/privacy.h
 | --- | --- |
 | Support email | Already supplied: **certidevelopment@gmail.com** (Medin Turkes) — replace only if you prefer a different monitored mailbox |
 | `[YOUR_SUPPORT_URL]` | A public support page (can be your site’s contact page) |
-| `[YOUR_PUBLIC_URL]` | The public HTTPS address where `privacy.html` is hosted |
+| Website | `https://metur100.github.io/tikitoo/` (repo metur100/tikitoo, GitHub Pages) |
 | `[YOUR_WEBSITE_URL]` | Your marketing/site URL (optional for Apple) |
 | Developer / seller name | Already supplied as **Medin Turkes**; use your registered company if you publish as one |
 | `com.learnandplay.kids` | A bundle ID / application ID you control (change in `mobile/app.json` and regenerate) |
@@ -77,7 +77,7 @@ Screenshot order and captions are listed at the bottom of [STORE-COPY.md](STORE-
 
 ### 3.2 App content / policy declarations
 
-- **Privacy policy**: enter `[YOUR_PUBLIC_URL]/privacy.html`.
+- **Privacy policy**: enter `https://metur100.github.io/tikitoo/privacy.html`.
 - **App access**: all functionality is available without special access; no login or test account is needed.
 - **Ads**: **No ads**.
 - **In-app purchases**: none.
