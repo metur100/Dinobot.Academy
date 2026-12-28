@@ -29,9 +29,9 @@
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSMicrophoneUsageDescription": "Tikitoo uses the microphone so your child can practise speaking and blowing. Tikitoo never saves or uploads recordings.",
-        "NSSpeechRecognitionUsageDescription": "Tikitoo uses Apple speech recognition to check whether a practice word was said correctly. Tikitoo only receives the recognised text and does not keep it."
-      },
-      "buildNumber": "1"
+        "NSSpeechRecognitionUsageDescription": "Tikitoo uses Apple speech recognition to check whether a practice word was said correctly. Tikitoo only receives the recognised text and does not keep it.",
+        "NSPhotoLibraryUsageDescription": "Tikitoo never opens or uses your photos. This text is only required because the built-in web view supports picking pictures."
+      }
     },
     "android": {
       "package": "com.certidevelopment.tikitoo",
