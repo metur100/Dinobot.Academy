@@ -24,6 +24,7 @@ const FORMATS = {
   "play-phone": { css: [540, 960], scale: 2, caption: 210, appW: 390 },
   "play-tablet": { css: [800, 1280], scale: 2, caption: 250, appW: 820 },
   "apple-phone": { css: [440, 956], scale: 3, caption: 205, appW: 390 },
+  "apple-phone-63": { css: [402, 874], scale: 3, caption: 190, appW: 390 },
   "apple-tablet": { css: [1032, 1376], scale: 2, caption: 260, appW: 1024 },
 };
 

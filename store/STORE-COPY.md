@@ -159,6 +159,7 @@ Made with `node scripts/store-shots.mjs` from real app screens (see the script h
 | Google Play phone | `store/screenshots/play-phone/<lang>/` | 1080×1920 |
 | Google Play 7" and 10" tablet | `store/screenshots/play-tablet/<lang>/` | 1600×2560 |
 | App Store iPhone 6.9" | `store/screenshots/apple-phone/<lang>/` | 1320×2868 |
+| App Store iPhone 6.1"/6.3" | `store/screenshots/apple-phone-63/<lang>/` | 1206×2622 |
 | App Store iPad 13" | `store/screenshots/apple-tablet/<lang>/` | 2064×2752 |
 | Google Play feature graphic | `store/assets/feature-graphic-1024x500.png` | 1024×500 |
 

@@ -13,6 +13,7 @@ Everything needed for Google Play and the App Store, version 3.6.1.
 | `screenshots/play-phone/<lang>/` | Google Play phone | 1080 × 1920 |
 | `screenshots/play-tablet/<lang>/` | Google Play 7" and 10" tablet | 1600 × 2560 |
 | `screenshots/apple-phone/<lang>/` | App Store iPhone 6.9" | 1320 × 2868 |
+| `screenshots/apple-phone-63/<lang>/` | App Store iPhone 6.1"/6.3" | 1206 × 2622 |
 | `screenshots/apple-tablet/<lang>/` | App Store iPad 13" | 2064 × 2752 |
 
 Order: `01-home`, `02-say`, `03-fly`, `04-hop`, `05-maze`, `06-album`.
