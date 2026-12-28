@@ -115,5 +115,10 @@ await render(iconSvg(), 192, "site/img/icon-192.png");
 await render(iconSvg({ round: false }), 180, "site/img/apple-touch-icon.png");
 await render(iconSvg(), 32, "site/img/favicon-32.png");
 fs.copyFileSync("public/brand/toucan.svg", "site/img/toucan.svg");
+// store listings (square, no rounded corners: the stores apply their own mask)
+await render(iconSvg({ round: false }), 1024, "store/assets/app-store-icon-1024.png");
+await render(iconSvg({ round: false }), 512, "store/assets/play-store-icon-512.png");
+await render(iconSvg(), 512, "store/assets/icon-512.png");
+await render(iconSvg({ bg: false, pad: 0.4 }), 512, "store/assets/android-adaptive-foreground.png");
 await b.close();
 console.log("Icons written.");

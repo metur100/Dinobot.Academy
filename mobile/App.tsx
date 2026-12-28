@@ -17,6 +17,7 @@ import { StatusBar } from "expo-status-bar";
 import { NavigationBar } from "expo-navigation-bar";
 import { WebView } from "react-native-webview";
 import { ExpoSpeechRecognitionModule } from "expo-speech-recognition";
+import { Paths } from "expo-file-system";
 
 /**
  * Tikitoo — React Native (Expo) shell for iOS and Android.
@@ -25,7 +26,7 @@ import { ExpoSpeechRecognitionModule } from "expo-speech-recognition";
  * ../dist. The shell adds what a WebView cannot do alone: the system speech
  * recognizer for the speaking games (bridged as `bb-stt` events).
  */
-const FALLBACK_URL = "https://metur100.github.io/Dinobot.Academy/";
+const FALLBACK_URL = "https://metur100.github.io/Dinobot.Academy/app/";
 const envUrl = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
   ?.EXPO_PUBLIC_WEB_URL;
 const WEB_URL = envUrl && /^https?:\/\//.test(envUrl) ? envUrl : FALLBACK_URL;
@@ -36,8 +37,25 @@ const WEB_ORIGIN = WEB_URL.match(/^https?:\/\/[^/]+/)?.[0] ?? WEB_URL;
 // fully offline. An explicit EXPO_PUBLIC_WEB_URL still wins (remote mode).
 const BUNDLED_ANDROID_URL = "file:///android_asset/web/index.html";
 const BUNDLED_ANDROID_PREFIX = "file:///android_asset/web/";
-const USE_BUNDLED_ANDROID = Platform.OS === "android" && !(envUrl && /^https?:\/\//.test(envUrl));
-const SOURCE_URL = USE_BUNDLED_ANDROID ? BUNDLED_ANDROID_URL : WEB_URL;
+const REMOTE = !!(envUrl && /^https?:\/\//.test(envUrl));
+const USE_BUNDLED_ANDROID = Platform.OS === "android" && !REMOTE;
+// iOS builds carry the same files in the app bundle (Tikitoo.app/web), copied
+// by plugins/with-pippity-android.cjs, so the iPhone/iPad app is offline too.
+const IOS_BUNDLE = (() => {
+  if (Platform.OS !== "ios" || REMOTE) return null;
+  try {
+    const uri = Paths.bundle.uri;
+    return uri.endsWith("/") ? uri : `${uri}/`;
+  } catch {
+    return null;
+  }
+})();
+const BUNDLED_IOS_PREFIX = IOS_BUNDLE ? `${IOS_BUNDLE}web/` : null;
+const SOURCE_URL = USE_BUNDLED_ANDROID
+  ? BUNDLED_ANDROID_URL
+  : BUNDLED_IOS_PREFIX
+    ? `${BUNDLED_IOS_PREFIX}index.html`
+    : WEB_URL;
 // The Android app is fully immersive: status and navigation bars are hidden.
 // Only a small safety margin remains for rounded corners / camera cutouts.
 const ANDROID_INSETS =
@@ -165,6 +183,7 @@ export default function App() {
             thirdPartyCookiesEnabled
             allowFileAccess
             allowFileAccessFromFileURLs
+            allowingReadAccessToURL={BUNDLED_IOS_PREFIX ?? undefined}
             allowUniversalAccessFromFileURLs
             allowsInlineMediaPlayback
             mediaPlaybackRequiresUserAction={false}
@@ -206,6 +225,7 @@ export default function App() {
               if (
                 url.startsWith(WEB_ORIGIN) ||
                 url.startsWith(BUNDLED_ANDROID_PREFIX) ||
+                (BUNDLED_IOS_PREFIX !== null && url.startsWith(BUNDLED_IOS_PREFIX)) ||
                 url.startsWith("about:") ||
                 url.startsWith("data:") ||
                 url.startsWith("blob:")

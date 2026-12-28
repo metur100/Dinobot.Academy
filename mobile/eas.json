@@ -6,23 +6,24 @@
   "build": {
     "preview": {
       "distribution": "internal",
-      "android": { "buildType": "apk" },
-      "env": {
-        "EXPO_PUBLIC_WEB_URL": "https://YOUR-DOMAIN.example/"
+      "android": {
+        "buildType": "apk"
       }
-    },
-    "offline-android": {
-      "distribution": "internal",
-      "android": { "buildType": "apk" }
     },
     "production": {
       "autoIncrement": true,
-      "env": {
-        "EXPO_PUBLIC_WEB_URL": "https://YOUR-DOMAIN.example/"
+      "android": {
+        "buildType": "app-bundle"
       }
     }
   },
   "submit": {
-    "production": {}
+    "production": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
+      },
+      "ios": {}
+    }
   }
 }

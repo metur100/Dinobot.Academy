@@ -1,8 +1,8 @@
-﻿{
+{
   "expo": {
     "name": "Tikitoo",
-    "slug": "learn-and-play-kids",
-    "scheme": "learnandplay",
+    "slug": "tikitoo",
+    "scheme": "tikitoo",
     "version": "3.6.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -25,15 +25,16 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.learnandplay.kids",
+      "bundleIdentifier": "com.certidevelopment.tikitoo",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSMicrophoneUsageDescription": "Tikitoo uses the microphone so your child can practise speaking and blowing. Sound is checked on the device and never saved or sent.",
         "NSSpeechRecognitionUsageDescription": "Tikitoo checks whether a practice word was said correctly."
-      }
+      },
+      "buildNumber": "1"
     },
     "android": {
-      "package": "com.learnandplay.kids",
+      "package": "com.certidevelopment.tikitoo",
       "adaptiveIcon": {
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
@@ -50,13 +51,11 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "extra": {
-      "webUrl": "https://YOUR-DOMAIN.example/"
-    },
     "androidStatusBar": {
       "barStyle": "dark-content",
       "backgroundColor": "#FBF3E4",
       "translucent": true
-    }
+    },
+    "owner": "certi-development"
   }
 }

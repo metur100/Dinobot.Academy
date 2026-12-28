@@ -305,3 +305,8 @@ $RECYCLE.BIN/
 
 # GitHub Pages assembly (scripts/build-site.mjs)
 _site/
+
+# Signing keys and store credentials: never commit
+*.jks
+*.keystore
+*credentials*.txt

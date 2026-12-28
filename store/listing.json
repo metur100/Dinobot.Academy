@@ -1,11 +1,10 @@
 {
   "masterLanguage": "en",
-  "appName": "Learn & Play",
-  "storeTitle": "Learn & Play Kids: 100 Games",
-  "bundleId": "com.learnandplay.kids",
-  "version": "3.0.0",
-  "versionCode": 3,
-  "developerName": "Medin Turkes",
+  "appName": "Tikitoo",
+  "storeTitle": "Tikitoo: Kids Learning Fun",
+  "bundleId": "com.certidevelopment.tikitoo",
+  "version": "3.6.0",
+  "developerName": "Certi Development",
   "supportEmail": "certidevelopment@gmail.com",
   "supportedUiLanguages": [
     "English",
@@ -13,9 +12,9 @@
     "Bosanski"
   ],
   "linksToReplace": {
-    "privacyPolicyUrl": "[YOUR_PUBLIC_URL]/privacy.html",
-    "supportUrl": "[YOUR_SUPPORT_URL]",
-    "marketingUrl": "[YOUR_WEBSITE_URL]"
+    "privacyPolicyUrl": "https://metur100.github.io/Dinobot.Academy/privacy.html",
+    "supportUrl": "mailto:certidevelopment@gmail.com",
+    "marketingUrl": "https://metur100.github.io/Dinobot.Academy/"
   },
   "apple": {
     "primaryCategory": "Education",
@@ -47,44 +46,43 @@
   },
   "locales": {
     "en": {
-      "googlePlayTitle": "Learn & Play Kids: 100 Games",
-      "appleName": "Learn & Play Kids: 100 Games",
-      "appleSubtitle": "Calm games for ages 3–6",
-      "shortDescription": "100 calm learning games for kids 3–6. Sounds, letters, numbers. Offline.",
-      "promotionalText": "Ten categories, 100 playful games. First words, letters, numbers, shapes, memory, logic and creativity in one calm, ad-free app for ages 3–6.",
-      "keywords": "toddler,preschool,kids,learning,letters,numbers,shapes,colors,memory,phonics,count,offline",
-      "fullDescription": "Learn & Play Kids: 100 Games turns early learning into calm, playful little activities for ages 3–6.\n\nTEN CATEGORIES. TEN GAMES IN EACH. ONE HUNDRED TO EXPLORE.\n• First Words — picture words for fruits, vegetables, treats, breakfast, toys, home, clothes, vehicles, weather and pets.\n• Animals & Nature — real animal calls, animal pairs, shadows, sorting, nature words and first sounds.\n• Letters & Reading — Letter Hunts, first sounds, Animal Word Builder and Food Word Builder, plus Sound Train and Story Steps.\n• Numbers & Counting — count apples, ducks, stars, fish, balloons and cookies; compare more and fewer; find numbers 1–9; plus Number Rocket.\n• Shapes & Colors — shape and colour pictures, shadows, pairs, two-way sorting, colour words and shape patterns; plus Shape Nest.\n• Matching & Memory — Picture Puzzle, Peek-a-Boo Pairs, and themed pair cards and shadow matches for farm, ocean, fruit, toys, food, home and vehicles.\n• Logic & Patterns — odd one out, repeating patterns, land/sea/sky sorting, Pattern Path and Pip's Path.\n• Around Us — instruments, sports, playground, kitchen, tools, helpers, town, vehicles, toys-or-food sorting and Snack Time.\n• Creative Play — Coloring, Sticker Studio and eight new sticker scenes: farm, ocean, jungle, castle, winter, town, fairy tale and camp.\n• Brain & Fun — Echo Pals, Cloud Hop, a new rising Balloon Pop, Bubble Pop, Star Shower, Floating Hearts, Fruit Splash, two Find-it games and Silly Mix.\n\nEvery game fills one screen with big pictures and chunky buttons; swipe the horizontal world shelves to choose. Tap or drag; both work.\nFresh in this version:\n• 100 games in 10 clear categories, with 8–10+ rounds or pieces in each activity.\n• Real animal recordings with animal sound only — no spoken numbers or narrator slates. Game openings are silent; a single target word is spoken only where the activity needs it.\n• Balloons float up from the bottom, pop with a sparkle and vanish completely.\n• More motion: bouncing mascots, gentle ambient shapes, card pops, success bursts and confetti. Motion is reduced automatically when the device asks for reduced motion.\n• A clean new gear button, clear sound on/off state and a smaller, symbol-first top bar.\n• Android full-screen mode hides both system bars.\n\nGROWN-UP SETTINGS\nChoose English, German or Bosnian. Switch sound on or off. Pick a comfortable voice speed (0.85×, 1× or 1.15×). Stars and settings stay on your device. Privacy contact: Medin Turkes — certidevelopment@gmail.com.\n\nCALM, PRIVATE, OFFLINE\nNo ads. No accounts. No in-app purchases. No tracking. The Android app includes everything for offline play. A one-tap “Leave game?” check protects an accidental tap.\n\nGOOD TO KNOW\nPlayful practice for ages 3–6 — not a medical service, diagnosis or speech therapy. Every child grows at their own pace; let them lead."
+      "googlePlayTitle": "Tikitoo: Kids Learning Fun",
+      "appleName": "Tikitoo",
+      "appleSubtitle": "Kids learning games, ages 3–6",
+      "shortDescription": "60+ playful games for kids 3–6: talk, letters, numbers, puzzles, music & more",
+      "promotionalText": "Meet Tiko the toucan! 60+ cozy mini games: talk, listen, trace letters, count, solve puzzles, cook pizza and play music. No ads, offline.",
+      "keywords": "kids,toddler,preschool,learning,abc,letters,numbers,speech,puzzle,maze,phonics,counting,kindergarten",
+      "fullDescription": "Tikitoo is a cozy box of more than 60 mini games for children aged 3 to 6. Tiko the toucan and Bibi the bee play along, cheer when your child gets it right and help when something is tricky.\n\nTEN WORLDS TO EXPLORE\n• Speech Sounds — say S, R, L, Sh and every letter of the alphabet with real words and pictures\n• Words & Sentences — name things, follow simple sentences, colours and opposites\n• Listening Ears — rhymes, syllable drums, sound-alikes, picture bingo\n• Mouth Gym — playful warm-ups for lips, tongue and breath\n• Letters & Reading — trace letters with a finger, letter balloons, first sounds, spelling\n• Numbers & Shapes — count, trace numbers, connect the dots, small to big, shapes and colours\n• Puzzles & Logic — mazes, picture sudoku, spot the difference, what's missing, patterns, memory\n• Quick Games — dino run, fruit catch, fishing, cloud hop, balloons and bubbles\n• Pretend Play — little pizza chef, dress for the weather, bath time for pets, snack time\n• Create & Relax — drawing pad with stamps, rainbow xylophone with songs, colouring, stickers\n\nMADE FOR SMALL HANDS\nBig pictures, clear voices in English, German and Bosnian, gentle feedback (a little shake when it's not right yet, stars when it is), and games that level up as your child plays. Daily adventures, streaks, stickers and badges keep it exciting.\n\nSAFE FOR KIDS\nNo ads. No in-app purchases. No accounts. No tracking. Everything works offline. Progress stays on the device. The microphone is only used in speaking games after you allow it, and recordings are never stored or sent by Tikitoo.\n\nA grown-ups' corner behind a hold-to-open gate shows what your child practised.\n\nTikitoo is playful practice for home. It does not replace a speech and language therapist."
     },
     "de": {
-      "googlePlayTitle": "Learn & Play: 100 Kinderspiele",
-      "appleName": "Learn & Play: 100 Kinderspiele",
-      "appleSubtitle": "Ruhige Spiele für 3–6 Jahre",
-      "shortDescription": "100 ruhige Lernspiele für Kinder 3–6. Laute, Buchstaben, Zahlen. Offline.",
-      "promotionalText": "Zehn Kategorien, 100 Spiele: erste Wörter, Buchstaben, Zahlen, Formen, Merken, Logik und Kreativität – ruhig, werbefrei, für Kinder von 3 bis 6.",
-      "keywords": "kleinkinder,vorschule,kinder,lernen,buchstaben,zahlen,formen,farben,gedächtnis,sprache,offline",
-      "fullDescription": "Learn & Play: 100 Kinderspiele verwandelt frühes Lernen in ruhige, verspielte kleine Aktivitäten für Kinder von 3 bis 6 Jahren.\n\nZEHN KATEGORIEN. JE ZEHN SPIELE. HUNDERT ZUM ENTDECKEN.\n• Erste Wörter — Bildwörter für Obst, Gemüse, Leckereien, Frühstück, Spielzeug, Zuhause, Kleidung, Fahrzeuge, Wetter und Haustiere.\n• Tiere & Natur — echte Tierlaute, Tierpaare, Schatten, Sortieren, Naturwörter und erste Laute.\n• Buchstaben & Lesen — Buchstabenjagden, erste Laute, Tierwörter bauen und Essenswörter bauen, dazu Laut-Zug und Bildergeschichten.\n• Zahlen & Zählen — Äpfel, Enten, Sterne, Fische, Ballons und Kekse zählen; mehr und weniger vergleichen; Zahlen 1–9 finden; dazu Zahlen-Rakete.\n• Formen & Farben — Formen- und Farbbilder, Schatten, Paare, Sortieren, Farbwörter und Formenmuster; dazu Formen-Nest.\n• Zuordnen & Merken — Bild-Puzzle, Guck-Guck-Paare sowie Partnerkarten und Schattenpaare zu Bauernhof, Meer, Obst, Spielzeug, Essen, Haushalt und Fahrzeugen.\n• Logik & Muster — Was passt nicht?, Musterfolgen, Land/Meer/Himmel sortieren, Muster-Reihe und Pips Weg.\n• Welt um uns — Instrumente, Sport, Spielplatz, Küche, Werkzeuge, Helfer, Stadt, Fahrzeuge, Spielzeug-oder-Essen sortieren und Snackzeit.\n• Kreativ spielen — Ausmalen, Sticker-Studio und acht neue Sticker-Szenen: Bauernhof, Ozean, Dschungel, Burg, Winter, Stadt, Märchen und Camping.\n• Denken & Spaß — Echo-Freunde, Wolken-Hüpfer, eine neue aufsteigende Ballon-Party, Seifenblasen, Sternenschauer, schwebende Herzen, Obstspritzer, zwei Finde-spiele und Verrückter Mix.\n\nJedes Spiel füllt einen Bildschirm mit großen Bildern und klobigen Knöpfen; die horizontalen Welten-Regale werden gewischt. Tippen oder ziehen; beides funktioniert.\nNeu in dieser Version:\n• 100 Spiele in 10 klaren Kategorien, mit je 8–10+ Runden oder Teilen.\n• Echte Tieraufnahmen nur mit Tierlaut — keine gesprochenen Zahlen und keine Ansagen. Spiele starten still; ein Zielwort wird nur dort gesprochen, wo die Aufgabe es braucht.\n• Ballons steigen von unten auf, platzen mit einem Funkeln und verschwinden vollständig.\n• Mehr Bewegung: hüpfende Maskottchen, sanfte Hintergrundformen, Karten, Erfolgsfunken und Konfetti. Bei eingeschränkter Bewegung reduziert sich das automatisch.\n• Ein neu gezeichneter Zahnrad-Knopf, klarer Ton-an/aus-Zustand und eine kompakte Symbolleiste.\n• Der Android-Vollbildmodus blendet beide Systemleisten aus.\n\nFÜR ERWACHSENE\nDeutsch, Englisch oder Bosnisch wählen. Ton ein/aus. Drei Stimmtempi (0,85×, 1×, 1,15×). Sterne und Einstellungen bleiben auf dem Gerät. Datenschutz-Kontakt: Medin Turkes — certidevelopment@gmail.com.\n\nRUHIG, PRIVAT, OFFLINE\nKeine Werbung. Keine Konten. Keine In-App-Käufe. Kein Tracking. Die Android-App enthält alles für das Offline-Spielen. Ein kurzes „Spiel verlassen?“ schützt vor versehentlichen Tipps.\n\nGUT ZU WISSEN\nSpielerische Übung für Kinder von 3 bis 6 — kein medizinisches Angebot, keine Diagnose und keine Sprachtherapie. Jedes Kind lernt in seinem eigenen Tempo."
+      "googlePlayTitle": "Tikitoo: Lernspiele Kinder",
+      "appleName": "Tikitoo",
+      "appleSubtitle": "Lernspiele für Kinder 3–6",
+      "shortDescription": "Über 60 Lernspiele für 3–6: Sprechen, Buchstaben, Zahlen, Rätsel, Musik & mehr",
+      "promotionalText": "Lerne Tukan Tiko kennen! Über 60 Minispiele: sprechen, hören, Buchstaben spuren, zählen, rätseln, Pizza backen und musizieren. Werbefrei.",
+      "keywords": "kinder,kleinkind,vorschule,lernen,abc,buchstaben,zahlen,sprechen,rätsel,labyrinth,zählen,kita",
+      "fullDescription": "Tikitoo ist eine gemütliche Kiste mit über 60 Minispielen für Kinder von 3 bis 6 Jahren. Tukan Tiko und Biene Bibi spielen mit, freuen sich über jede richtige Antwort und helfen, wenn es knifflig wird.\n\nZEHN WELTEN ZUM ENTDECKEN\n• Sprachlaute — S, R, L, Sch und jeden Buchstaben mit echten Wörtern und Bildern sprechen\n• Wörter & Sätze — Dinge benennen, einfache Sätze verstehen, Farben und Gegensätze\n• Gute Ohren — Reime, Silbentrommel, ähnliche Laute, Bilder-Bingo\n• Mund-Turnen — spielerisches Aufwärmen für Lippen, Zunge und Atem\n• Buchstaben & Lesen — Buchstaben mit dem Finger nachspuren, Buchstabenballons, Anlaute\n• Zahlen & Formen — zählen, Zahlen spuren, Punkte verbinden, von klein nach groß\n• Rätsel & Logik — Labyrinthe, Bilder-Sudoku, Fehlersuche, Was fehlt?, Muster, Memo\n• Schnelle Spiele — Dino-Lauf, Obst fangen, Angeln, Wolkenhüpfen, Ballons und Seifenblasen\n• Rollenspiel — kleiner Pizzabäcker, wetterfest anziehen, Badezeit für Tiere, Jausenzeit\n• Gestalten & Entspannen — Malblock mit Stempeln, Regenbogen-Xylofon mit Liedern, Ausmalen, Sticker\n\nFÜR KLEINE HÄNDE GEMACHT\nGroße Bilder, klare Stimmen auf Deutsch, Englisch und Bosnisch, sanftes Feedback und Spiele, die mitwachsen. Tägliche Abenteuer, Serien, Sticker und Abzeichen machen Lust auf mehr.\n\nSICHER FÜR KINDER\nKeine Werbung. Keine In-App-Käufe. Kein Konto. Kein Tracking. Alles funktioniert offline, der Fortschritt bleibt auf dem Gerät. Das Mikrofon wird nur in Sprechspielen und nur nach Ihrer Erlaubnis genutzt; Tikitoo speichert oder sendet keine Aufnahmen.\n\nTikitoo ist spielerisches Üben für zu Hause und ersetzt keine Logopädie."
     },
     "bs": {
-      "googlePlayTitle": "Learn & Play Djeca: 100 igara",
-      "appleName": "Learn & Play Djeca: 100 igara",
-      "appleSubtitle": "Mirne igre za djecu 3–6",
-      "shortDescription": "100 mirnih igara za djecu 3–6. Slova, brojevi, oblici. Bez interneta.",
-      "promotionalText": "Deset kategorija, 100 igara: prve riječi, slova, brojevi, oblici, pamćenje, logika i kreativnost — mirno, bez reklama, za uzrast 3–6.",
-      "keywords": "djeca,predškolsko,učenje,slova,brojevi,oblici,boje,pamćenje,jezik,igre,offline",
-      "fullDescription": "Learn & Play Djeca: 100 igara pretvara rano učenje u mirne, igrive male aktivnosti za uzrast 3–6 godina.\n\nDESET KATEGORIJA. PO DESET IGARA. STO ZA OTKRIVANJE.\n• Prve riječi — slike za riječi o voću, povrću, slatkišima, doručku, igračkama, domu, odjeći, vozilima, vremenu i ljubimcima.\n• Životinje i priroda — pravi glasovi životinja, parovi, sjene, sortiranje, riječi prirode i prvi glasovi.\n• Slova i čitanje — lov na slova, prvi glasovi, sastavljanje životinjskih i kuhinjskih riječi, te Voz glasova i Priča u slikama.\n• Brojevi i brojanje — prebroj jabuke, patke, zvjezdice, ribice, balone i keksiće; uporedi više i manje; pronađi brojeve 1–9; te Raketa brojeva.\n• Oblici i boje — slike oblika i boja, sjene, parovi, sortiranje, riječi boja i nizovi oblika; te Gnijezdo oblika.\n• Spajanje i pamćenje — Puzzle sa slikama, Kukavica parovi, tematski parovi i sjene za farmu, more, voće, igračke, hranu, dom i vozila.\n• Logika i nizovi — šta ne pripada, nizovi, kopno/more/nebo, Nizovi i Pipov put.\n• Svijet oko nas — instrumenti, sport, igralište, kuhinja, alati, zanimanja, grad, vozila, igračke ili hrana i Vrijeme užine.\n• Kreativna igra — Bojenje, Studio naljepnica i osam novih scena: farma, okean, džungla, dvorac, zima, grad, bajka i kampovanje.\n• Mozgalice i zabava — Eho družina, Skok kroz oblake, novi Balon družina koji se diže odozdo, Mjehurići, Zvjezdani pljusak, Leteća srca, Voćni pljusak, dvije igre pronalaženja i Šašavi mix.\n\nSvaka igra popuni jedan ekran velikim slikama i krupnim dugmadima; horizontalne police svjetova se prevlače. Dodir ili prevlačenje; radi oboje.\nNovo u ovoj verziji:\n• 100 igara u 10 jasnih kategorija, sa 8–10+ rundi ili dijelova u svakoj aktivnosti.\n• Prave snimke životinja samo sa životinjskim glasom — bez izgovorenih brojeva i naratorskih najava. Igre počinju tiho; ciljna riječ se izgovara samo gdje zadatak to traži.\n• Baloni lete odozdo prema gore, pucaju uz iskrice i potpuno nestanu.\n• Više pokreta: poskakujući maskoti, nježni oblici u pozadini, iskakanje kartica, zvjezdice uspjeha i konfeti. Kod uključenog smanjenja pokreta ovo se automatski smanjuje.\n• Novi čist zupčanik za postavke, jasan prikaz zvuka uključeno/isključeno i manja traka sa simbolima.\n• Android cijeli ekran skriva obje sistemske trake.\n\nZA ODRASLE\nIzaberi bosanski, njemački ili engleski. Uključi ili isključi zvuk. Odaberi brzinu glasa (0,85×, 1× ili 1,15×). Zvjezdice i postavke ostaju na uređaju. Kontakt za privatnost: Medin Turkes — certidevelopment@gmail.com.\n\nMIRNO, PRIVATNO, OFFLINE\nBez reklama. Bez naloga. Bez kupovina u aplikaciji. Bez praćenja. Android aplikacija sadrži sve za igru bez interneta. Kratko „Napustiti igru?“ štiti od slučajnog dodira.\n\nDOBRO JE ZNATI\nIgriva vježba za uzrast 3–6 — nije medicinska usluga, dijagnoza ni govorna terapija. Svako dijete napreduje svojim tempom."
+      "googlePlayTitle": "Tikitoo: Igre za učenje djece",
+      "appleName": "Tikitoo",
+      "appleSubtitle": "Igre za učenje, djeca 3–6",
+      "shortDescription": "60+ igara za djecu 3–6: govor, slova, brojevi, mozgalice, muzika i još mnogo",
+      "promotionalText": "Upoznaj tukana Tika! 60+ mini igara: pričaj, slušaj, piši slova, broji, rješavaj mozgalice, pravi pizzu i sviraj. Bez reklama, offline.",
+      "keywords": "djeca,vrtić,predškolsko,učenje,abeceda,slova,brojevi,govor,mozgalice,labirint,brojanje,igre",
+      "fullDescription": "Tikitoo je ugodna kutija s više od 60 mini igara za djecu od 3 do 6 godina. Tukan Tiko i pčelica Bibi igraju se s djetetom, raduju se svakom tačnom odgovoru i pomažu kad je nešto teško.\n\nDESET SVJETOVA ZA ISTRAŽIVANJE\n• Glasovi — izgovori S, R, L, Š i svako slovo abecede uz prave riječi i slike\n• Riječi i rečenice — imenuj, razumij jednostavne rečenice, boje i suprotnosti\n• Pažljive uši — rime, bubanj slogova, slični glasovi, bingo sa slikama\n• Gimnastika usta — vesele vježbe za usne, jezik i dah\n• Slova i čitanje — piši slova prstom, baloni sa slovima, prvi glas\n• Brojevi i oblici — brojanje, pisanje brojeva, spoji tačke, od malog do velikog\n• Mozgalice — labirinti, sudoku sa slikama, pronađi razlike, šta nedostaje, nizovi, memorija\n• Brze igre — dino trka, hvataj voće, pecanje, skakanje po oblacima, baloni i mjehurići\n• Igra uloga — mali pizza majstor, obuci se za vrijeme, kupanje ljubimaca, užina\n• Stvaraj i opusti se — crtanka s pečatima, dugin ksilofon s pjesmicama, bojanka, naljepnice\n\nNAPRAVLJENO ZA MALE RUKE\nVelike slike, jasni glasovi na bosanskom, njemačkom i engleskom, nježne povratne informacije i igre koje rastu s djetetom. Dnevne avanture, nizovi, naljepnice i značke.\n\nSIGURNO ZA DJECU\nBez reklama. Bez kupovina u aplikaciji. Bez naloga. Bez praćenja. Sve radi bez interneta, a napredak ostaje na uređaju. Mikrofon se koristi samo u igrama govora i samo uz vašu dozvolu; Tikitoo ne čuva niti šalje snimke.\n\nTikitoo je vježba kroz igru kod kuće i ne zamjenjuje logopeda."
     }
   },
   "releaseNotes": {
-    "en": "New 3.0: a fresh name and design — 10 categories, 100 games, real animal-only recordings, no automatic spoken intros, rising balloons that pop, more animation, clearer sound and settings buttons, full-screen Android, and fixed privacy back navigation.",
-    "de": "Neu in 3.0: neuer Name und neues Design — 10 Kategorien, 100 Spiele, echte Tierlaute ohne Ansagen, keine automatischen Sprach-Intros, aufsteigende Ballons, mehr Animation, klarere Ton- und Einstellungsknöpfe, Android-Vollbild und reparierte Zurück-Navigation im Datenschutz.",
-    "bs": "Novo u 3.0: novo ime i dizajn — 10 kategorija, 100 igara, pravi glasovi životinja bez najava, bez automatskih govornih uvoda, baloni koji lete odozdo i pucaju, više animacija, jasniji zvuk i postavke, Android cijeli ekran i popravljen povratak iz privatnosti."
+    "en": "Meet Tikitoo! New name, Tiko the toucan, 10 worlds and 60+ mini games, livelier animations and a better maze.",
+    "de": "Das ist Tikitoo! Neuer Name, Tukan Tiko, 10 Welten mit über 60 Minispielen, lebendigere Animationen und ein besseres Labyrinth.",
+    "bs": "Upoznaj Tikitoo! Novo ime, tukan Tiko, 10 svjetova i 60+ mini igara, življe animacije i bolji labirint."
   },
   "whatToAddBeforeSubmitting": [
-    "Public HTTPS URL for privacy.html loaded from your own domain/host; the page already names Medin Turkes and certidevelopment@gmail.com.",
-    "Support URL and optional marketing URL for the store forms (email is already supplied).",
-    "Apple Developer Program account, App Store Connect app record and distribution signing credentials.",
-    "Google Play Console account, app record, production upload key / Play App Signing and an AAB.",
-    "EAS projectId and your production bundle ID — com.learnandplay.kids is a placeholder you must own.",
-    "Legal/trademark clearance for the Learn & Play name (many similar apps exist) and a licence check for the neural voice clips before commercial release."
+    "Merge to master so https://metur100.github.io/Dinobot.Academy/privacy.html is live.",
+    "Fresh Tikitoo screenshots (phone + tablet, both stores) and a new feature graphic.",
+    "Google Play Console app record for com.certidevelopment.tikitoo; first AAB uploaded by hand.",
+    "App Store Connect app record for com.certidevelopment.tikitoo; build via EAS (eas build -p ios).",
+    "Licence check for the neural voice clips before commercial release."
   ]
 }

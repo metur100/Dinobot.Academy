@@ -12,14 +12,43 @@
   260-character Windows path limit when the project sits under a long profile
   path. The staging folder is removed again at the end.
 
-  The APK is signed with the local Expo debug keystore, so it is installable for
-  testing but is NOT suitable for a Play Store upload. Use EAS with your own
-  upload key for store releases.
+  Signing: when the upload keystore is found (-Keystore, default
+  %USERPROFILE%\Tikitoo-signing\tikitoo-upload.jks) the APK/AAB is signed with it
+  and is ready for Google Play. The password comes from TIKITOO_KEYSTORE_PASSWORD
+  or from the "Keystore password:" line of the credentials file next to the keystore.
+  Without a keystore the build falls back to the Expo debug key (testing only).
+
+  -Bundle builds an Android App Bundle (.aab) for Google Play instead of an APK.
 #>
 param(
-  [string]$OutputName = "LearnAndPlay-3.0.0.apk",
-  [string]$Architectures = "arm64-v8a,armeabi-v7a,x86_64"
+  [string]$OutputName = "Tikitoo.apk",
+  [string]$Architectures = "arm64-v8a,armeabi-v7a,x86_64",
+  [switch]$Bundle,
+  [string]$Keystore = (Join-Path $env:USERPROFILE "Tikitoo-signing\tikitoo-upload.jks"),
+  [string]$KeyAlias = "tikitoo-upload"
 )
+
+$signArgs = @()
+if (Test-Path -LiteralPath $Keystore) {
+  $pass = $env:TIKITOO_KEYSTORE_PASSWORD
+  if (-not $pass) {
+    $cred = Join-Path (Split-Path $Keystore) "tikitoo-upload-credentials.txt"
+    if (Test-Path $cred) {
+      $line = Select-String -Path $cred -Pattern '^Keystore password:\s*(\S+)' | Select-Object -First 1
+      if ($line) { $pass = $line.Matches[0].Groups[1].Value }
+    }
+  }
+  if (-not $pass) { throw "Keystore found but no password: set TIKITOO_KEYSTORE_PASSWORD." }
+  $signArgs = @(
+    "-Pandroid.injected.signing.store.file=$Keystore",
+    "-Pandroid.injected.signing.store.password=$pass",
+    "-Pandroid.injected.signing.key.alias=$KeyAlias",
+    "-Pandroid.injected.signing.key.password=$pass"
+  )
+  Write-Host "Signing with upload key: $Keystore" -ForegroundColor Green
+} else {
+  Write-Host "No upload keystore found: signing with the DEBUG key (testing only)." -ForegroundColor Yellow
+}
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -89,17 +118,18 @@ try {
   Write-Host "`n[4/4] Compiling the APK (first run downloads Gradle dependencies)..." -ForegroundColor Cyan
   Push-Location $stageAndroid
   try {
-    & .\gradlew.bat assembleRelease "-PreactNativeArchitectures=$Architectures" --no-daemon
+    $task = if ($Bundle) { "bundleRelease" } else { "assembleRelease" }
+    & .\gradlew.bat $task "-PreactNativeArchitectures=$Architectures" @signArgs --no-daemon
     if ($LASTEXITCODE -ne 0) { throw "Gradle build failed." }
   } finally { Pop-Location }
 
-  $apk = Join-Path $stageAndroid "app\build\outputs\apk\release\app-release.apk"
-  if (-not (Test-Path $apk)) { throw "APK not found at $apk" }
+  $apk = if ($Bundle) { Join-Path $stageAndroid "app\build\outputs\bundle\release\app-release.aab" } else { Join-Path $stageAndroid "app\build\outputs\apk\release\app-release.apk" }
+  if (-not (Test-Path $apk)) { throw "Build output not found at $apk" }
   $releaseDir = Join-Path $root "release"
   New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
   $target = Join-Path $releaseDir $OutputName
   Copy-Item -Force -Path $apk -Destination $target
-  Write-Host "`nAPK ready: $target" -ForegroundColor Green
+  Write-Host "`nReady: $target" -ForegroundColor Green
   Write-Host ("Size: {0:N1} MB" -f ((Get-Item $target).Length / 1MB))
 } finally {
   if ($staged -and $stage -and (Test-Path -LiteralPath $stage)) {
